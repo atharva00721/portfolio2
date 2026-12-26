@@ -33,6 +33,19 @@ const ART: Record<string, React.ReactNode> = {
       </g>
     </>
   ),
+  "can-i-interrupt": (
+    <>
+      {[52, 78, 104, 130, 156, 182, 208].map((y, i) => (
+        <rect key={y} x="70" y={y} width={[260, 238, 252, 190, 260, 244, 150][i]} height="8" rx="4" className={bar} />
+      ))}
+      <g className={`${move} translate-y-[14px] group-hover:translate-y-0`}>
+        <rect x="118" y="104" width="232" height="66" rx="16" className="fill-white stroke-neutral-300 dark:fill-[#1f1f1f] dark:stroke-white/20" />
+        <text x="136" y="129" className="fill-ink-muted text-[12px]">Assistant</text>
+        <text x="136" y="151" className="fill-ink text-[15px] font-medium">Your 4pm is still at 4pm.</text>
+        <path d="M326 121l8 8m0-8l-8 8" className="fill-none stroke-ink-muted" strokeWidth="1.500" strokeLinecap="round" />
+      </g>
+    </>
+  ),
   "it-said-done": (
     <>
       <text x="80" y="86" className="fill-ink text-[44px] font-semibold tracking-[-0.03em]">Done.</text>
