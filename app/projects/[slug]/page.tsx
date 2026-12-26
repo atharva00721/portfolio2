@@ -173,7 +173,7 @@ export default async function ProjectPage({ params }: Params) {
                 <video
                   src={project.videoUrl}
                   controls
-                  poster={project.slug === "yaan" ? "/yaan/tour-poster.webp" : project.imageUrl}
+                  poster={project.imageUrl}
                   preload="metadata"
                   playsInline
                   aria-label={`${project.title} walkthrough video`}
