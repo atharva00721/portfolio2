@@ -33,7 +33,10 @@ We had built ours on top of [Hermes](https://github.com/NousResearch/hermes-agen
     },
     {
       title: "Twenty-odd patches",
-      body: `To keep the two sides matching, we wrote patches that reached into Hermes and changed how it behaved while it was running. Each one fixed a real problem that day. Each one also relied on the inside of somebody else’s program staying put, and any update could move it.`,
+      body: `To keep the two sides matching, we wrote patches. They reached into Hermes and changed how it behaved while it was running, and each one relied on the inside of somebody else’s program staying put.
+
+Have a go. Your reminder is still in the wrong list.`,
+      visual: "patchit",
     },
     {
       title: "We didn’t keep it",

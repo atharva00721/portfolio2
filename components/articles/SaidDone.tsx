@@ -4,10 +4,27 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Frame, button, mono, stage } from "./Demo";
 
 // The reader's own words, carried down the page from the first box to every list after it.
-let words = "";
+// Kept for the tab, so a reload halfway down doesn't lose them.
+const KEY = "said-done";
 const listeners = new Set<() => void>();
+let words: string | null = null;
+const read = () => {
+  if (words === null) {
+    try {
+      words = sessionStorage.getItem(KEY) ?? "";
+    } catch {
+      words = "";
+    }
+  }
+  return words;
+};
 const say = (text: string) => {
-  words = text;
+  words = text.trim();
+  try {
+    sessionStorage.setItem(KEY, words);
+  } catch {
+    // Private windows can refuse. The words still last until a reload.
+  }
   listeners.forEach((listener) => listener());
 };
 const useWords = () =>
@@ -16,7 +33,7 @@ const useWords = () =>
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    () => words,
+    read,
     () => "",
   );
 const FALLBACK = "call mum";
@@ -76,7 +93,7 @@ export function AskOnce() {
   }, [sent]);
 
   return (
-    <Frame caption="Nothing you type leaves this page.">
+    <Frame caption="Nothing you type leaves your browser.">
       <div className={`${stage} flex min-h-56 flex-col justify-end gap-3 p-3 sm:p-5`}>
         <div role="status" className="space-y-3">
           {sent && <p className={mine}>Remind me every Monday to {sent}</p>}
@@ -98,7 +115,11 @@ export function AskOnce() {
               <input
                 id="ask-once"
                 value={draft}
-                onChange={(e) => setDraft(e.target.value)}
+                onChange={(e) => {
+                  setDraft(e.target.value);
+                  // Shared as it is typed, in case they read on without pressing Send.
+                  say(e.target.value);
+                }}
                 placeholder={FALLBACK}
                 maxLength={60}
                 autoComplete="off"
@@ -178,6 +199,121 @@ export function AskAgain() {
             )}
           </div>
         )}
+      </div>
+    </Frame>
+  );
+}
+
+const MORE = ["pay the rent", "book the train", "take the bins out", "buy a birthday card", "renew the passport", "back up the laptop"];
+// Which updates break the patch. Not all of them, so the reader can't be sure either.
+const BREAKS = [true, false, true, true, false];
+
+function Column({ title, items, lost }: { title: string; items: string[]; lost?: boolean }) {
+  return (
+    <div className={`${stage} min-w-0 px-3 py-3 sm:px-4 sm:py-4`}>
+      <h3 className="text-[13px] font-semibold sm:text-[15px]">{title}</h3>
+      <ul className="mt-1.5 min-h-44">
+        {items.slice(lost ? -3 : -4).map((item) => (
+          <li key={item} className="border-b py-2.5 text-[13px] leading-snug last:border-0 sm:text-[15px]">
+            <span className="walk-up !block truncate">{item}</span>
+          </li>
+        ))}
+        {lost && (
+          <li className="py-2.5 text-[13px] leading-snug text-pink-600 sm:text-[15px] dark:text-pink-400">
+            <span className="walk-up !block">{items.length ? "nothing new" : "No reminders"}</span>
+          </li>
+        )}
+      </ul>
+    </div>
+  );
+}
+
+/** The reader keeps two lists matching with patches, then installs an update like anyone would. */
+export function PatchIt() {
+  const first = useWords() || FALLBACK;
+  const [added, setAdded] = useState<string[]>([]);
+  // How many of the assistant's reminders have made it across.
+  const [across, setAcross] = useState(0);
+  const [patches, setPatches] = useState(0);
+  const [version, setVersion] = useState(1);
+  const [works, setWorks] = useState(false);
+  const [act, setAct] = useState<"ready" | "updating" | "updated">("ready");
+
+  const its = [first, ...added];
+  const missing = across < its.length;
+
+  useEffect(() => {
+    if (act !== "updating") return;
+    const timer = setTimeout(() => {
+      if (BREAKS[(version - 1) % BREAKS.length]) setWorks(false);
+      setVersion(version + 1);
+      setAct("updated");
+    }, 1300);
+    return () => clearTimeout(timer);
+  }, [act, version]);
+
+  const ask = () => {
+    const pool = MORE.filter((item) => item !== first);
+    const next = pool.find((item) => !added.includes(item)) ?? `${pool[added.length % pool.length]} (${added.length})`;
+    setAdded([...added, next]);
+    if (works) setAcross(its.length + 1);
+    setAct("ready");
+  };
+  const patch = () => {
+    setAcross(its.length);
+    setPatches(patches + 1);
+    setWorks(true);
+    setAct("ready");
+  };
+
+  const message =
+    act === "updating"
+      ? "Updating…"
+      : act === "updated"
+        ? "Updated. Everything looks fine."
+        : missing
+          ? patches
+            ? "It said done. Look at your list."
+            : "It’s in one list. You look at the other."
+          : added.length > 0 && patches < 3
+            ? "Both lists match."
+            : patches >= 3
+              ? `That’s patch number ${patches}. We got past twenty.`
+              : "That fixed it.";
+  const main = "min-h-11 rounded-xl bg-ink px-5 py-2.5 text-sm font-medium text-paper";
+  const second = "min-h-11 rounded-xl border border-neutral-300 px-5 py-2.5 text-sm transition-colors hover:border-ink-muted dark:border-white/15";
+
+  return (
+    <Frame caption="Some updates are harmless. You can’t tell which from here.">
+      <div className="grid grid-cols-2 gap-1.5">
+        <Column title="The assistant’s" items={its} />
+        <Column title="Yours" items={its.slice(0, across)} lost={missing} />
+      </div>
+      <div className={`${stage} flex min-h-48 flex-col justify-between gap-4 p-4 text-center sm:min-h-44`}>
+        <div className={`${mono} flex justify-between`}>
+          <span>assistant v{version}</span>
+          <span>{patches} {patches === 1 ? "patch" : "patches"}</span>
+        </div>
+        <p role="status" className="text-balance text-lg font-semibold leading-snug tracking-tight">{message}</p>
+        <div className="flex min-h-11 flex-wrap justify-center gap-2">
+          {act !== "updating" &&
+            (missing ? (
+              <button type="button" onClick={patch} className={main}>
+                {patches ? "Patch it again" : "Write a patch to copy it across"}
+              </button>
+            ) : (
+              <>
+                {act === "ready" && patches > 0 && (
+                  <button type="button" onClick={() => setAct("updating")} className={main}>
+                    Update to v{version + 1}
+                  </button>
+                )}
+                <button type="button" onClick={ask} className={act === "updated" ? main : second}>
+                  Ask for another
+                </button>
+              </>
+            ))}
+        </div>
       </div>
     </Frame>
   );
