@@ -312,6 +312,8 @@ export const PROJECTS: Project[] = [
       "Redis"
     ],
     imageUrl: "/codebased/modules.webp",
+    videoUrl: "/codebased/launch.mp4",
+    videoPoster: "/codebased/launch-poster.webp",
     screenshots: [
       {
         url: "/codebased/home.webp",
