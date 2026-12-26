@@ -2,15 +2,18 @@ import type { Note } from "@/types";
 import ProjectGallery from "@/components/views/ProjectGallery";
 import { Jobs, Retrieval, Retry, Schedule, Terminal, Viewport } from "./Experiments";
 import StreamRetry from "./StreamRetry";
+import Code from "./Code";
+import { Formula, Frame } from "./Demo";
 import { ArrowUpRight } from "lucide-react";
 
 function GalleryExample() {
   return (
-    <div className="my-8">
+    <Frame caption="Scroll the strip, then open a screenshot and compare across screens.">
+      <div className="overflow-hidden rounded-xl border bg-[#f7f7f7] dark:bg-[#101010] [&>div]:border-b-0 [&>div]:p-4 sm:[&>div]:p-5 [&_h3]:font-sans [&_h3]:text-sm [&_h3]:not-italic">
       <ProjectGallery
         gallery={[
           {
-            title: "01 / A trip across three screens",
+            title: "A trip across three screens",
             note: "Demo data from the rider app, admin website and driver app.",
             layout: "phone",
             images: [
@@ -23,7 +26,8 @@ function GalleryExample() {
           },
         ]}
       />
-    </div>
+      </div>
+    </Frame>
   );
 }
 
@@ -38,36 +42,46 @@ const diagrams = {
   gallery: GalleryExample,
 };
 
+// Article bodies use `code` for chips and *word* for italic serif.
+function inline(text: string) {
+  return text.split(/(`[^`]+`|\*[^*]+\*)/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const inner = part.slice(1, -1);
+    return part.startsWith("`") ? (
+      <code key={i} className="rounded-md border bg-muted px-1.5 py-0.5 font-mono text-[0.82em] text-ink">
+        {inner}
+      </code>
+    ) : (
+      <em key={i} className="font-serif text-[1.18em] leading-none text-ink">
+        {inner}
+      </em>
+    );
+  });
+}
+
 export default function ArticleBody({ note }: { note: Note }) {
   return (
-    <div className="max-w-[34rem] space-y-10">
+    <div className="space-y-20">
       {note.sections.map((section, i) => {
         const Diagram = section.visual && diagrams[section.visual];
         return (
-          <section key={section.title} aria-labelledby={`section-${i}`} className="scroll-mt-8">
-            <h2 id={`section-${i}`} className="mb-3 scroll-mt-8 text-[15px] text-ink-muted">
+          <section key={section.title} id={`section-${i}`} className="scroll-mt-8">
+            <h2 className="mb-4 flex items-center gap-3 text-[17px] font-semibold text-ink after:h-px after:min-w-6 after:flex-1 after:bg-rule">
               {section.title}
             </h2>
-            <div className="space-y-3 text-[15px] leading-[1.7] text-ink-soft">
+            <div className="space-y-4 text-base leading-[1.75] text-ink-soft">
               {section.body.split(/\n{2,}/).map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+                <p key={paragraph}>{inline(paragraph)}</p>
               ))}
             </div>
-            {Diagram && <Diagram />}
-            {section.code && (
-              <figure className="mt-7 overflow-hidden rounded-sm border bg-neutral-950 text-neutral-100">
-                <figcaption className="border-b border-white/15 px-5 py-3 font-mono text-xs text-neutral-400">
-                  {section.code.label}
-                </figcaption>
-                <pre
-                  tabIndex={0}
-                  aria-label={section.code.label}
-                  className="overflow-x-auto p-5 font-mono text-[13px] leading-6"
-                >
-                  <code>{section.code.source}</code>
-                </pre>
-              </figure>
+            {section.quote && (
+              <p className="my-7 border-l-2 border-sky-400 pl-4 font-serif text-2xl italic leading-snug text-ink">
+                {section.quote}
+              </p>
             )}
+            {Diagram && <Diagram />}
+            {section.formula && <Formula parts={section.formula} />}
+            {section.code && <Code {...section.code} />}
           </section>
         );
       })}

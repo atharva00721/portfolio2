@@ -10,28 +10,29 @@ export const jobs: Note = {
   sections: [
     {
       title: "Start with the receipt",
-      body: `Picture a designer’s portfolio on a Friday evening. A visitor leaves an email address, describes a redesign and says they’re free on Tuesday. A background service is looking up information about the visitor’s company. It’s taking its time.
+      body: `Picture a visitor on a designer's portfolio on a Friday evening. They leave an email, describe a redesign and say they're free on Tuesday. Meanwhile something is looking up their company, slowly.
 
-Should the form keep spinning?
-
-The cleanest way I’ve found to answer that is to write the confirmation message first. “Your brief has been received” is a promise about saved information. “Your call is booked” is a promise about a calendar. “Your company profile is ready” is a third promise that the visitor never asked for.
-
-Mimick-Me connects an embedded assistant, a portfolio and a lead dashboard. I moved follow-up research into background jobs using QStash. The diagram shows which work the visitor needs to wait for. Try making the research provider slower.`,
+Should the form keep spinning? "Your brief has been received" is a promise about saved information. "Your company profile is ready" is a promise the visitor *never* asked for.`,
       visual: "jobs",
     },
     {
-      title: "Keep the original words",
-      body: `I’d make the brief useful on its own. A freelancer should be able to read “We need a redesign before our September launch” as soon as they open the dashboard. A generated summary can help scan a list of leads, but it’s a poor replacement for the one sentence where a client explained what matters.
+      title: "What runs later",
+      body: `Mimick-Me connects an embedded assistant, a portfolio and a lead dashboard. The lead email, and the optional research that goes into it, run in a delayed job scheduled with QStash, after the visitor already has their reply.
 
-That changes how I’d store the result. Keep submitted details separate from generated context. Give the research its own state and a time of last update. A missing result can then mean “pending” or “unavailable” without making the whole lead look broken.
-
-There’s a nice side effect. If someone corrects a company name manually, a slow job shouldn’t silently overwrite that change. Separate fields make the owner of each piece of information obvious.`,
+The job waits until the conversation has been quiet for two minutes. If the visitor is still typing, it schedules itself again.`,
     },
     {
-      title: "The gap between two successful calls",
-      body: `Moving the slow part to a queue creates a smaller, more interesting problem. What if the database saves the lead and the process stops just before publishing the job? The visitor got what they needed, but the dashboard might show “research pending” forever.
+      title: "Keep the original words",
+      body: `A freelancer should be able to read "We need a redesign before our September launch" as soon as they open the dashboard. A summary helps scan a list, but it's a poor replacement for that sentence.
 
-For a workflow where every follow-up matters, I’d consider a transactional outbox. In the same database transaction, write the brief and a small record describing the work owed. A publisher reads those records and sends the jobs. The outline below is a design option, separate from the live implementation.`,
+So I'd keep submitted details apart from generated context. A slow job then can't overwrite something a person corrected.`,
+      quote: "The brief should be useful before the research arrives.",
+    },
+    {
+      title: "The gap between two calls",
+      body: `A queue creates a smaller problem. If the database saves the lead and the process stops before publishing the job, the research never happens.
+
+Where every follow-up matters, I'd consider a transactional outbox. This is a design option, not what the live app does.`,
       code: {
         label: "Pseudocode · recording work owed",
         source: `transaction:
@@ -45,18 +46,16 @@ publisher:
       },
     },
     {
-      title: "Assume a job can turn up twice",
-      body: `Look at the last two lines. A publisher could stop after sending a job and before marking it published. On the next pass it may send the same job again. Delivery retries also matter when a worker saves the result but fails to acknowledge the request.
+      title: "Assume a job turns up twice",
+      body: `A publisher can stop after sending and before marking the task published, then send it again. A worker can save a result and fail to acknowledge it.
 
-I’d give each task a stable identity tied to the lead, the operation and the revision. Store one result for that identity. A second delivery of a completed task can then acknowledge it without attaching another research card. If the lead has changed, the worker should check that revision before applying its result.
-
-That protects the dashboard from duplicates. It doesn’t automatically prevent two overlapping workers from paying for the same external call. If that cost matters, I’d also claim the task before starting work and plan for a worker that disappears while holding the claim.`,
+I'd give each task an identity from the lead, the operation and the revision, and store one result for it. That stops duplicate research cards. It doesn't stop two overlapping workers paying for the same call. For that I'd claim the task first.`,
     },
     {
-      title: "Measure the delay someone actually feels",
-      body: `I’d track time to a saved brief and time to usable research separately. A third useful number is the age of the oldest pending job. A fast median can hide the handful of leads that never got picked up.
+      title: "Measure the delay someone feels",
+      body: `I'd track time to a saved brief and time to usable research separately, plus the age of the oldest pending job. A fast median can hide the leads that never got picked up.
 
-My favourite acceptance test here is simple. Turn the research provider off, submit a brief and open the dashboard. Can the freelancer still reply with enough detail to arrange the call? That’s the part of the product I want to keep working on a bad Friday evening.`,
+My acceptance test: turn the research provider off and submit a brief. Can the freelancer still arrange the call?`,
     },
   ],
   references: [

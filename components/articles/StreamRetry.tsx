@@ -1,88 +1,119 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Compare, Slider, badBox, button, card, goodBox } from "./Demo";
 
 const DEFAULT = 15;
 
-function Panel({ remembers }: { remembers: boolean }) {
-  const [value, setValue] = useState(DEFAULT);
-  const [touched, setTouched] = useState(false);
+// One stream and one thumb, fed to two renderers that only differ on retry.
+export default function StreamRetry() {
+  const [edit, setEdit] = useState<number | null>(null);
   const [step, setStep] = useState(0);
   const [attempt, setAttempt] = useState(0);
   const streaming = attempt > 0 && step < (attempt === 1 ? 2 : 3);
   const failed = attempt === 1 && step === 2;
   const complete = step === 3;
+  const arrived = attempt === 2 || step > 0;
 
   useEffect(() => {
     if (!streaming) return;
-    const id = setTimeout(() => setStep((s) => s + 1), 1600);
+    const id = setTimeout(() => setStep((s) => s + 1), step === 0 ? 700 : attempt === 1 ? 4000 : 1200);
     return () => clearTimeout(id);
-  }, [streaming, step]);
+  }, [streaming, step, attempt]);
+
+  // Moving the slider after the retry is a fresh edit, so both sides follow it again.
+  const [editedAfterRetry, setEditedAfterRetry] = useState(false);
 
   const run = () => {
-    if (failed) {
-      if (!remembers || !touched) setValue(DEFAULT);
-      setAttempt(2);
-    } else {
-      setValue(DEFAULT);
-      setTouched(false);
+    if (failed) setAttempt(2);
+    else {
+      setEdit(null);
+      setEditedAfterRetry(false);
       setAttempt(1);
     }
     setStep(0);
   };
 
-  const status = !attempt ? "Idle" : failed ? "Stream failed" : complete ? "Complete" : "Receiving";
+  const touched = edit !== null;
+  const lost = attempt === 2 && touched && edit !== DEFAULT && !editedAfterRetry;
+
+  const status = !attempt
+    ? "Waiting to start."
+    : failed
+      ? "Connection dropped."
+      : !complete
+        ? attempt === 1
+          ? "Receiving."
+          : "Sending it all again."
+        : null;
+
+  const screen = (remembers: boolean) => {
+    const value = !remembers && lost ? DEFAULT : (edit ?? DEFAULT);
+    return (
+      <div className={`${card} p-3`}>
+        <div className={`transition-opacity ${arrived ? "" : "opacity-20"}`}>
+          <Slider
+            label="Airflow"
+            shown={`${value}%`}
+            aria-label={`Airflow, ${remembers ? "keeps edit" : "newest wins"}`}
+            min={0}
+            max={100}
+            value={value}
+            disabled={!arrived}
+            onChange={(e) => {
+              setEdit(e.target.valueAsNumber);
+              if (attempt === 2) setEditedAfterRetry(true);
+            }}
+          />
+        </div>
+        <button
+          type="button"
+          disabled={!complete}
+          className={`mt-3 w-full rounded-lg py-1.5 text-[13px] ${
+            complete ? (!remembers && lost ? badBox : goodBox) : "border border-dashed text-ink-muted"
+          }`}
+        >
+          {complete ? "Apply" : failed ? "Apply locked" : "Waiting for stream"}
+        </button>
+      </div>
+    );
+  };
+
+  const hint = !attempt
+    ? "Start, then drag a slider before it drops."
+    : failed
+      ? touched
+        ? `You chose ${edit}%. Now retry.`
+        : "Move a slider, then retry."
+      : attempt === 1
+        ? "Drag it while the button is still missing."
+        : complete
+          ? touched
+            ? "Done."
+            : "Untouched, so both take 15%."
+          : "Retrying.";
 
   return (
-    <div className="rounded-xl border p-4">
-      <div className="flex justify-between text-xs text-ink-muted">
-        <span>{remembers ? "Remembers your edit" : "Newest message wins"}</span>
-        <span aria-live="polite">{status}</span>
-      </div>
-      <label className={`mt-6 block transition-opacity ${attempt ? "" : "opacity-30"}`}>
-        <span className="flex justify-between text-sm">
-          Airflow <span className="font-mono tabular-nums">{value}%</span>
-        </span>
-        <input
-          type="range"
-          min={0}
-          max={100}
-          value={value}
-          disabled={!attempt}
-          onChange={(e) => {
-            setValue(Number(e.target.value));
-            setTouched(true);
-          }}
-          className="mt-2 w-full accent-current"
-        />
-      </label>
-      <button
-        type="button"
-        disabled={!complete}
-        className="mt-3 w-full rounded-lg bg-ink py-2 text-sm text-paper transition-opacity disabled:opacity-25"
-      >
-        Apply
-      </button>
-      <button
-        type="button"
-        onClick={run}
-        disabled={streaming}
-        className="mt-2 w-full rounded-lg border py-2 text-sm disabled:opacity-40"
-      >
-        {failed ? "Retry" : attempt ? "Start over" : "Start stream"}
-      </button>
-    </div>
-  );
-}
-
-export default function StreamRetry() {
-  return (
-    <figure className="my-6">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Panel remembers={false} />
-        <Panel remembers />
-      </div>
-      <figcaption className="mt-3 text-xs text-ink-muted">A browser simulation of the behaviour.</figcaption>
-    </figure>
+    <Compare
+      caption="A browser simulation. Both sliders are the same thumb, and only the retry rule differs."
+      wrong={{
+        setting: "retry: newest wins",
+        body: screen(false),
+        note: status ?? (lost ? `Back to 15%. Your ${edit}% is gone.` : "The default wins."),
+      }}
+      right={{
+        setting: "retry: keeps edit",
+        body: screen(true),
+        note: status ?? (touched ? `Still your ${edit}%.` : "Takes the default."),
+      }}
+      controls={
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p aria-live="polite" className="text-[13px] text-ink-soft">{hint}</p>
+          <button type="button" onClick={run} disabled={streaming} className={button}>
+            {failed ? "Retry" : attempt ? "Start over" : "Start stream"}
+          </button>
+        </div>
+      }
+    />
   );
 }

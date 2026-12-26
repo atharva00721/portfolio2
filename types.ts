@@ -101,6 +101,10 @@ export interface Note {
   sections: {
     title: string;
     body: string;
+    /** One line pulled out under the body. */
+    quote?: string;
+    /** A rule shown as a row of pills under the demo. */
+    formula?: string[];
     visual?: "stream" | "schedule" | "retrieval" | "terminal" | "retry" | "jobs" | "gallery" | "viewport";
     code?: { label: string; source: string };
   }[];

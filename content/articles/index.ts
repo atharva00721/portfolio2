@@ -7,10 +7,7 @@ import { jobs } from "./jobs";
 import { gallery } from "./gallery";
 
 export const NOTES = [stream, dispatch, retrieval, terminal, booking, jobs, gallery].map((note) => {
-  const words = note.sections
-    .map((section) => section.body)
-    .join(" ")
-    .trim()
-    .split(/\s+/).length;
-  return { ...note, minutes: Math.ceil(words / 200) };
+  const text = [note.summary, ...note.sections.flatMap((section) => [section.body, section.quote ?? ""])];
+  const words = text.join(" ").trim().split(/\s+/).length;
+  return { ...note, words, minutes: Math.ceil(words / 200) };
 });

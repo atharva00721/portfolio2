@@ -127,16 +127,18 @@ const ART: Record<string, React.ReactNode> = {
   ),
 };
 
-export default function NoteArt({ slug }: { slug: string }) {
+/** `wide` letterboxes the same drawing onto a broader canvas, for the article hero. */
+export default function NoteArt({ slug, wide = false }: { slug: string; wide?: boolean }) {
   return (
-    <svg viewBox="0 0 400 250" aria-hidden="true" className="block h-auto w-full bg-[var(--art)] [--art:#f7f7f7] dark:[--art:#101010]">
+    <svg viewBox={wide ? "-80 0 560 250" : "0 0 400 250"} aria-hidden="true" className="block h-auto w-full bg-[var(--art)] [--art:#f7f7f7] dark:[--art:#101010]">
       <defs>
         <pattern id={`dots-${slug}`} width="20" height="20" patternUnits="userSpaceOnUse">
           <circle cx="1" cy="1" r="1" className="fill-neutral-300 dark:fill-white/10" />
         </pattern>
       </defs>
-      <rect width="400" height="250" fill={`url(#dots-${slug})`} />
-      {ART[slug]}
+      <rect x="-80" width="560" height="250" fill={`url(#dots-${slug})`} />
+      {/* A nested svg clips the drawing to its own canvas. */}
+      <svg width="400" height="250">{ART[slug]}</svg>
     </svg>
   );
 }
