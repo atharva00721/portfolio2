@@ -13,7 +13,7 @@ interface ProjectGalleryProps {
 }
 
 const arrowClass =
-  'inline-flex size-9 items-center justify-center rounded-full border border-rule text-ink-soft transition-colors hover:border-ink-muted hover:text-ink disabled:opacity-35';
+  'inline-flex size-9 items-center justify-center rounded-full border border-rule text-ink-soft transition-colors hover:border-ink-muted hover:text-ink aria-disabled:cursor-not-allowed aria-disabled:opacity-35';
 
 /** Stacked blurs, each masked closer to the edge, so the blur ramps up gradually. */
 const EdgeBlur: React.FC<{ side: 'left' | 'right'; visible: boolean }> = ({ side, visible }) => (
@@ -31,7 +31,7 @@ const EdgeBlur: React.FC<{ side: 'left' | 'right'; visible: boolean }> = ({ side
         />
       );
     })}
-    <div className={`absolute inset-0 from-paper/70 to-transparent ${side === 'left' ? 'bg-linear-to-r' : 'bg-linear-to-l'}`} />
+    <div className={`absolute inset-0 from-[var(--edge,var(--color-paper))]/70 to-transparent ${side === 'left' ? 'bg-linear-to-r' : 'bg-linear-to-l'}`} />
   </div>
 );
 
@@ -72,10 +72,10 @@ const Carousel: React.FC<{
           {group.note && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">{group.note}</p>}
         </div>
         <div className="flex shrink-0 gap-2" hidden={!edges.left && !edges.right}>
-          <button type="button" aria-label={`Scroll ${group.title} back`} disabled={!edges.left} onClick={() => scroll(-1)} className={arrowClass}>
+          <button type="button" aria-label={`Scroll ${group.title} back`} aria-disabled={!edges.left} onClick={() => edges.left && scroll(-1)} className={arrowClass}>
             <ChevronLeft size={16} aria-hidden="true" />
           </button>
-          <button type="button" aria-label={`Scroll ${group.title} forward`} disabled={!edges.right} onClick={() => scroll(1)} className={arrowClass}>
+          <button type="button" aria-label={`Scroll ${group.title} forward`} aria-disabled={!edges.right} onClick={() => edges.right && scroll(1)} className={arrowClass}>
             <ChevronRight size={16} aria-hidden="true" />
           </button>
         </div>
@@ -128,6 +128,7 @@ const ProjectGallery: React.FC<ProjectGalleryProps> = ({ gallery }) => {
   useEffect(() => {
     if (!isOpen) return;
     const dialog = dialogRef.current;
+    const opener = document.activeElement as HTMLElement | null;
     dialog?.showModal();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') move(1);
@@ -139,6 +140,7 @@ const ProjectGallery: React.FC<ProjectGalleryProps> = ({ gallery }) => {
     window.addEventListener('keydown', onKey);
     return () => {
       dialog?.close();
+      opener?.focus({ preventScroll: true });
       document.body.style.overflow = overflow;
       window.removeEventListener('keydown', onKey);
     };

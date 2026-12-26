@@ -217,7 +217,7 @@ export function Jobs() {
   return (
     <Compare
       caption="The visitor is waiting for proof the brief was saved, not for the research. Timings are made up."
-      wrong={{ setting: "research: in the request", body: timeline(false), note: "The form spins while research runs." }}
+      wrong={{ setting: "research: in the request", body: timeline(false), note: "The visitor waits while research runs." }}
       right={{ setting: "research: as a job", body: timeline(true), note: "The visitor can leave. Research carries on." }}
       controls={<Slider label="Research takes" shown={`${seconds} s`} min={1} max={20} value={seconds} onChange={(e) => setSeconds(e.target.valueAsNumber)} />}
     />
@@ -241,12 +241,14 @@ function History({ commands, fitted }: { commands: string[]; fitted: boolean }) 
   const box = useRef<HTMLDivElement>(null);
   const pinned = useRef(true);
   useEffect(() => {
+    if (!commands.length) pinned.current = true;
     if (pinned.current && box.current) box.current.scrollTop = box.current.scrollHeight;
   }, [commands]);
   return (
     <div
       ref={box}
       role="log"
+      aria-live={fitted ? "polite" : "off"}
       aria-label={fitted ? "History with fitted replies" : "History with one error"}
       tabIndex={0}
       onScroll={(e) => {
@@ -280,6 +282,7 @@ function History({ commands, fitted }: { commands: string[]; fitted: boolean }) 
 export function Terminal() {
   const [line, setLine] = useState("");
   const [commands, setCommands] = useState<string[]>([]);
+  const input = useRef<HTMLInputElement>(null);
   const run = (raw: string) => {
     if (!raw.trim()) return;
     setCommands((c) => [...c, raw.trim()]);
@@ -298,9 +301,11 @@ export function Terminal() {
             onSubmit={(e) => {
               e.preventDefault();
               run(line);
+              input.current?.focus();
             }}
           >
             <input
+              ref={input}
               aria-label="Terminal command"
               placeholder="type a command"
               className={`${card} min-w-0 flex-1 px-3 font-mono text-base sm:text-xs`}
@@ -320,7 +325,7 @@ export function Terminal() {
               </button>
             ))}
             {commands.length > 0 && (
-              <button type="button" className={`${button} ml-auto`} onClick={() => setCommands([])}>
+              <button type="button" className={`${button} ml-auto`} onClick={() => { setCommands([]); input.current?.focus(); }}>
                 Clear
               </button>
             )}
@@ -418,11 +423,11 @@ export function Viewport() {
       }}
       controls={
         <div className="flex items-end gap-2">
-          <button type="button" className={button} aria-label="Scroll back" disabled={!left} onClick={() => nudge(-1)}>
+          <button type="button" className={button} aria-label="Scroll back" aria-disabled={!left} onClick={() => left && nudge(-1)}>
             <ChevronLeft size={16} aria-hidden="true" />
           </button>
           <Slider label="Scroll offset" shown={`${at.offset} px`} min={0} max={at.max} value={at.offset} onChange={(e) => sync(e.target.valueAsNumber)} />
-          <button type="button" className={button} aria-label="Scroll forward" disabled={!right} onClick={() => nudge(1)}>
+          <button type="button" className={button} aria-label="Scroll forward" aria-disabled={!right} onClick={() => right && nudge(1)}>
             <ChevronRight size={16} aria-hidden="true" />
           </button>
         </div>

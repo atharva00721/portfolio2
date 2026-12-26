@@ -12,11 +12,11 @@ export const terminal: Note = {
       title: "An empty prompt asks a lot",
       body: `A blinking cursor is an invitation if you spend your day in a shell. On a landing page it can look like the site stopped loading.
 
-For Echelon Dev Society's DevHack launch, I wanted visitors to discover the event through a terminal puzzle. Some friction was the point. I wanted players to spend time on the answer, not on *where* to type or how to submit it. So the original opens with a welcome, a list of commands and the answer syntax.`,
+For Echelon Dev Society's DevHack launch, I wanted visitors to discover the event through a terminal puzzle. The puzzle was meant to slow people down. Finding out *where* to type wasn't. So once you're past its join screen, the original opens with a welcome, a list of commands and the answer syntax.`,
     },
     {
       title: "A typo deserves its own reply",
-      body: `Say a player works out the word and types it without the command. A generic "Incorrect" sends them back to the puzzle they had just solved.
+      body: `Say a player works out the word and types it without the command. A flat "Incorrect" makes them doubt an answer they already had right.
 
 I'd answer an unknown command with the list of commands, a bare \`solve\` with an example, and only a real guess with something about the puzzle. Here is a smaller puzzle I wrote for this article.`,
       visual: "terminal",
@@ -46,7 +46,7 @@ I'd announce new replies, keep focus in the input, and leave the view alone if s
       title: "Where the game should end",
       body: `On a second visit someone may just want the event time. DevHack has commands like \`countdown\` and \`about\` alongside the puzzle, so a curious visitor can play and a returning one can get on with their day.
 
-The test I'd run is to say nothing and watch a new player's first ten seconds. Did they find the input? Did one command make sense?`,
+To test it, I'd watch someone's first ten seconds without explaining anything. Did they find the input? Did their first command work?`,
     },
   ],
   references: [

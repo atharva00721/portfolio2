@@ -10,9 +10,9 @@ export const stream: Note = {
   sections: [
     {
       title: "Half a screen",
-      body: `An AI model sends an interface a few characters at a time. The slider shows up before the button does, so you reach for it. You drag it to 70. Then the connection drops.
+      body: `An AI model sends an interface a few characters at a time. The slider works before the button does, so you reach for it. You drag it to 70. Then the connection drops.
 
-What happens next is easy to get wrong. Start the stream, move the slider, let it fail, then retry.`,
+Start the stream, move the slider, let it fail, then retry.`,
       visual: "stream",
     },
     {
@@ -28,7 +28,7 @@ So OpenUI Device Kit remembers one extra bit for each slider: whether you have *
     },
     {
       title: "Know which screen you are remembering",
-      body: `Keeping a value is only safe if it is still the same question. A retry is accepted only for the document that was interrupted. A fresh start forgets everything, because 70 on one screen means nothing on another.`,
+      body: `Keeping a value is only safe if the retry belongs to the same screen. A retry is accepted only for the document that was interrupted. A fresh start forgets everything, because 70 on one screen means nothing on another.`,
     },
     {
       title: "Lock the button, not the slider",

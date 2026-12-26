@@ -18,7 +18,7 @@ At first, opening a screenshot went to a separate page. To compare two you had t
     {
       title: "A fade makes a promise",
       formula: ["fade", "=", "content past that edge"],
-      body: `A faded right edge says there's more over here. Leave it on at the end of a row and the interface is *lying*, while hiding the part you just scrolled over to read.
+      body: `A faded right edge says there's more over here. Leave it on at the end of a row and it blurs the very screenshot you scrolled over to see.
 
 A slide index breaks down when two and a half phones fit, or a trackpad stops between snap points. I only need two answers. Is there content past the left edge, and past the right?`,
       visual: "viewport",
@@ -46,7 +46,7 @@ It ignores pointer events, so a half-visible screenshot can still be tapped. In 
     },
     {
       title: "The last screenshot is my first test",
-      body: `I go to the end of the row, widen the browser, then switch to the keyboard. The forward arrow should stop offering movement, and if everything fits, both arrows go.
+      body: `I go to the end of the row, widen the browser, then switch to the keyboard. The forward arrow should switch off at the end without losing keyboard focus. If everything fits, both arrows disappear.
 
 The full viewer wraps around instead. The row has edges and the viewer is a loop.`,
     },

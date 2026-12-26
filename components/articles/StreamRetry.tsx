@@ -24,7 +24,11 @@ export default function StreamRetry() {
   // Moving the slider after the retry is a fresh edit, so both sides follow it again.
   const [editedAfterRetry, setEditedAfterRetry] = useState(false);
 
+  // What each side sent when Apply was pressed: [newest wins, keeps edit].
+  const [applied, setApplied] = useState<(number | null)[]>([null, null]);
+
   const run = () => {
+    setApplied([null, null]);
     if (failed) setAttempt(2);
     else {
       setEdit(null);
@@ -35,7 +39,8 @@ export default function StreamRetry() {
   };
 
   const touched = edit !== null;
-  const lost = attempt === 2 && touched && edit !== DEFAULT && !editedAfterRetry;
+  const resent = attempt === 2 && step > 0;
+  const lost = resent && touched && edit !== DEFAULT && !editedAfterRetry;
 
   const status = !attempt
     ? "Waiting to start."
@@ -48,6 +53,7 @@ export default function StreamRetry() {
         : null;
 
   const screen = (remembers: boolean) => {
+    const side = remembers ? 1 : 0;
     const value = !remembers && lost ? DEFAULT : (edit ?? DEFAULT);
     return (
       <div className={`${card} p-3`}>
@@ -62,18 +68,20 @@ export default function StreamRetry() {
             disabled={!arrived}
             onChange={(e) => {
               setEdit(e.target.valueAsNumber);
-              if (attempt === 2) setEditedAfterRetry(true);
+              setApplied([null, null]);
+              if (resent) setEditedAfterRetry(true);
             }}
           />
         </div>
         <button
           type="button"
           disabled={!complete}
+          onClick={() => setApplied((all) => all.map((old, i) => (i === side ? value : old)))}
           className={`mt-3 w-full rounded-lg py-1.5 text-[13px] ${
             complete ? (!remembers && lost ? badBox : goodBox) : "border border-dashed text-ink-muted"
           }`}
         >
-          {complete ? "Apply" : failed ? "Apply locked" : "Waiting for stream"}
+          {complete ? (applied[side] === null ? "Apply" : `Applied ${applied[side]}%`) : failed ? "Apply locked" : "Waiting for stream"}
         </button>
       </div>
     );
@@ -86,10 +94,10 @@ export default function StreamRetry() {
         ? `You chose ${edit}%. Now retry.`
         : "Move a slider, then retry."
       : attempt === 1
-        ? "Drag it while the button is still missing."
+        ? "Drag it while the button is still waiting."
         : complete
           ? touched
-            ? "Done."
+            ? "Now press Apply on each."
             : "Untouched, so both take 15%."
           : "Retrying.";
 
@@ -108,7 +116,7 @@ export default function StreamRetry() {
       }}
       controls={
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p aria-live="polite" className="text-[13px] text-ink-soft">{hint}</p>
+          <p className="text-[13px] text-ink-soft">{hint}</p>
           <button type="button" onClick={run} disabled={streaming} className={button}>
             {failed ? "Retry" : attempt ? "Start over" : "Start stream"}
           </button>

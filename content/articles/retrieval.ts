@@ -6,7 +6,7 @@ export const retrieval: Note = {
   topic: "Retrieval & AI",
   title: "Which line of code made the model say that?",
   summary:
-    "How I think about retrieval in Codebased, using a missing button, three small files and a question a language model can answer very convincingly and very badly.",
+    "A missing button, three small files, and a question a language model can answer convincingly while missing the file that matters.",
   sections: [
     {
       title: "A plausible wrong answer",
@@ -30,13 +30,15 @@ So I'd accept "editors see Export when the report is published", and ask for ano
       title: "Keep both ends of a call",
       body: `Split a repository into equal chunks and a function name can land in one chunk and its return statement in the next. Send a whole directory and you also send translations, generated clients and old tests that say "export" a lot.
 
-I'd start from a small unit that preserves the decision, like a function and its imports, and follow the reference when it delegates. I'd also pin each excerpt to a commit, so a component from yesterday isn't read against a policy from today.`,
+Codebased splits most source files at their functions and classes, and falls back to line ranges for the rest. Each piece keeps its file name and line numbers, so an answer can point at them. I also wrote a graph of imports and calls, so retrieval can look past the file that matched.
+
+What I'd add next is a commit on every excerpt, so a component from yesterday isn't read against a policy from today.`,
     },
     {
       title: "Test the search before the prompt",
       body: `I'd keep three questions as a fixture. "What file format is produced?" needs the serializer. "Why is the button missing?" needs the component and the policy. "Can a viewer download a report through the API?" has no answer in these three files.
 
-Then I'd look at the retrieved files before reading any prose. Missing evidence sends me back to indexing. Ignored evidence sends me to the prompt. A confident claim about an absent file means the assistant needs a way to say "I need to see one more thing."`,
+Then I'd look at the retrieved files before reading any prose. Missing evidence sends me back to indexing. Ignored evidence sends me to the prompt. If it makes a claim about a file it never saw, it needs to name the missing file and stop.`,
     },
   ],
   references: [

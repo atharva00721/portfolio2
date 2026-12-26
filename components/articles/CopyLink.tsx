@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Check, Link2 } from "lucide-react";
 
 export default function CopyLink() {
   const [status, setStatus] = useState("");
+  const timer = useRef(0);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href.split("#")[0]);
@@ -12,7 +13,8 @@ export default function CopyLink() {
     } catch {
       setStatus("Copy failed");
     }
-    window.setTimeout(() => setStatus(""), 2000);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setStatus(""), 2000);
   };
 
   return (

@@ -10,9 +10,9 @@ export const jobs: Note = {
   sections: [
     {
       title: "Start with the receipt",
-      body: `Picture a visitor on a designer's portfolio on a Friday evening. They leave an email, describe a redesign and say they're free on Tuesday. Meanwhile something is looking up their company, slowly.
+      body: `Picture a visitor on a designer's portfolio on a Friday evening. They open the chat, leave an email, describe a redesign and say they're free on Tuesday. Meanwhile something is looking up their company, slowly.
 
-Should the form keep spinning? "Your brief has been received" is a promise about saved information. "Your company profile is ready" is a promise the visitor *never* asked for.`,
+Should the chat make them wait for that? They only need to know their brief was *saved*. Holding the reply until the research is done delays the one thing they care about.`,
       visual: "jobs",
     },
     {
@@ -30,7 +30,7 @@ So I'd keep submitted details apart from generated context. A slow job then can'
     },
     {
       title: "The gap between two calls",
-      body: `A queue creates a smaller problem. If the database saves the lead and the process stops before publishing the job, the research never happens.
+      body: `Saving the lead and queuing the job are two separate steps, and something can fail between them. If the database saves the lead and the process stops before publishing the job, the research never happens.
 
 Where every follow-up matters, I'd consider a transactional outbox. This is a design option, not what the live app does.`,
       code: {

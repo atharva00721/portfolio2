@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Note } from "@/types";
 import ProjectGallery from "@/components/views/ProjectGallery";
 import { Jobs, Retrieval, Retry, Schedule, Terminal, Viewport } from "./Experiments";
@@ -10,7 +11,7 @@ import { ArrowUpRight } from "lucide-react";
 function GalleryExample() {
   return (
     <Frame caption="Scroll the strip, then open a screenshot and compare across screens.">
-      <div className="overflow-hidden rounded-xl border bg-[#f7f7f7] dark:bg-[#101010] [&>div]:border-b-0 [&>div]:p-4 sm:[&>div]:p-5 [&_h3]:font-sans [&_h3]:text-sm [&_h3]:not-italic">
+      <div className="overflow-hidden rounded-xl border bg-[#f7f7f7] [--edge:#f7f7f7] dark:bg-[#101010] dark:[--edge:#101010] [&>div]:border-b-0 [&>div]:p-4 sm:[&>div]:p-5 [&_h3]:font-sans [&_h3]:text-sm [&_h3]:not-italic">
       <ProjectGallery
         gallery={[
           {
@@ -48,10 +49,18 @@ const diagrams = {
   gallery: GalleryExample,
 };
 
-// Article bodies use `code` for chips and *word* for italic serif.
+// Article bodies use `code` for chips, *word* for italic serif and [text](/path) for links.
 function inline(text: string) {
-  return text.split(/(`[^`]+`|\*[^*]+\*)/).map((part, i) => {
+  return text.split(/(`[^`]+`|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/).map((part, i) => {
     if (i % 2 === 0) return part;
+    if (part.startsWith("[")) {
+      const [text, href] = part.slice(1, -1).split("](");
+      return (
+        <Link key={i} href={href} className="text-ink underline decoration-rule underline-offset-4 hover:decoration-ink">
+          {text}
+        </Link>
+      );
+    }
     const inner = part.slice(1, -1);
     return part.startsWith("`") ? (
       <code key={i} className="rounded-md border bg-muted px-1.5 py-0.5 font-mono text-[0.82em] text-ink">

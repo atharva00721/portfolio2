@@ -7,11 +7,11 @@ import { Compare, Frame, Toggle, bad, button, card, good, mono } from "./Demo";
 const WAIT = 5000;
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-// The last demo remembers how the reader treated the first one.
+// The last demo remembers the reader's worst run on the first one.
 let firstRun = 0;
 const listeners = new Set<() => void>();
 const remember = (n: number) => {
-  firstRun = n;
+  firstRun = Math.max(firstRun, n);
   listeners.forEach((listener) => listener());
 };
 const useFirstRun = () =>
@@ -130,7 +130,7 @@ export function PressOnce() {
   }, [done, n]);
 
   return (
-    <Frame caption={done ? "No cabs were harmed. Or ordered." : "One press is plenty."}>
+    <Frame caption={done ? "No cabs were harmed. Or ordered." : "Station to home."}>
       <Trip>
         <div role="status" className="contents">
           {done && (
@@ -158,8 +158,8 @@ export function PressOnce() {
             {presses.map((at, i) => (
               <span
                 key={i}
-                style={{ left: `${(at / WAIT) * 100}%` }}
-                className={`absolute top-3 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full first-of-type:translate-x-0 ${i ? "bg-pink-500" : "bg-sky-400"}`}
+                style={{ left: `${Math.min(at / WAIT, 1) * 100}%` }}
+                className={`absolute top-3 size-2.5 -translate-y-1/2 rounded-full ${i ? (at > WAIT * 0.97 ? "-translate-x-full bg-pink-500" : "-translate-x-1/2 bg-pink-500") : "bg-sky-400"}`}
               />
             ))}
             <span className={`${mono} absolute left-0 top-5`}>0s</span>
@@ -169,7 +169,7 @@ export function PressOnce() {
             <span>
               {n > 1 ? (
                 <>
-                  You trusted me for <strong className={bad}>{(presses[1] / 1000).toFixed(1)} seconds</strong>.
+                  You trusted me for <strong className={bad}>{Math.max(0.1, presses[1] / 1000).toFixed(1)} seconds</strong>.
                 </>
               ) : (
                 <>
@@ -211,9 +211,9 @@ export function GuessThree() {
   return (
     <Frame caption="An app that says nothing leaves you alone with this clock.">
       <div className={`${stage} px-4 py-8 text-center`}>
-        <p role="status" className="min-h-20 text-balance">
+        <p role="status" className="min-h-28 text-balance">
           {held === null || holding ? (
-            <span className="text-sm text-ink-muted">{holding ? "…" : "Three seconds. No counting."}</span>
+            <span className="text-sm text-ink-muted">{holding ? <span aria-hidden="true">…</span> : "Three seconds. No counting."}</span>
           ) : (
             <>
               <span className="block font-mono text-4xl tabular-nums tracking-tight">{held.toFixed(2)}s</span>
@@ -457,7 +457,9 @@ export function PressAgain() {
               <p className="mt-2 max-w-sm text-pretty text-sm leading-relaxed text-ink-muted">
                 {before > 1
                   ? `At the top of this page the same thumb ordered ${before}. You didn’t get more patient. The button got better manners.`
-                  : "You never had to wonder. That’s all a good button is."}
+                  : n > 1
+                    ? "Every press got an answer. None of them got you a second cab."
+                    : "You never had to wonder. That’s all a good button is."}
               </p>
             </>
           )}
@@ -474,7 +476,7 @@ export function PressAgain() {
               {n > 0 && (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-y-0 left-0 w-full origin-left bg-sky-400/40 motion-safe:animate-[fill-up_5s_linear_both]"
+                  className="absolute inset-y-0 left-0 w-full origin-left bg-sky-400/40 motion-reduce:hidden motion-safe:animate-[fill-up_5s_linear_both]"
                 />
               )}
               <span className="relative">{n ? "Booking…" : "Book cab"}</span>

@@ -16,8 +16,7 @@ export const press: Note = {
       title: "About what just happened",
       body: `The button worked the first time. It needed five seconds, and it didn’t think to mention that.
 
-From where you’re sitting, a slow button and a broken button are the same button. Neither one moves. So if you pressed it again, you did the sensible thing, the thing people do to lifts and pedestrian crossings. You weren’t being impatient. You were asking a question.`,
-      quote: "Did you hear me?",
+From where you’re sitting, a slow button and a broken button are the same button. Neither one moves. So if you pressed it again, you did the sensible thing, the thing people do to lifts and pedestrian crossings. You were asking if it heard you.`,
     },
     {
       title: "Your clock against mine",
@@ -37,9 +36,9 @@ Hold the button. Let go when you think *three seconds* have passed. No counting 
 
 So it moved the arrival gates *further away*. Now people spent those minutes walking, and by the time they reached the carousel their bags were there. The complaints stopped.
 
-I can’t find an original source for it, so treat it as a fable. I think it gets retold because everyone who hears it recognises themselves. A wait with something in it is a different thing from a wait with nothing in it.
+I can’t find an original source for it, so treat it as a fable. I think it gets retold because everyone who hears it recognises themselves. Walking feels like getting somewhere. Standing at an empty belt feels like being forgotten.
 
-The numbers behind this are older than the web. A tenth of a second feels instant. Up to about a second, you notice the delay but keep your train of thought. At around ten, your attention walks off without you. Jakob Nielsen published those limits in 1993, and pointed out that the advice had barely changed since 1968.
+On a screen the limits are much shorter, and older than the web. A tenth of a second feels instant. Up to about a second, you notice the delay but keep your train of thought. At around ten, your attention walks off without you. Jakob Nielsen published those limits in 1993, and pointed out that the advice had barely changed since 1968.
 
 My button took five seconds. Long enough to doubt it, too short to go and make tea.`,
     },
@@ -49,7 +48,7 @@ My button took five seconds. Long enough to doubt it, too short to go and make t
 
 You could switch the button off after one press. That works until the app gives up waiting and has to switch it back on.
 
-The trick I like is to stop fighting the second press and make it *harmless*. Think of a cloakroom. When you decide to book, your phone writes a number on a ticket. Every press after that hands over the same ticket. The server looks at it and says: I already have this one, here’s your cab.`,
+The trick I like is to stop fighting the second press and make it *harmless*. Picture a numbered ticket. When you decide to book, your phone writes a number on it. Every press after that hands over the same ticket. The server looks at it and says: I already have this one, here’s your cab.`,
       visual: "tickets",
       formula: ["one decision", "=", "one ticket", "=", "one cab"],
     },
@@ -59,7 +58,7 @@ The trick I like is to stop fighting the second press and make it *harmless*. Th
 
 I used one in Yaan, a cab platform I built mostly solo. If a rider retries with the same details, the app reuses the same key. If they change the pickup time, they get a new one, because that’s a new decision and deserves its own cab.
 
-That’s the part I find beautiful. The hard question was never about networks. It was: *when does a person mean the same thing twice?*`,
+So before any of the network code, there’s a question to answer: when does a person *mean the same thing* twice?`,
     },
     {
       title: "Once more, with feeling",

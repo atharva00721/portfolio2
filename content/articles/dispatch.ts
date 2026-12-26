@@ -6,7 +6,7 @@ export const dispatch: Note = {
   topic: "PostgreSQL",
   title: "What if two dispatchers pick the same car?",
   summary:
-    "A schedule can be accurate when it loads and wrong by the time you press Save. Here’s where I draw the line between a helpful interface and a database guarantee.",
+    "A schedule can be accurate when it loads and wrong by the time you press Save. The screen can help, but the database has to decide.",
   sections: [
     {
       title: "The ten minutes that matter",
@@ -23,7 +23,7 @@ In the diagram a reservation includes its start and excludes its end, so a trip 
     },
     {
       title: "Checking twice can still lose",
-      body: `Suppose the server checks availability again on Save. Request A checks, then request B checks, and both finish reading before either writes. Both can honestly report that the slot was free.
+      body: `Suppose the server checks availability again on Save. Request A checks, then request B checks, and both finish reading before either writes. Both see an empty slot.
 
 Yaan combines transactional locking with an overlap rule in PostgreSQL. This is a small, independent version of the rule, for a scratch database where you can install \`btree_gist\`.`,
       quote: "A check tells me what was true. A constraint decides what can be written.",
@@ -31,7 +31,7 @@ Yaan combines transactional locking with an overlap rule in PostgreSQL. This is 
         label: "SQL · simplified example",
         source: `CREATE EXTENSION IF NOT EXISTS btree_gist;
 
-CREATE TEMP TABLE slots (
+CREATE TABLE slots (
   car integer NOT NULL,
   occupied tstzrange NOT NULL CHECK (NOT isempty(occupied)),
   active boolean NOT NULL DEFAULT true,

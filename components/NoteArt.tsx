@@ -38,16 +38,11 @@ const ART: Record<string, React.ReactNode> = {
         <rect x="110" y="60" width="180" height="50" rx="14" className="fill-ink" />
         <text x="200" y="90" textAnchor="middle" className="fill-paper text-[15px] font-medium">Book cab</text>
       </g>
-      {[0, 1, 2].map((i) => (
-        <circle key={i} cx="262" cy="98" r={12 + i * 11} className="fill-none stroke-pink-500" opacity={0.8 - i * 0.25} />
-      ))}
+      <circle cx="262" cy="98" r="12" className="fill-none stroke-sky-400" />
       <path d="M40 200H360" className={line} strokeDasharray="6 6" />
-      <Taxi x={284} y={168} />
-      {[0, 1, 2].map((i) => (
-        <g key={i} className={`${move} -translate-x-[320px] group-hover:translate-x-0`} style={{ transitionDelay: `${i * 130}ms` }}>
-          <Taxi x={208 - i * 76} y={168} />
-        </g>
-      ))}
+      <g className={`${move} -translate-x-[130px] group-hover:translate-x-0`}>
+        <Taxi x={168} y={168} />
+      </g>
     </>
   ),
   "surviving-a-dropped-stream": (
@@ -105,7 +100,7 @@ const ART: Record<string, React.ReactNode> = {
       <text x="82" y="108" className="fill-ink-muted font-mono text-[12px]">access restricted.</text>
       <text x="82" y="136" className="fill-ink font-mono text-[12px]">$ help</text>
       <rect x="128" y="125" width="8" height="14" className={`${sky} motion-safe:group-hover:animate-pulse`} />
-      <text x="82" y="170" className={`fill-sky-400 font-mono text-[11px] ${fade} opacity-0 group-hover:opacity-100`}>try: ls, whoami, hint</text>
+      <text x="82" y="170" className={`fill-sky-400 font-mono text-[11px] ${fade} opacity-0 group-hover:opacity-100`}>try: hint, solve</text>
     </>
   ),
   "missing-booking-response": (

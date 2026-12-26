@@ -10,7 +10,7 @@ export const badBox = "border border-pink-500 bg-pink-500/10";
 export const mono = "font-mono text-[11px] text-ink-muted";
 export const card = "rounded-lg border border-neutral-200 bg-white dark:border-white/10 dark:bg-[#1a1a1a]";
 export const button =
-  "rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-[13px] transition-colors hover:border-ink-muted disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:bg-[#1a1a1a]";
+  "rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-[13px] transition-colors hover:border-ink-muted disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 dark:border-white/10 dark:bg-[#1a1a1a]";
 
 const surface = "rounded-xl border border-neutral-200 bg-[#f7f7f7] dark:border-white/10 dark:bg-[#101010]";
 const dots =
@@ -27,7 +27,7 @@ export function Frame({ children, caption }: { children: ReactNode; caption: str
   );
 }
 
-type Side = { setting: string; body: ReactNode; note: ReactNode };
+type Side = { setting: string; body: ReactNode; note: string };
 
 export function Compare({
   wrong,
@@ -47,7 +47,7 @@ export function Compare({
           <div key={side.setting} role="group" aria-label={`${i ? "Better" : "Worse"}: ${side.setting}`} className={`${surface} flex min-w-0 flex-col overflow-hidden`}>
             <p className={`${mono} border-b bg-paper px-3 py-2.5 text-center`}>{side.setting}</p>
             <div className={`${dots} flex-1 p-3`}>{side.body}</div>
-            <p role="status" className="flex min-h-16 items-center gap-2.5 border-t bg-paper px-3 py-2.5 text-xs leading-relaxed text-ink-soft">
+            <p className="flex min-h-16 items-center gap-2.5 border-t bg-paper px-3 py-2.5 text-xs leading-relaxed text-ink-soft">
               <span
                 aria-hidden="true"
                 className={`grid size-4 shrink-0 place-items-center rounded-full ${i ? "bg-sky-400 text-black" : "bg-neutral-400 text-white dark:bg-neutral-600"}`}
@@ -60,6 +60,10 @@ export function Compare({
         ))}
       </div>
       <div className={`${surface} px-4 py-3`}>{controls}</div>
+      {/* One announcement per change, rather than one from each side. */}
+      <p role="status" className="sr-only">
+        {wrong.note === right.note ? wrong.note : `${wrong.setting}: ${wrong.note} ${right.setting}: ${right.note}`}
+      </p>
     </Frame>
   );
 }
