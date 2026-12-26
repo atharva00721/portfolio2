@@ -192,6 +192,56 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
+    slug: "openui-device-kit",
+    title: "OpenUI Device Kit",
+    category: "Embedded UI",
+    featured: true,
+    description: "A C++ renderer that turns streamed OpenUI into native LVGL widgets and keeps your edits when the stream drops.",
+    longDescription: "OpenUI is a language AI models can use to describe an interface, and it usually ends up in a browser. I wanted the same output on the small screens found on devices. This renderer builds native LVGL widgets while the response is still arriving, and handles the awkward case where the connection fails halfway through an edit.",
+    techStack: [
+      "C++17",
+      "LVGL",
+      "Node.js",
+      "WebAssembly",
+      "CMake",
+      "ESP-IDF"
+    ],
+    imageUrl: "/openui-device-kit/cover.webp",
+    codeUrl: "https://github.com/atharva00721/openui-device-kit",
+    demoUrl: "https://spectre-panel.vercel.app",
+    gallery: [
+      {
+        title: "Losing the Stream Mid-Edit",
+        note: "Frames from the C++ renderer running on a desktop, enlarged from 480 × 360.",
+        layout: "wide",
+        images: [
+          { url: "/openui-device-kit/edit.webp", alt: "The slider moves from 42% to 70% while the interface is still arriving" },
+          { url: "/openui-device-kit/interrupted.webp", alt: "The stream fails, so Apply locks and the 70% edit stays" },
+          { url: "/openui-device-kit/recovered.webp", alt: "The retry finishes, the edit is still 70% and Apply unlocks" }
+        ]
+      }
+    ],
+    workflow: [
+      "Parse: The official OpenUI parser reads the response as it streams in.",
+      "Check: Each partial result becomes a small, size-limited frame. An invalid frame never replaces the last good screen.",
+      "Draw: The C++ library builds real LVGL widgets from that frame. It needs no browser or Node.js of its own.",
+      "Act: Apply unlocks only after the full response arrives, and each press sends one event."
+    ],
+    challenges: [
+      "A retry should not undo your work: The new response brings its own default values. An edit survives only when the retry is for the same document and the same control.",
+      "Half an interface can look finished: A dropped connection could leave a working button on an incomplete screen, so Apply stays locked until the stream ends properly.",
+      "Updates can arrive during a drag: The renderer holds the newest layout until the slider is released, so the control does not move under your finger."
+    ],
+    limitations: [
+      "It has not been tested on a physical screen yet. The ESP32-S3 firmware compiles, but does not drive a display.",
+      "It supports a limited set of OpenUI components, with one slider and one Apply action per document.",
+      "The playground on the live site is a browser simulation. The native renderer runs from the source code."
+    ],
+    futureGoals: [
+      "Run it on an ESP32-S3 with a real display."
+    ]
+  },
+  {
     slug: "mimick-me",
     title: "Mimick-Me",
     category: "AI tools",
@@ -331,12 +381,11 @@ export const PROJECTS: Project[] = [
     category: "Productivity",
     featured: false,
     description: "Turn a prompt into a slide deck, then edit the outline, layout and theme.",
-    longDescription: "Gemini produces an initial outline. A live preview lets the author refine individual sections, swap themes and collaborate on slides over WebSockets.",
+    longDescription: "Gemini produces an initial outline. A live preview lets the author refine individual sections and swap themes.",
     techStack: [
       "Next.js",
       "Gemini",
       "Zustand",
-      "WebSockets",
       "PostgreSQL"
     ],
     imageUrl: "/presently/hero.webp",
