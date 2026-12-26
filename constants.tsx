@@ -4,6 +4,13 @@ import { Project, Experience, Social, SkillCategory, BlogPost, PlaygroundItem } 
 export const EMAIL = "atharvaraj@gmail.com";
 export const PHONE = "+91 7471134354";
 
+export const PAGES: [href: string, label: string][] = [
+  ["/projects", "Projects"],
+  ["/experience", "Experience"],
+  ["/notes", "Blog"],
+  ["/resume.pdf", "Résumé"],
+];
+
 export const SOCIALS: Social[] = [
   { name: "GitHub", link: "https://github.com/atharva00721", label: "@atharva00721" },
   { name: "LinkedIn", link: "https://linkedin.com/in/atharvarajthakur", label: "Atharva Raj Singh Thakur" },

@@ -84,7 +84,7 @@ function DashedList({ items }: { items: string[] }) {
   return (
     <ul className="space-y-2">
       {items.map((item) => (
-        <li key={item} className="border-b border-dashed pb-2 text-sm leading-relaxed text-ink-muted">{item}</li>
+        <li key={item} className="border-b border-dashed pb-2 text-sm leading-relaxed text-ink-muted last:border-0">{item}</li>
       ))}
     </ul>
   );
@@ -121,29 +121,30 @@ export default async function ProjectPage({ params }: Params) {
   }
   const hasMetrics = metricRows.length > 0 || project.slug === "yaan";
 
+  const next = PROJECTS[(PROJECTS.indexOf(project) + 1) % PROJECTS.length];
   const relatedNotes = NOTES.filter((note) => note.project === project.slug);
   const galleryGroups = [
     ...(project.gallery ?? []),
     ...(project.screenshots?.length
-      ? [{ title: "Screenshots", layout: "wide" as const, images: project.screenshots }]
+      ? [{ title: "Screenshots", layout: "wide" as const, cropped: true, images: project.screenshots }]
       : []),
   ];
 
-  const tag = "border px-2 py-1 font-mono text-[10px] uppercase tracking-widest";
+  const tag = "border px-2 py-1 font-mono text-[11px] uppercase tracking-wider";
   const action = "flex items-center gap-2 px-6 py-3 text-sm font-bold uppercase tracking-wider transition-colors";
 
   return (
     <article>
-      <div className="sticky top-0 z-30 border-b bg-paper/85 p-4 backdrop-blur-sm">
-        <Link href="/projects" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest transition-colors hover:text-purple-500">
+      <div className="sticky top-0 z-30 border-b bg-paper/85 px-6 py-2 backdrop-blur-sm md:px-8">
+        <Link href="/projects" className="-ml-1 inline-flex items-center gap-2 py-2 text-xs font-bold uppercase tracking-widest transition-colors hover:text-highlight">
           <ChevronLeft size={14} aria-hidden="true" /> Back to Projects
         </Link>
       </div>
 
-      <header className="flex flex-col justify-between gap-6 border-b p-6 md:flex-row md:items-center md:p-12">
+      <header className="flex flex-col justify-between gap-6 border-b px-6 py-8 md:flex-row md:items-center md:px-8 md:py-12">
         <div className="min-w-0">
           <h1 className="font-serif text-4xl md:text-6xl">{project.title}</h1>
-          <div className="mt-2 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center gap-2">
             {project.category && <span className={tag}>{project.category}</span>}
             {project.featured && (
               <span className={`${tag} border-purple-500/20 bg-purple-500/10 text-highlight`}>Featured</span>
@@ -173,7 +174,7 @@ export default async function ProjectPage({ params }: Params) {
               {project.videoUrl ? (
                 <ProjectVideo src={project.videoUrl} poster={project.videoPoster ?? project.imageUrl} title={project.title} />
               ) : (
-                <div className="relative aspect-video overflow-hidden rounded-sm border bg-muted">
+                <div className="relative aspect-[7/4] overflow-hidden rounded-sm border bg-muted">
                   <NextImage
                     src={project.imageUrl!}
                     alt={`${project.title} preview`}
@@ -213,11 +214,11 @@ export default async function ProjectPage({ params }: Params) {
           )}
 
           {relatedNotes.length > 0 && (
-            <Block id="related-notes" title="Engineering Notes">
+            <Block id="related-notes" title="Related articles">
               <ul className="divide-y border-y">
                 {relatedNotes.map((note) => (
                   <li key={note.slug}>
-                    <Link href={`/notes/${note.slug}`} className="flex items-center justify-between gap-5 py-4 font-serif text-xl leading-tight transition-colors hover:text-purple-500">
+                    <Link href={`/notes/${note.slug}`} className="flex items-center justify-between gap-5 py-4 font-serif text-xl leading-tight transition-colors hover:text-highlight">
                       {note.title}
                       <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
                     </Link>
@@ -229,6 +230,8 @@ export default async function ProjectPage({ params }: Params) {
         </div>
 
         <aside className="min-w-0 border-b lg:col-span-4">
+          {/* A short sidebar follows the reader. A long one would hide its own end. */}
+          <div className={project.limitations?.length ? "" : "lg:sticky lg:top-14"}>
           {project.role && (
             <Block id="role" title="Role"><p className="text-sm font-medium">{project.role}</p></Block>
           )}
@@ -260,14 +263,18 @@ export default async function ProjectPage({ params }: Params) {
           {!!project.futureGoals?.length && (
             <Block id="future-goals" title="Future Goals"><DashedList items={project.futureGoals.slice(0, 4)} /></Block>
           )}
+          </div>
         </aside>
       </div>
 
       {galleryGroups.length > 0 && <ProjectGallery gallery={galleryGroups} />}
 
-      <Link href="/projects" className="group flex items-center justify-between p-6 font-serif text-xl italic transition-colors hover:bg-muted md:p-8">
-        View All Projects
-        <ArrowRight size={20} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+      <Link href={`/projects/${next.slug}`} className="group flex items-center justify-between gap-6 p-6 transition-colors hover:bg-muted md:p-8">
+        <span>
+          <span className="block font-mono text-[11px] uppercase tracking-wider text-ink-muted">Next project</span>
+          <span className="mt-1 block font-serif text-2xl">{next.title}</span>
+        </span>
+        <ArrowRight size={20} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-1" />
       </Link>
     </article>
   );

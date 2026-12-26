@@ -1,6 +1,6 @@
 export default function Intro() {
   return (
-    <section className="border-b p-6 md:p-12">
+    <section className="border-b px-6 py-10 md:px-8 md:py-12">
       <h2 className="mb-6 font-serif text-3xl leading-tight uppercase md:text-5xl">
         Meet Your<br />New Favourite<br />Developer
       </h2>
@@ -9,7 +9,7 @@ export default function Intro() {
         I built Yaan’s booking and dispatch platform mostly solo for a client in Indore.
       </p>
       <div className="flex flex-wrap gap-3 text-xs font-bold uppercase tracking-wider sm:gap-4 sm:text-sm">
-        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="bg-ink px-4 py-3 text-paper hover:opacity-85 sm:px-6">Read Resume</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="bg-ink px-4 py-3 text-paper hover:opacity-85 sm:px-6">Read résumé</a>
         <a href="#contact" className="border border-neutral-300 px-4 py-3 hover:bg-muted sm:px-6 dark:border-neutral-700">Contact</a>
       </div>
     </section>

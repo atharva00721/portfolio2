@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ExperiencePage() {
   return (
     <>
-      <PageHeader title={<>Work<br />History</>}>My professional journey and contributions.</PageHeader>
+      <PageHeader title={<>Work<br />History</>}>Where I’ve worked, and what I did there.</PageHeader>
       <ExperienceList />
       <Education />
     </>

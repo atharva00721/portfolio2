@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <PageHeader title={<>Selected<br />Works</>}>A collection of projects I’ve worked on.</PageHeader>
+      <PageHeader title={<>Selected<br />Works</>}>Client work and side projects, with the decisions behind them.</PageHeader>
       <div className="grid grid-cols-1 gap-px bg-rule md:grid-cols-2">
         {PROJECTS.map(project => (
           <div key={project.slug} className="min-w-0 bg-paper last:odd:md:col-span-2">
-            <ProjectEntry project={project} />
+            <ProjectEntry project={project} heading="h2" />
           </div>
         ))}
       </div>

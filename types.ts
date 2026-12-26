@@ -67,6 +67,8 @@ export interface Project {
     title: string;
     note?: string;
     layout: 'phone' | 'wide';
+    /** Trim every image to one shape, so the row keeps its height while they load. */
+    cropped?: boolean;
     images: { url: string; alt: string }[];
   }[];
   role?: string;

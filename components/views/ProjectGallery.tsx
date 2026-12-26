@@ -55,7 +55,8 @@ const Carousel: React.FC<{
   useEffect(() => {
     if (!track.current) return;
     const observer = new ResizeObserver(updateEdges);
-    observer.observe(track.current);
+    // The images can change width while the track itself stays the same.
+    for (const el of [track.current, ...track.current.children]) observer.observe(el);
     return () => observer.disconnect();
   }, [updateEdges]);
 
@@ -98,7 +99,7 @@ const Carousel: React.FC<{
                   width={phone ? 640 : 1600}
                   height={phone ? 1391 : 1000}
                   sizes={phone ? '(min-width: 1024px) 220px, (min-width: 640px) 30vw, 44vw' : '(min-width: 640px) 900px, 88vw'}
-                  className={`h-auto w-full border border-rule ${phone ? 'rounded-2xl' : 'rounded-sm'}`}
+                  className={`w-full border border-rule ${group.cropped ? 'aspect-video object-cover object-top' : 'h-auto'} ${phone ? 'rounded-2xl' : 'rounded-sm'}`}
                 />
               </button>
               <figcaption className="mt-2 text-xs text-ink-muted">{image.alt}</figcaption>

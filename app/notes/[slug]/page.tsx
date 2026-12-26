@@ -56,7 +56,7 @@ export default async function NotePage({ params }: Params) {
 
   return (
     <>
-      <article className="border-b px-4 pb-14 pt-5 sm:px-6">
+      <article className="border-b px-6 pb-14 pt-5 md:px-8">
         <div className="flex items-center justify-between gap-3">
           <Link
             href="/notes"
@@ -76,10 +76,8 @@ export default async function NotePage({ params }: Params) {
           </div>
         )}
 
-        <div className="mt-8 grid gap-8 md:mt-12 md:grid-cols-[11rem_minmax(0,1fr)]">
-          <ArticleNav items={items} words={note.words} minutes={note.minutes} />
-          <div className="min-w-0 max-w-[36rem]">
-            <header id="top" className="mb-12 scroll-mt-8">
+        <div className="mt-8 grid gap-x-10 gap-y-8 md:mt-12 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-y-12">
+          <header id="top" className="min-w-0 max-w-[36rem] scroll-mt-8 md:col-start-2">
               <p className="flex flex-wrap items-center gap-x-3 text-sm text-ink-muted">
                 <span>{note.topic}</span>
                 {project && (
@@ -91,9 +89,11 @@ export default async function NotePage({ params }: Params) {
                   </>
                 )}
               </p>
-              <h1 className="mt-4 text-balance text-2xl font-semibold leading-snug tracking-tight">{note.title}</h1>
+              <h1 className="mt-4 text-balance text-[1.75rem] font-semibold leading-tight md:text-3xl tracking-tight">{note.title}</h1>
               <p className="mt-4 text-base leading-[1.75] text-ink-soft">{note.summary}</p>
-            </header>
+          </header>
+          <ArticleNav items={items} words={note.words} minutes={note.minutes} />
+          <div className="min-w-0 max-w-[36rem] md:col-start-2">
             <ArticleBody note={note} />
           </div>
         </div>
@@ -101,7 +101,7 @@ export default async function NotePage({ params }: Params) {
 
       <Link href={`/notes/${next.slug}`} className="group flex items-center justify-between gap-6 p-6 transition-colors hover:bg-muted md:p-8">
         <span>
-          <span className="block font-mono text-[10px] uppercase tracking-widest text-ink-muted">Next article</span>
+          <span className="block font-mono text-[11px] uppercase tracking-wider text-ink-muted">Next article</span>
           <span className="mt-2 block text-lg font-medium leading-snug">{next.title}</span>
         </span>
         <ArrowRight size={20} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-1" />

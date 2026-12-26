@@ -25,8 +25,8 @@ function Guide({ className, name }: { className: string; name: string }) {
 export default function NotesPage() {
   const [first, ...rest] = NOTES;
   return (
-    <div className="border-b px-5 py-12 md:px-10 md:py-20">
-      <div className="mx-auto max-w-[46rem]">
+    <div className="px-6 py-12 md:px-8 md:py-20">
+      <div>
         <header>
           <h1 className="text-[2.6rem] font-medium leading-[1.08] tracking-[-0.035em] md:text-6xl">
             <span className="relative block w-fit">
@@ -61,9 +61,10 @@ export default function NotesPage() {
           </div>
         </Link>
 
-        <ol className="mt-5 grid gap-5 sm:grid-cols-2">
+        {/* An odd one out at the end takes the whole row, rather than leaving a hole beside it. */}
+        <ol className="mt-5 grid gap-5 sm:grid-cols-2 sm:[&>li:last-child:nth-child(odd)>a]:grid sm:[&>li:last-child:nth-child(odd)>a]:grid-cols-2 sm:[&>li:last-child:nth-child(odd)>a]:items-center sm:[&>li:last-child:nth-child(odd)>a]:gap-3">
           {rest.map((note) => (
-            <li key={note.slug}>
+            <li key={note.slug} className="sm:last:odd:col-span-2">
               <Link href={`/notes/${note.slug}`} className={`group flex h-full flex-col ${frame}`}>
                 <div className="overflow-hidden rounded-xl">
                   <NoteArt slug={note.slug} />

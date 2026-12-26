@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ChevronDown } from "lucide-react";
 
 type Item = { id: string; title: string };
 
@@ -72,15 +73,22 @@ export default function ArticleNav({ items, words, minutes }: { items: Item[]; w
   );
 
   return (
-    <div className="text-[13px] text-ink-muted md:sticky md:top-8 md:self-start">
+    <div className="text-[13px] text-ink-muted md:sticky md:top-8 md:col-start-1 md:row-span-2 md:row-start-1 md:self-start">
       <nav aria-label="Table of contents" className="hidden md:block">
         <p className="mb-3">Contents</p>
         {list}
         <div className="mt-6 border-t pt-4">{stats}</div>
       </nav>
-      <details className="rounded-xl border md:hidden">
-        <summary className="cursor-pointer px-4 py-3">
-          Contents · {minutes} min · {words.toLocaleString("en-US")} words
+      <details
+        className="group rounded-xl border md:hidden"
+        onClick={(e) => {
+          // Close before the jump, so the target is measured without the list.
+          if ((e.target as HTMLElement).closest("a")) e.currentTarget.open = false;
+        }}
+      >
+        <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 [&::-webkit-details-marker]:hidden">
+          <span>Contents · {minutes} min · {words.toLocaleString("en-US")} words</span>
+          <ChevronDown size={15} aria-hidden="true" className="transition-transform group-open:rotate-180" />
         </summary>
         <nav aria-label="Table of contents" className="border-t p-3">
           {list}
