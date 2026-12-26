@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Clock, Github, GitCommit, Monitor, ChevronLeft, ChevronRight, X, Play } from 'lucide-react';
 import { Project } from '../../types';
 import { CurrentMedia, isVideo } from './CurrentMedia';
+import ProjectGallery from './ProjectGallery';
+import YaanRiderCount from '../YaanRiderCount';
 
 interface ProjectDetailProps {
   project: Project;
@@ -105,9 +107,11 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({
                 <Monitor size={16} /> Live Demo
               </a>
             )}
-            <a href={project.codeUrl} target="_blank" rel="noopener noreferrer" className={`px-6 py-3 text-sm font-bold uppercase tracking-wider border ${isDark ? 'border-neutral-700 hover:bg-neutral-800' : 'border-neutral-300 hover:bg-neutral-200'} transition-colors flex items-center gap-2`}>
-              <Github size={16} /> Code
-            </a>
+            {project.codeUrl && (
+              <a href={project.codeUrl} target="_blank" rel="noopener noreferrer" className={`px-6 py-3 text-sm font-bold uppercase tracking-wider border ${isDark ? 'border-neutral-700 hover:bg-neutral-800' : 'border-neutral-300 hover:bg-neutral-200'} transition-colors flex items-center gap-2`}>
+                <Github size={16} /> Code
+              </a>
+            )}
           </div>
         </div>
 
@@ -184,6 +188,35 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({
                 {project.longDescription || project.description}
               </p>
 
+              {project.workflow && (
+                <div className="mt-8">
+                  <h4 className="font-bold text-sm uppercase tracking-wider mb-4">Architecture</h4>
+                  <ol className="space-y-3">
+                    {project.workflow.map((step, i) => (
+                      <li key={step} className={`flex gap-3 text-sm ${mutedText} leading-relaxed`}>
+                        <span className="font-mono text-xs opacity-50 mt-1">0{i + 1}</span>
+                        {step}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+
+              {project.featureGroups?.map((group) => (
+                <div key={group.title} className="mt-8">
+                  <h4 className="font-bold text-sm uppercase tracking-wider mb-1">{group.title}</h4>
+                  {group.note && <p className="text-xs text-purple-500">{group.note}</p>}
+                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    {group.items.map((item) => (
+                      <li key={item} className={`flex gap-3 text-sm ${mutedText}`}>
+                        <span className="text-purple-500 mt-1">•</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+
               {project.features && (
                 <div className="mt-8">
                   <h4 className="font-bold text-sm uppercase tracking-wider mb-4">Key Features</h4>
@@ -228,6 +261,10 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({
                 </div>
               )}
             </div>
+
+            {project.gallery && (
+              <ProjectGallery gallery={project.gallery} borderClass={borderClass} mutedText={mutedText} />
+            )}
           </div>
 
           {/* Right Sidebar */}
@@ -243,6 +280,14 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({
                 ))}
               </div>
             </div>
+
+            {/* Role */}
+            {project.role && (
+              <div className={`p-8 border-b ${borderClass}`}>
+                <h3 className="font-serif italic text-xl mb-2">Role</h3>
+                <p className="text-sm font-medium">{project.role}</p>
+              </div>
+            )}
 
             {/* Metrics */}
             {project.metrics && (
@@ -272,9 +317,24 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({
                           <p className="text-lg font-bold">{project.metrics.development.commitCount}</p>
                         </div>
                       )}
+                      {project.riderCountUrl && <YaanRiderCount url={project.riderCountUrl} />}
                     </div>
                   )}
                 </div>
+              </div>
+            )}
+
+            {/* Limitations */}
+            {project.limitations && (
+              <div className={`p-8 border-b ${borderClass}`}>
+                <h3 className="font-serif italic text-xl mb-6">Limitations</h3>
+                <ul className="space-y-2">
+                  {project.limitations.map((limitation) => (
+                    <li key={limitation} className={`text-sm ${mutedText} border-b border-dashed border-neutral-700/30 pb-2`}>
+                      {limitation}
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
 

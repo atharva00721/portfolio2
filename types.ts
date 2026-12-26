@@ -62,6 +62,17 @@ export interface Project {
     usage?: string;
   };
   content?: React.ReactNode;
+  gallery?: {
+    title: string;
+    note?: string;
+    layout: 'phone' | 'wide';
+    images: { url: string; alt: string }[];
+  }[];
+  riderCountUrl?: string;
+  role?: string;
+  workflow?: string[];
+  featureGroups?: { title: string; note?: string; items: string[] }[];
+  limitations?: string[];
 }
 
 export interface SkillCategory {

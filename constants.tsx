@@ -38,6 +38,121 @@ export const EXPERIENCE: Experience[] = [
 
 export const PROJECTS: Project[] = [
   {
+    slug: "yaan",
+    title: "Yaan",
+    description: "Client project, built mostly solo: a cab platform spanning three web apps, three mobile apps and an AI-operable backend. 865 commits in under six weeks.",
+    longDescription: "Yaan is the whole software side of an electric chauffeur-cab service in Indore, built mostly solo for a client. One Bun and TypeScript monorepo holds rider, driver and admin products on web and mobile, with shared design tokens, a Postgres database and an MCP server that lets AI assistants run operations. The interesting work is in the failure cases: two requests for the same car, a booking response lost on a bad network, concurrent rewards draining a budget, or a test environment messaging a real person.",
+    techStack: ["TypeScript", "Next.js 16", "React Native", "Expo", "React 19", "Tailwind CSS 4", "PostgreSQL", "Drizzle", "Better Auth", "Bun", "Vercel", "Upstash QStash", "Sentry", "MSG91", "Vitest", "Playwright"],
+    imageUrl: "/yaan/site-home.webp",
+    demoUrl: "https://yaancabs.in",
+    featured: true,
+    category: "Mobility Platform",
+    riderCountUrl: "https://yaancabs.in/api/public/stats",
+    workflow: [
+      "Next.js 16 and React 19 serve the web apps; Expo and React Native power the mobile apps, all in one monorepo.",
+      "Postgres with Drizzle holds bookings, pricing versions and budgets, with overlap and spend rules enforced at the database.",
+      "Better Auth with phone OTP, Upstash QStash for background work, MSG91 for WhatsApp and SMS, Sentry for errors.",
+      "Vitest and Playwright cover testing, and the web apps deploy on Vercel.",
+    ],
+    featureGroups: [
+      {
+        title: "Product surface",
+        items: [
+          "Rider web and mobile: upfront fares, scheduled and multi-stop rides, waiting fees, free ride rewards, ride PIN and trusted contacts.",
+          "Driver web and native app in Hindi and English, with an offline action queue.",
+          "Admin web console and native app: approvals, assignment, schedule, fleet, driver time off and analytics.",
+          "Marketing site for yaancabs.in.",
+        ],
+      },
+      {
+        title: "Systems",
+        items: [
+          "Versioned pricing engine with traffic rules.",
+          "MCP server for operations, where risky actions need a dry run and confirmation.",
+          "Referral rewards paid only after a finished paid ride, with per-person and total budget caps and admin review.",
+          "Coupon and offer engine with per-rider coupons and atomic publishing.",
+          "WhatsApp campaign engine: consent and opt-out, spend limits, event triggers, A/B tests with holdout, CSV export.",
+          "Audience builder with nested all/any conditions and negation.",
+        ],
+      },
+    ],
+    highlights: [
+      "Three web apps and three mobile apps from one TypeScript monorepo.",
+      "865 commits between 16 November and late December 2026.",
+      "Full stack: database, backend, web and mobile.",
+      "Mobile-first, thumb-zone UI in Material 3 Expressive with shared design tokens.",
+    ],
+    challenges: [
+      "Double-booking: the database itself rejects overlapping assignments for a car, using transactional locks.",
+      "Overspending: budget limits are checked under a database lock, so concurrent sends or rewards cannot pass the cap together.",
+      "Lost responses: when a booking reply never arrives, the app recovers the outcome without creating a second booking.",
+      "Dead zones: the driver app queues actions offline.",
+      "Messaging safety: consent checks and de-duplication, and non-production environments refuse numbers outside an allowlist.",
+    ],
+    limitations: [
+      "Serves one city, Indore.",
+      "No online payments yet; in development.",
+      "iOS apps are not released, and the admin mobile app is Android only.",
+      "WhatsApp link taps are not tracked.",
+    ],
+    futureGoals: [
+      "Online payments.",
+      "iOS release with Live Activities.",
+      "English and Hindi message variants.",
+      "Link-tap tracking, to compare WhatsApp against push.",
+    ],
+    metrics: {
+      development: {
+        timeToComplete: "Since Nov 2026",
+        commitCount: 865,
+      },
+    },
+    gallery: [
+      {
+        title: "Rider app (iOS)",
+        note: "Native build on an iOS simulator. Home and Account are my own account; the rest use made-up data. The iOS release is still in progress.",
+        layout: "phone",
+        images: [
+          { url: "/yaan/rider-home.webp", alt: "Home" },
+          { url: "/yaan/rider-account.webp", alt: "Account and free ride progress" },
+          { url: "/yaan/rider-welcome.webp", alt: "Welcome" },
+          { url: "/yaan/rider-trips.webp", alt: "Upcoming trips" },
+          { url: "/yaan/rider-refer.webp", alt: "Refer a friend" },
+        ],
+      },
+      {
+        title: "Driver app",
+        note: "Native build on an iOS simulator with made-up data.",
+        layout: "phone",
+        images: [
+          { url: "/yaan/driver-home.webp", alt: "Home" },
+          { url: "/yaan/driver-ride.webp", alt: "Ride details" },
+          { url: "/yaan/driver-trips.webp", alt: "Trips" },
+        ],
+      },
+      {
+        title: "Admin web console",
+        note: "Made-up data; the figures are not business results.",
+        layout: "wide",
+        images: [
+          { url: "/yaan/admin-dashboard.webp", alt: "Daily overview" },
+          { url: "/yaan/admin-analytics.webp", alt: "Analytics" },
+          { url: "/yaan/admin-referrals.webp", alt: "Referral controls" },
+        ],
+      },
+      {
+        title: "On a phone",
+        note: "The marketing site and admin web console at phone size.",
+        layout: "phone",
+        images: [
+          { url: "/yaan/site-phone.webp", alt: "Marketing site" },
+          { url: "/yaan/admin-phone-overview.webp", alt: "Admin overview" },
+          { url: "/yaan/admin-phone-bookings.webp", alt: "Admin bookings" },
+        ],
+      },
+    ],
+  },
+  {
     slug: "mimick-me",
     title: "Mimick-Me",
     description: "An AI-powered client operating system for freelancers and agencies, featuring automated lead capture, intelligent portfolio generation, and smart scheduling integrations.",
