@@ -311,11 +311,11 @@ export const PROJECTS: Project[] = [
       "Trigger.dev",
       "Redis"
     ],
-    imageUrl: "/codebased/home.webp",
+    imageUrl: "/codebased/modules.webp",
     screenshots: [
       {
-        url: "/codebased/ask.webp",
-        alt: "Example question and answer from the Codebased site"
+        url: "/codebased/home.webp",
+        alt: "Codebased home page"
       }
     ],
     demoUrl: "https://codebased-v2.vercel.app",
