@@ -21,15 +21,24 @@ Ours already had a place for reminders. So “every Monday” had two homes, and
       quote: "It wasn’t confused about Monday. It was confused about whose Monday.",
     },
     {
-      title: "Two notebooks",
-      body: `Reminders were only one case. Hermes kept its own conversations, its own list of tools and its own settings. We kept ours. Most of the time they agreed.
+      title: "You’re the tape",
+      body: `Reminders were only one case. Hermes kept its own conversations, its own list of tools and its own settings, and we kept ours. Two notebooks, and something had to keep them the same.
 
-Here are two assistants. One copied your settings into its own notebook this morning. The other keeps no notebook and looks at yours every time. Change what they call you.`,
-      visual: "notebooks",
+Today that’s you. The team writes in the notebook on the left. The assistant only ever reads its copy on the right. Tap a line on the right to copy it across before the boss asks about it.`,
+      visual: "sync",
+    },
+    {
+      title: "What the second day cost",
+      body: `The second assistant wasn’t cleverer. It had nothing to be out of date *with*.
+
+It did pay for it. Your assistant answered straight away. The other one had to go and look, every single time. That’s the trade: a copy is quick and sometimes wrong, and looking is right and always a bit slower.
+
+We took slower, and then spent a lot of effort winning the time back. It looks up several things at once, and it remembers what it read a minute ago in the same chat.`,
+      formula: ["a quick copy", "or", "a true answer"],
     },
     {
       title: "Held on with tape",
-      body: `You can keep two notebooks in step. You write a bit of code that copies one into the other. Then another bit for the case that one missed.
+      body: `Nobody does your job by hand, of course. You write a bit of code that copies one notebook into the other. Then another bit for the case that one missed.
 
 Some of ours reached inside Hermes and swapped its parts while it ran. These are called \`monkeypatches\`, and we had more than twenty. Each one was reasonable on the day. Each one also assumed the inside of somebody else’s program would stay where it was.
 
@@ -38,13 +47,17 @@ Then that program gets an update, as good programs do.`,
       formula: ["nothing breaks", "=", "every patch survives", "×", "every update"],
     },
     {
-      title: "Your turn to decide",
-      body: `Something had to change, and there was no shortage of ideas. These were all real options for us. Pick the one you’d go for.`,
-      visual: "options",
+      title: "When does borrowing stop being cheap?",
+      body: `On day one, borrowing wins by miles. Somebody has already done the hard part. The bill comes later, a little for every place you’ve bent it.
+
+So the question isn’t whether to borrow. It’s how much you need to *change*. Drag it up and watch the lines cross.`,
+      visual: "crossover",
     },
     {
       title: "One notebook",
-      body: `Our own first plan was to *keep* Hermes and throw out most of what we’d piled on top. A lot of the mess was ours, after all. Then we went further and rebuilt the core.
+      body: `Our own first plan was to *keep* Hermes and throw out most of what we’d piled on top. A lot of the mess was ours, after all. Copying Hermes and owning it would have made us the parents of a large program we didn’t write. Starting from nothing meant spending the first stretch on retries and streaming.
+
+So we rebuilt the middle and borrowed the edges.
 
 The main idea fits in one line: there is one notebook, and it isn’t the assistant’s.
 
@@ -57,7 +70,7 @@ We kept the old one around as a way back, and made a list of everything it could
     },
     {
       title: "Then ours got one wrong",
-      body: `New engine, no tape, one notebook. Time to feel clever. Your turn to be the assistant again: the boss has a question, and a tool has handed you a slip.`,
+      body: `New engine, no tape, one notebook. Time to feel clever. Now you’re the assistant. The boss has a question, there’s a tool that knows, and you’re being timed.`,
       visual: "zero",
     },
     {

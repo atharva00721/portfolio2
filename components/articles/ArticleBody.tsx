@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Note } from "@/types";
-import { Notebooks, Options, Remind, Tape, Zero } from "./Assistant";
+import { Crossover, Remind, Tape, Zero } from "./Assistant";
+import { SyncDay } from "./SyncDay";
 import { CafeGame, SlipDemo } from "./Cafe";
 import { Cabinet, Shift } from "./Chatbot";
 import { Schedule } from "./Schedule";
@@ -30,9 +31,9 @@ const diagrams = {
   cafe: CafeGame,
   slips: SlipDemo,
   remind: Remind,
-  notebooks: Notebooks,
+  sync: SyncDay,
   tape: Tape,
-  options: Options,
+  crossover: Crossover,
   zero: Zero,
 };
 
