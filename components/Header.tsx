@@ -10,7 +10,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 const NAV = [
   { href: "/projects", label: "Work" },
   { href: "/experience", label: "Experience" },
-  { href: "/notes", label: "Notes" },
+  { href: "/notes", label: "Blog" },
 ] as const;
 
 export default function SiteHeader() {

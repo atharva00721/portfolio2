@@ -96,7 +96,14 @@ export interface Note {
   slug: string;
   title: string;
   summary: string;
-  sections: { title: string; body: string }[];
+  topic: string;
+  sections: {
+    title: string;
+    body: string;
+    visual?: "schedule" | "retrieval" | "terminal" | "retry" | "jobs" | "gallery" | "viewport";
+    code?: { label: string; source: string };
+  }[];
+  references: { label: string; url: string }[];
 }
 
 export interface PlaygroundItem {

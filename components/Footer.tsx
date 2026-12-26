@@ -56,7 +56,7 @@ export default function SiteFooter() {
           <span className="flex items-center gap-6">
             <span>Bangalore, India</span>
             <Link href="/projects" className="transition-colors hover:text-ink">Work</Link>
-            <Link href="/notes" className="transition-colors hover:text-ink">Notes</Link>
+            <Link href="/notes" className="transition-colors hover:text-ink">Blog</Link>
           </span>
         </Container>
       </div>

@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   async redirects() {
     return [
+      { source: "/blog/:path*", destination: "/notes/:path*", permanent: true },
       {
         source: "/resume",
         destination: "/resume.pdf",

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Project, Experience, Social, SkillCategory, BlogPost, PlaygroundItem, Note } from './types';
+import { Project, Experience, Social, SkillCategory, BlogPost, PlaygroundItem } from './types';
 
 export const EMAIL = "atharvaraj@gmail.com";
 export const PHONE = "+91 7471134354";
@@ -475,42 +475,6 @@ export const EDUCATION = {
   location: "Indore, India",
   duration: "Started Aug 2022",
 };
-
-export const NOTES: Note[] = [
-  {
-    slug: "double-booking",
-    project: "yaan",
-    title: "What if two dispatchers pick the same car?",
-    summary: "Why Yaan checks availability again when a dispatcher saves an assignment.",
-    sections: [
-      { title: "A free car can disappear", body: "At 9 am, two dispatchers open the schedule. Both see the same car free at noon. One assigns it to an airport pickup while the other books a trip across town. Each screen was correct when it loaded. The conflict appears between reading the schedule and saving a decision." },
-      { title: "Put the rule next to the write", body: "For Yaan, I used transactional locks and overlap checks in PostgreSQL. When competing assignments touch the same vehicle, the second decision has to account for the first one. A dispatcher can still see an outdated list, but saving an overlapping assignment will fail." },
-      { title: "The test I care about", body: "I’d start two requests against the same free car with overlapping pickup windows. The useful assertion is on the saved schedule. Exactly one assignment should exist. Then I’d repeat the test with different cars to check that unrelated bookings can still proceed." },
-    ],
-  },
-  {
-    slug: "missing-booking-response",
-    project: "yaan",
-    title: "When a booking succeeds but the reply gets lost",
-    summary: "Handling the gap between a server saving a ride and a phone seeing the confirmation.",
-    sections: [
-      { title: "One timeout, two possibilities", body: "Imagine tapping Book just as the phone loses signal. The request might never have reached the server. It might also have arrived, created a ride and lost the response on the way back. The same spinner appears in both cases." },
-      { title: "Find the original outcome", body: "Yaan recovers the result of the original booking request before creating another ride. This changes what retry means to the rider. They can return to the booking they already made, even if the first confirmation never reached their phone." },
-      { title: "Testing the gap", body: "A useful test drops the response after the database has saved the ride. Reconnect, retry and inspect the rider’s trip list and the dispatcher’s queue. Both should refer to the same single ride. Dropping the request before it reaches the server tests the other path." },
-    ],
-  },
-  {
-    slug: "background-jobs",
-    project: "mimick-me",
-    title: "What can wait after a client submits a brief?",
-    summary: "Separating lead capture from slow third-party calls in Mimick-Me.",
-    sections: [
-      { title: "Decide what the visitor needs", body: "A visitor submitting a project brief needs confirmation that the freelancer has their request. Any extra research about the company is for the freelancer, who may open the dashboard much later." },
-      { title: "Split the work", body: "I used background webhooks and QStash for the follow-up work in Mimick-Me. That keeps the visitor’s interaction independent of how quickly an external research provider responds. The trade-off is that the dashboard can receive the brief before all its context is ready." },
-      { title: "Make partial results useful", body: "I’d test this by delaying the research provider. The brief should still be readable, the contact details should be available, and a second delivery of the same event should never create a second lead. Those checks tell me more than a fast response on a good connection." },
-    ],
-  },
-];
 
 export const BLOG_POSTS: BlogPost[] = [
   {

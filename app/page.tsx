@@ -67,7 +67,7 @@ export default function HomePage() {
 
       <section aria-labelledby="notes-title" className="border-t border-rule py-14 md:py-16">
         <Container>
-          <SectionHeading id="notes-title" title="Engineering notes" href="/notes" linkLabel="All notes" />
+          <SectionHeading id="notes-title" title="Engineering notes" href="/notes" linkLabel="All articles" />
           <div className="mt-9">
             <NoteList limit={3} />
           </div>

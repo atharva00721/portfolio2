@@ -1,0 +1,92 @@
+import type { Note } from "@/types";
+import ProjectGallery from "@/components/views/ProjectGallery";
+import { Jobs, Retrieval, Retry, Schedule, Terminal, Viewport } from "./Experiments";
+import { ArrowUpRight } from "lucide-react";
+
+function GalleryExample() {
+  return (
+    <div className="my-8">
+      <ProjectGallery
+        gallery={[
+          {
+            title: "01 / A trip across three screens",
+            note: "Demo data from the rider app, admin website and driver app.",
+            layout: "phone",
+            images: [
+              { url: "/yaan/rider-trips.webp", alt: "Rider trips" },
+              { url: "/yaan/admin-phone-bookings.webp", alt: "Dispatch queue" },
+              { url: "/yaan/driver-trips.webp", alt: "Driver schedule" },
+              { url: "/yaan/driver-ride.webp", alt: "Ride details" },
+              { url: "/yaan/driver-home.webp", alt: "Driver home" },
+            ],
+          },
+        ]}
+      />
+    </div>
+  );
+}
+
+const diagrams = {
+  schedule: Schedule,
+  retrieval: Retrieval,
+  terminal: Terminal,
+  jobs: Jobs,
+  retry: Retry,
+  viewport: Viewport,
+  gallery: GalleryExample,
+};
+
+export default function ArticleBody({ note }: { note: Note }) {
+  return (
+    <div className="mx-auto max-w-[43rem] space-y-14">
+      {note.sections.map((section, i) => {
+        const Diagram = section.visual && diagrams[section.visual];
+        return (
+          <section key={section.title} aria-labelledby={`section-${i}`}>
+            <h2 id={`section-${i}`} className="mb-5 font-serif text-3xl leading-tight sm:text-4xl">
+              {section.title}
+            </h2>
+            <div className="space-y-5 text-[17px] leading-[1.75] text-ink-soft">
+              {section.body.split(/\n{2,}/).map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            {Diagram && <Diagram />}
+            {section.code && (
+              <figure className="mt-7 overflow-hidden rounded-md bg-[#1b1b19] text-[#f4f0e7]">
+                <figcaption className="border-b border-white/15 px-5 py-3 font-mono text-xs text-[#ecc6a7]">
+                  {section.code.label}
+                </figcaption>
+                <pre
+                  tabIndex={0}
+                  aria-label={section.code.label}
+                  className="overflow-x-auto p-5 font-mono text-[13px] leading-6"
+                >
+                  <code>{section.code.source}</code>
+                </pre>
+              </figure>
+            )}
+          </section>
+        );
+      })}
+      <aside className="border-t border-rule pt-7">
+        <h2 className="font-mono text-[11px] uppercase tracking-widest text-ink-muted">Further reading</h2>
+        <ul className="mt-4 space-y-3">
+          {note.references.map((ref) => (
+            <li key={ref.url}>
+              <a
+                href={ref.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-ink-soft underline decoration-rule underline-offset-4 hover:decoration-ink"
+              >
+                {ref.label}
+                <ArrowUpRight size={15} className="shrink-0" aria-hidden />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  );
+}

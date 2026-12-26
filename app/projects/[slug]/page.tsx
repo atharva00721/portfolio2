@@ -7,7 +7,8 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Container from "@/components/Container";
 import YaanRiderCount from "@/components/YaanRiderCount";
 import ProjectGallery from "@/components/views/ProjectGallery";
-import { NOTES, PROJECTS } from "@/constants";
+import { PROJECTS } from "@/constants";
+import { NOTES } from "@/content/articles";
 import type { Project } from "@/types";
 
 type Params = { params: Promise<{ slug: string }> };
