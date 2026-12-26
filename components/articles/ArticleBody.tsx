@@ -13,8 +13,8 @@ import { KinderBox, PhoneDemo, StubbornBox } from "./StubbornBox";
 import { DriveHome, GlideDemo, GuessDemo, SilenceDemo } from "./LittleCar";
 import { GuessThree, PressAgain, PressOnce, ThreeWaits, TicketDemo } from "./Press";
 import Code from "./Code";
-import { Architecture, ConnectorExplorer, Identity, MemoryExplorer, PermissionSimulator } from "@/components/guide/Explorers";
-import { ApprovalFlow, Deployment, Execution, Orchestration, Trace } from "@/components/guide/Runtime";
+import { Approvals, Architecture, Connectors, Deployment, Identity, Memory, Orchestration, Permissions, Trace } from "@/components/guide/Diagrams";
+import { Execution } from "@/components/guide/Runtime";
 import { Formula } from "./Demo";
 import { ArrowUpRight } from "lucide-react";
 
@@ -61,12 +61,12 @@ const diagrams = {
   channel: ChannelAsk,
   arch: Architecture,
   who: Identity,
-  scopes: MemoryExplorer,
-  plugs: ConnectorExplorer,
-  access: PermissionSimulator,
+  scopes: Memory,
+  plugs: Connectors,
+  access: Permissions,
   lifecycle: Execution,
   helpers: Orchestration,
-  approvals: ApprovalFlow,
+  approvals: Approvals,
   trace: Trace,
   scale: Deployment,
 };

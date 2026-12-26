@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { MEMORIES, approval, authorize, evaluate, queue, roleActions, runSteps, visible } from "./logic";
+import { MEMORIES, authorize, evaluate, queue, roleActions, runSteps, visible } from "./logic";
 
 describe("permissions", () => {
   test("roles inherit downwards only", () => {
@@ -55,17 +55,8 @@ describe("memory", () => {
   });
 });
 
-describe("runs and approvals", () => {
+describe("runs", () => {
   test("every path has the thirteen stages", () => {
     for (const path of ["normal", "approval", "failure"] as const) expect(runSteps(path)).toHaveLength(13);
-  });
-  test("an approved call runs once", () => {
-    expect(approval(approval("waiting", "approve"), "resume")).toBe("done");
-    expect(approval("done", "resume")).toBe("done");
-  });
-  test("changing or expiring a call cancels the yes", () => {
-    expect(approval(approval("waiting", "approve"), "change")).toBe("invalid");
-    expect(approval("expired", "approve")).toBe("expired");
-    expect(approval("rejected", "resume")).toBe("rejected");
   });
 });

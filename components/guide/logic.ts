@@ -137,19 +137,3 @@ export function runSteps(path: Path): Step[] {
     s("respond", "Reply", "code", "Back to the same thread, once, with an ID so a retry can't double-post.", "reply id=msg_81:r1 delivered"),
   ];
 }
-
-export type Approval = "waiting" | "approved" | "done" | "rejected" | "expired" | "cancelled" | "invalid";
-export type ApprovalEvent = "approve" | "reject" | "timeout" | "cancel" | "change" | "resume";
-
-/** A saved call can be approved once, and only while it is still the same call. */
-export function approval(state: Approval, event: ApprovalEvent): Approval {
-  if (state === "waiting") {
-    return { approve: "approved", reject: "rejected", timeout: "expired", cancel: "cancelled", change: "invalid", resume: "waiting" }[event] as Approval;
-  }
-  if (state === "approved") {
-    if (event === "resume") return "done";
-    if (event === "change") return "invalid";
-    if (event === "cancel") return "cancelled";
-  }
-  return state;
-}
