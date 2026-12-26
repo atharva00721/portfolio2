@@ -71,6 +71,18 @@ const ART: Record<string, React.ReactNode> = {
       ))}
     </g>
   ),
+  "who-told-you-that": (
+    <>
+      <rect x="40" y="52" width="140" height="44" rx="18" className="fill-ink" />
+      <text x="110" y="79" textAnchor="middle" className="fill-paper text-[13px]">between us…</text>
+      <path d="M40 124H360" className={line} strokeDasharray="4 6" />
+      <text x="40" y="150" className={label}># team · 12 people</text>
+      <g className={`${move} -translate-y-[10px] group-hover:translate-y-0`}>
+        <rect x="150" y="164" width="210" height="44" rx="18" className="fill-white stroke-pink-500 dark:fill-[#1a1a1a]" />
+        <text x="255" y="191" textAnchor="middle" className="fill-pink-500 text-[13px]">“between us…”</text>
+      </g>
+    </>
+  ),
   "it-said-done": (
     <>
       <text x="80" y="86" className="fill-ink text-[44px] font-semibold tracking-[-0.03em]">Done.</text>

@@ -107,7 +107,7 @@ export function Choice<T extends string>({
   return (
     <div role="group" aria-label={label} className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
       <span>{label}</span>
-      <span className={`${card} flex gap-1 rounded-full p-1`}>
+      <span className={`${card} flex max-w-full flex-wrap gap-1 rounded-2xl p-1`}>
         {options.map((option) => (
           <button
             key={option.value}

@@ -5,6 +5,7 @@ import { Compose, Replay, Rules, SwapSides } from "./Interrupt";
 import { LateLine, Morning } from "./Approve";
 import { AutoReply, SkipMachines } from "./OutOfOffice";
 import { BindDiagram, CauseDiagram, CooldownDiagram, LoopDiagram, PauseDiagram, PipelineDiagram, RiskDiagram, ThresholdDiagram } from "./Diagrams";
+import { ChannelAsk, Confide, ConnectorDiagram, IdentityDiagram, KeysDiagram, LevelsDiagram, MemoryDiagram, PathDiagram, PickerDiagram, RunsDiagram, SetupsDiagram, SkillsDiagram } from "./Workspace";
 import { CafeGame, SlipDemo } from "./Cafe";
 import { Cabinet, Shift } from "./Chatbot";
 import { Schedule } from "./Schedule";
@@ -54,6 +55,18 @@ const diagrams = {
   loop: LoopDiagram,
   cause: CauseDiagram,
   cooldown: CooldownDiagram,
+  confide: Confide,
+  channel: ChannelAsk,
+  path: PathDiagram,
+  identity: IdentityDiagram,
+  memory: MemoryDiagram,
+  keys: KeysDiagram,
+  runs: RunsDiagram,
+  setups: SetupsDiagram,
+  skills: SkillsDiagram,
+  connectors: ConnectorDiagram,
+  levels: LevelsDiagram,
+  picker: PickerDiagram,
 };
 
 // Article bodies use `code` for chips, *word* for italic serif and [text](/path) for links.
