@@ -33,6 +33,18 @@ const ART: Record<string, React.ReactNode> = {
       </g>
     </>
   ),
+  "it-said-done": (
+    <>
+      <text x="80" y="86" className="fill-ink text-[44px] font-semibold tracking-[-0.03em]">Done.</text>
+      {[122, 152, 182, 212].map((y) => (
+        <path key={y} d={`M82 ${y}H318`} className={line} />
+      ))}
+      <g className={`${fade} opacity-0 group-hover:opacity-100`}>
+        <circle cx="90" cy="137" r="5.500" className="fill-none stroke-ink-muted" />
+        <text x="106" y="142" className="fill-ink-muted text-[14px]">not here, sorry</text>
+      </g>
+    </>
+  ),
   "little-car": (
     <>
       {[0, 1, 2].map((col) => [0, 1].map((row) => (

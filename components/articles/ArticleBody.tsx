@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Note } from "@/types";
+import { AskAgain, AskOnce, ItsList, YourList } from "./SaidDone";
 import { CafeGame, SlipDemo } from "./Cafe";
 import { Cabinet, Shift } from "./Chatbot";
 import { Schedule } from "./Schedule";
@@ -28,6 +29,10 @@ const diagrams = {
   cabinet: Cabinet,
   cafe: CafeGame,
   slips: SlipDemo,
+  askonce: AskOnce,
+  yourlist: YourList,
+  itslist: ItsList,
+  askagain: AskAgain,
 };
 
 // Article bodies use `code` for chips, *word* for italic serif and [text](/path) for links.
