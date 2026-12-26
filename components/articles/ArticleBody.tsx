@@ -5,7 +5,7 @@ import { Compose, Replay, Rules, SwapSides } from "./Interrupt";
 import { LateLine, Morning } from "./Approve";
 import { AutoReply, SkipMachines } from "./OutOfOffice";
 import { BindDiagram, CauseDiagram, CooldownDiagram, LoopDiagram, PauseDiagram, PipelineDiagram, RiskDiagram, ThresholdDiagram } from "./Diagrams";
-import { ChannelAsk, Confide, ConnectorDiagram, IdentityDiagram, KeysDiagram, LevelsDiagram, MemoryDiagram, PathDiagram, PickerDiagram, RunsDiagram, SetupsDiagram, SkillsDiagram } from "./Workspace";
+import { ChannelAsk, Confide } from "./Workspace";
 import { CafeGame, SlipDemo } from "./Cafe";
 import { Cabinet, Shift } from "./Chatbot";
 import { Schedule } from "./Schedule";
@@ -13,6 +13,8 @@ import { KinderBox, PhoneDemo, StubbornBox } from "./StubbornBox";
 import { DriveHome, GlideDemo, GuessDemo, SilenceDemo } from "./LittleCar";
 import { GuessThree, PressAgain, PressOnce, ThreeWaits, TicketDemo } from "./Press";
 import Code from "./Code";
+import { Architecture, ConnectorExplorer, Identity, MemoryExplorer, PermissionSimulator } from "@/components/guide/Explorers";
+import { ApprovalFlow, Deployment, Execution, Orchestration, Trace } from "@/components/guide/Runtime";
 import { Formula } from "./Demo";
 import { ArrowUpRight } from "lucide-react";
 
@@ -57,16 +59,16 @@ const diagrams = {
   cooldown: CooldownDiagram,
   confide: Confide,
   channel: ChannelAsk,
-  path: PathDiagram,
-  identity: IdentityDiagram,
-  memory: MemoryDiagram,
-  keys: KeysDiagram,
-  runs: RunsDiagram,
-  setups: SetupsDiagram,
-  skills: SkillsDiagram,
-  connectors: ConnectorDiagram,
-  levels: LevelsDiagram,
-  picker: PickerDiagram,
+  arch: Architecture,
+  who: Identity,
+  scopes: MemoryExplorer,
+  plugs: ConnectorExplorer,
+  access: PermissionSimulator,
+  lifecycle: Execution,
+  helpers: Orchestration,
+  approvals: ApprovalFlow,
+  trace: Trace,
+  scale: Deployment,
 };
 
 // Article bodies use `code` for chips, *word* for italic serif and [text](/path) for links.
