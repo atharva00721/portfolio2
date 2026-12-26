@@ -2,6 +2,7 @@ import type { Note } from "@/types";
 import ProjectGallery from "@/components/views/ProjectGallery";
 import { Jobs, Retrieval, Retry, Schedule, Terminal, Viewport } from "./Experiments";
 import StreamRetry from "./StreamRetry";
+import { GuessThree, PressAgain, PressOnce, ThreeWaits, TicketDemo } from "./Press";
 import Code from "./Code";
 import { Formula, Frame } from "./Demo";
 import { ArrowUpRight } from "lucide-react";
@@ -32,6 +33,11 @@ function GalleryExample() {
 }
 
 const diagrams = {
+  press: PressOnce,
+  guess: GuessThree,
+  waits: ThreeWaits,
+  tickets: TicketDemo,
+  again: PressAgain,
   stream: StreamRetry,
   schedule: Schedule,
   retrieval: Retrieval,

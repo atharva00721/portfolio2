@@ -105,7 +105,7 @@ export interface Note {
     quote?: string;
     /** A rule shown as a row of pills under the demo. */
     formula?: string[];
-    visual?: "stream" | "schedule" | "retrieval" | "terminal" | "retry" | "jobs" | "gallery" | "viewport";
+    visual?: "press" | "guess" | "waits" | "tickets" | "again" | "stream" | "schedule" | "retrieval" | "terminal" | "retry" | "jobs" | "gallery" | "viewport";
     code?: { label: string; source: string };
   }[];
   references: { label: string; url: string }[];

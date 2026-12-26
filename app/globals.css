@@ -180,3 +180,11 @@
     }
   }
 }
+
+@keyframes cab-in {
+  from { opacity: 0; transform: translateX(-160px); }
+}
+
+@keyframes fill-up {
+  from { transform: scaleX(0); }
+}

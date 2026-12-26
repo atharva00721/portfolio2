@@ -19,7 +19,37 @@ function Guide({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
   );
 }
 
+function Taxi({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect x="27" y="1" width="10" height="4" rx="1.5" className="fill-ink" />
+      <path d="M4 24v-7c0-2 1.4-3.2 3.5-3.5L15 12l6-6.2C22 5 23 5 24 5h15c1.500 0 2.600.5 3.600 1.600L48 12.500l8.500 1.700c2 .4 3.500 1.800 3.500 4V24z" className="fill-amber-400" />
+      <path d="M19.500 12.500 24 8h7v4.500zM34 8h4.800l4.700 4.500H34z" className="fill-neutral-900/80" />
+      <circle cx="16" cy="25" r="5.500" className="fill-neutral-900 dark:fill-neutral-600" />
+      <circle cx="48" cy="25" r="5.500" className="fill-neutral-900 dark:fill-neutral-600" />
+    </g>
+  );
+}
+
 const ART: Record<string, React.ReactNode> = {
+  "press-once": (
+    <>
+      <g className={`${move} origin-[200px_85px] group-hover:scale-95`}>
+        <rect x="110" y="60" width="180" height="50" rx="14" className="fill-ink" />
+        <text x="200" y="90" textAnchor="middle" className="fill-paper text-[15px] font-medium">Book cab</text>
+      </g>
+      {[0, 1, 2].map((i) => (
+        <circle key={i} cx="262" cy="98" r={12 + i * 11} className="fill-none stroke-pink-500" opacity={0.8 - i * 0.25} />
+      ))}
+      <path d="M40 200H360" className={line} strokeDasharray="6 6" />
+      <Taxi x={284} y={168} />
+      {[0, 1, 2].map((i) => (
+        <g key={i} className={`${move} -translate-x-[320px] group-hover:translate-x-0`} style={{ transitionDelay: `${i * 130}ms` }}>
+          <Taxi x={208 - i * 76} y={168} />
+        </g>
+      ))}
+    </>
+  ),
   "surviving-a-dropped-stream": (
     <>
       <rect x="70" y="40" width="260" height="170" rx="16" className={panel} />
