@@ -379,58 +379,6 @@ export const PROJECTS: Project[] = [
     demoUrl: "https://watcher.arvie.tech"
   },
   {
-    slug: "aether-lms",
-    title: "Aether LMS",
-    category: "Education",
-    featured: false,
-    description: "A learning platform with adaptive recommendations and progress tracking.",
-    longDescription: "Learners can follow a course, review progress and discuss lessons with their group. TensorFlow.js powers recommendations based on learning activity.",
-    techStack: [
-      "Next.js",
-      "TensorFlow.js",
-      "PostgreSQL",
-      "Prisma",
-      "Redis"
-    ],
-    imageUrl: "/aetherlms/hero.png",
-    videoUrl: "/aetherlms/landing.mp4"
-  },
-  {
-    slug: "aether-connect",
-    title: "Aether Connect",
-    category: "Real-time video",
-    featured: false,
-    description: "Schedule meetings, join video rooms and revisit recordings.",
-    longDescription: "I used Clerk for sign-in and Stream for calls, chat and recordings. The dashboard separates upcoming meetings, previous calls and personal rooms.",
-    techStack: [
-      "Next.js",
-      "TypeScript",
-      "Clerk",
-      "Stream",
-      "WebRTC"
-    ],
-    imageUrl: "/aetherconnect/dashboard.webp",
-    screenshots: [
-      {
-        url: "/aetherconnect/History.webp",
-        alt: "Video calling History"
-      },
-      {
-        url: "/aetherconnect/PresonalRoom.webp",
-        alt: "A private video calling room"
-      },
-      {
-        url: "/aetherconnect/recordings.webp",
-        alt: "see all the saved recordings"
-      },
-      {
-        url: "/aetherconnect/upcoming.webp",
-        alt: "plan a hangout session with friends"
-      }
-    ],
-    codeUrl: "https://github.com/atharva00721/AetherConnect"
-  },
-  {
     slug: "lost-letters",
     title: "Lost Letters",
     category: "Social writing",
