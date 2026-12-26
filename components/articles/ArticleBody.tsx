@@ -4,6 +4,7 @@ import { AskAgain, AskOnce, ItsList, PatchIt, YourList } from "./SaidDone";
 import { Compose, Replay, Rules, SwapSides } from "./Interrupt";
 import { LateLine, Morning } from "./Approve";
 import { AutoReply, SkipMachines } from "./OutOfOffice";
+import { BindDiagram, CauseDiagram, CooldownDiagram, LoopDiagram, PauseDiagram, PipelineDiagram, RiskDiagram, ThresholdDiagram } from "./Diagrams";
 import { CafeGame, SlipDemo } from "./Cafe";
 import { Cabinet, Shift } from "./Chatbot";
 import { Schedule } from "./Schedule";
@@ -45,6 +46,14 @@ const diagrams = {
   lateline: LateLine,
   ooo: AutoReply,
   skip: SkipMachines,
+  pause: PauseDiagram,
+  risk: RiskDiagram,
+  bind: BindDiagram,
+  pipeline: PipelineDiagram,
+  threshold: ThresholdDiagram,
+  loop: LoopDiagram,
+  cause: CauseDiagram,
+  cooldown: CooldownDiagram,
 };
 
 // Article bodies use `code` for chips, *word* for italic serif and [text](/path) for links.

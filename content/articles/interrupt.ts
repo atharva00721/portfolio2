@@ -24,8 +24,14 @@ export const interrupt: Note = {
     {
       title: "Everyone’s getting one",
       body: `For years an assistant was a box you typed into. If you didn’t type, it didn’t exist. This year that changed quickly. xAI says [Grok Bot](https://grok.com/news/introducing-grok-bot) gets more proactive over time, “picking up work before you need to ask”. Meta says [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent) “can make suggestions unprompted”. OpenAI’s [Dots](https://openai.com/index/introducing-dots/) can [research in the background](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) and suggest ways to help.
+`,
+    },
+    {
+      title: "How it speaks first",
+      body: `A model doesn’t notice anything on its own. Something has to wake it: a timer, or an event such as a new email. Then it’s shown what changed and asked whether there’s anything to say. There usually is.
 
-Getting an assistant to speak first is not much work. You wake it up now and then, show it what’s changed and ask if there’s anything to say. There always is. You’ve just done the harder job, which is picking the moment.`,
+So the work is in what happens next, and it’s two separate questions. *Is this worth saying?* is about the news. *Is now a good moment?* is about you. Mix them up and small news gets delivered politely.`,
+      visual: "pipeline",
     },
     {
       title: "So make it wait",
@@ -34,15 +40,12 @@ Getting an assistant to speak first is not much work. You wake it up now and the
     },
     {
       title: "Waiting isn’t free",
-      body: `A pause is a good moment to speak. It can’t tell you *whether* to. Small news uses up the gaps, and someone who types in one breath never leaves one.
+      body: `A pause is a good moment to speak. It can’t tell you *whether* to. So the sorting needs a bar, and wherever you put it, something lands on the wrong side.
 
-So the question that matters comes first: is this worth saying at all? At work I help build an assistant for sales teams, and it isn’t allowed to pipe up just because nothing has happened. A customer going quiet feels like news. On its own, it isn’t. Settle that first, then wait for the pause.
+Move it and watch both kinds of mistake. A low bar fails in front of you, so somebody complains and you fix it. A high bar fails silently, because nobody complains about the message they didn’t get. That’s why the quiet list is worth keeping where you can look at it.
 
-The catch is that somebody has to decide what matters, in advance, for a person they’ve never watched type. They will sometimes be wrong. When the rule is too strict you never find out, because nobody complains about the message they didn’t get.`,
-    },
-    {
-      title: "Later today",
-      body: `Something will slide down over a half-written message today. Notice which word you were on.`,
+At work I help build an assistant for sales teams, and it isn’t allowed to pipe up just because nothing has happened. A customer going quiet feels like news. On its own, it isn’t.`,
+      visual: "threshold",
     },
   ],
   references: [
