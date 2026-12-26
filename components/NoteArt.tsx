@@ -1,5 +1,5 @@
 // Hand-drawn covers for each article. Pure SVG; motion is triggered by hovering the card.
-import { Paper, Robot } from "./articles/Robot";
+import { Robot } from "./articles/Robot";
 
 const line = "stroke-neutral-300 dark:stroke-white/15 fill-none";
 const bar = "fill-neutral-200 dark:fill-white/10";
@@ -35,20 +35,24 @@ const ART: Record<string, React.ReactNode> = {
       </g>
     </>
   ),
-  "the-assistant-said-done": (
+  "nobody-told-the-robot": (
     <>
-      <path d="M30 206H370" className={line} />
-      <rect x="52" y="44" width="112" height="72" rx="6" className={panel} />
-      <text x="108" y="68" textAnchor="middle" className="fill-ink text-[12px] font-medium">Your reminders</text>
-      <text x="108" y="96" textAnchor="middle" className="fill-pink-500 text-[12px]">none yet</text>
-      <rect x="258" y="28" width="112" height="178" className="fill-neutral-100 dark:fill-[#242424]" />
-      <rect x="288" y="118" width="58" height="88" rx="4" className="fill-neutral-300 dark:fill-neutral-600" />
-      <Paper x={317} y={126} tilt={-4} />
-      <rect x="294" y="132" width="46" height="30" rx="2" className="fill-neutral-200 dark:fill-neutral-500" />
-      <rect x="258" y="28" width="112" height="178" className={`fill-neutral-900 dark:fill-black ${fade} group-hover:opacity-0`} />
-      <rect x="180" y="86" width="56" height="28" rx="10" className="fill-ink" />
-      <text x="208" y="105" textAnchor="middle" className="fill-paper text-[13px] font-medium">Done!</text>
-      <Robot x={208} y={210} scale={1.6} />
+      <rect x="50" y="34" width="150" height="180" rx="10" className={panel} />
+      <path d="M50 60V44a10 10 0 0 1 10 -10H190a10 10 0 0 1 10 10V60z" className="fill-pink-400" />
+      {[2, 3, 4, 5].map((hour, i) => (
+        <g key={hour}>
+          <text x="66" y={86 + i * 37} className={label}>{hour}pm</text>
+          <path d={`M60 ${99 + i * 37}H190`} className={line} />
+        </g>
+      ))}
+      <rect x="100" y="66" width="90" height="28" rx="7" className={line} strokeDasharray="3 4" />
+      <rect x="100" y="140" width="90" height="28" rx="7" className={sky} />
+      <text x="112" y="159" className="fill-sky-950 text-[13px] font-semibold">Dentist</text>
+      <rect x="226" y="36" width="138" height="34" rx="12" className="fill-ink" />
+      <text x="295" y="58" textAnchor="middle" className="fill-paper text-[14px] font-semibold">It’s 2! Dentist!</text>
+      <g className={`${move} group-hover:-translate-y-2`}>
+        <Robot x={295} y={214} scale={1.75} mood="wow" arms="up" />
+      </g>
     </>
   ),
   "little-car": (
