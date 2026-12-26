@@ -4,6 +4,7 @@ export const workspace: Note = {
   slug: "who-told-you-that",
   topic: "Building AI",
   title: "Who told you that?",
+  guide: true,
   summary: "A working guide to building one assistant for a whole team. It starts with you telling it something in private.",
   sections: [
     {
@@ -26,7 +27,8 @@ The rest of this page builds the thing that can answer them, one part at a time.
     },
     {
       title: "Understanding workspace agents",
-      visual: "arch",
+      chapter: "The system",
+      stage: "architecture",
       body: `A workspace agent is a model that asks for things and a program that decides whether it gets them. The model is the part everyone talks about and the smallest part you write.
 
 There are three ways to set one up. A single shared bot is quick and leaks. An assistant each is private, and then nobody shares what the team knows. The third shares what should be shared and pays for it in checks. This guide builds the third.
@@ -37,7 +39,8 @@ The one I help build uses Pydantic AI and keeps that state in its own core. I wr
     },
     {
       title: "Identity and workspace context",
-      visual: "who",
+      chapter: "Identity",
+      stage: "identity",
       body: `A chat platform hands you an ID, not a person. Email hands you an address. Before anything else, turn both into one member of one workspace, by having each person connect their accounts once. This is *authentication*: who you are. What you may do comes later, and is a different question.
 
 The same person can belong to two workspaces with two roles. So the run carries both, the user and the workspace, and every query after this is scoped by the pair. A guest nobody can name gets nothing private.
@@ -66,7 +69,8 @@ def start(event):
     },
     {
       title: "Memory architecture",
-      visual: "scopes",
+      chapter: "Memory",
+      stage: "memory",
       body: `Memory is four different promises. *Agent* memory is how to do things, and holds nothing about any customer. *User* memory is one person’s. *Workspace* memory is the team’s shared knowledge. *Session* memory is the task in front of you. They can live in one database. What makes them different is who may read each one.
 
 Store where a memory came from next to the memory itself, then filter on that *before* the model reads anything. Asking a model to keep a secret it has already read is not a control.
@@ -93,7 +97,8 @@ context = search(query, where=lambda m: readable(m, person, room))`,
     },
     {
       title: "Connectors and integrations",
-      visual: "plugs",
+      chapter: "Connectors",
+      stage: "connectors",
       body: `A connector is a login plus a list of tools. Some logins belong to the team, like the CRM. Some belong to one person, like their inbox. A service account is a third kind: it belongs to nobody in particular, which is convenient and is also why it can open far more than the person asking.
 
 Keep every credential encrypted in one place, keyed by workspace, owner and connector. The model gets tool names, their input shapes and a label saying whose account each one is. It never gets a token. The program looks the login up at the moment of the call.
@@ -104,7 +109,8 @@ If you connect tools over MCP, its [authorization spec](https://modelcontextprot
     },
     {
       title: "Access control and permissions",
-      visual: "access",
+      chapter: "Permissions",
+      stage: "permissions",
       body: `Give the assistant one powerful login and anyone who can talk to it can use it, whatever they can open themselves. Security people call this the [confused deputy](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices). OWASP files the wider habit under [excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/).
 
 So an action needs two keys. The assistant has a role of its own, the person has theirs, and both must say yes. In the sales assistant I help build, an action needs the assistant *and* the person to be allowed.
@@ -128,14 +134,16 @@ Check twice, both times on the server. Once when retrieving, so the model never 
     },
     {
       title: "The agent execution lifecycle",
-      visual: "lifecycle",
+      chapter: "Execution",
+      stage: "execution",
       body: `Here is one request going all the way through: *“Summarise the latest sales activity and prepare a report for the team.”* Play it, or step through it. Then run it again with an approval in the middle, and again with a connector that fails.
 
 Watch who is doing each step. The model appears in only a few of them. Everything that decides access is ordinary code, and it can be tested without a model at all.`,
     },
     {
       title: "Multi-agent orchestration",
-      visual: "helpers",
+      chapter: "Many agents",
+      stage: "agents",
       body: `Start with one agent. Split it when a job needs different instructions, different tools or its own context, not because a diagram with more boxes looks cleverer.
 
 When one agent delegates, it should hand over a task and the minimum needed to do it, and get back a result it checks. The helper runs as the same person, with the same or narrower permissions. Delegation must never be a way to gain access.
@@ -144,7 +152,8 @@ Give each tool one owner, so two agents don’t both think they send the email. 
     },
     {
       title: "Human-in-the-loop approvals",
-      visual: "approvals",
+      chapter: "Approvals",
+      stage: "approvals",
       body: `Anything that leaves the workspace, spends money or can’t be undone should wait for a person. The program saves the exact call, stops the run, and later executes that saved call. Asking the model to “do it now” would let it write a different one.
 
 A yes adds no permission. It answers for that one call, and permission is checked again when the call runs. If the draft changes, the old approval is void. Silence expires. A scheduled job runs as whoever owns it, and with nobody there to say yes, it should stop at anything risky.`,
@@ -161,7 +170,8 @@ A yes adds no permission. It answers for that one call, and permission is checke
     },
     {
       title: "Observability and reliability",
-      visual: "trace",
+      chapter: "Traces",
+      stage: "traces",
       body: `When it does something odd, “the model decided” is not an answer. Give every run one trace ID and record each step under it: what was retrieved, which tools ran and with whose login, tokens, time, errors and retries. Keep secrets and private text out of the log, or the log becomes the leak.
 
 Networks drop and chat platforms resend. Give every write an idempotency key so a retry doesn’t send the quote twice, and say plainly when only half a job finished.
@@ -172,7 +182,8 @@ Then measure the answers. Keep a set of real questions with known good sources, 
     },
     {
       title: "Production deployment and scaling",
-      visual: "scale",
+      chapter: "Scaling",
+      stage: "deployment",
       body: `The part that receives messages should answer quickly and do nothing slow. It verifies the event, drops duplicates and puts a job on a queue. Workers take jobs, a database holds runs and approvals, and the connector service is the only thing that can decrypt a login.
 
 Then traffic arrives faster than the workers can finish it. The queue grows, everyone waits, and at some depth you have to say “try later”. That is backpressure, and it is better chosen than discovered. A queue per workspace stops one busy customer from making all the others wait.

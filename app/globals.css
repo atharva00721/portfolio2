@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/* The field guide stays light in both themes. */
+@custom-variant dark (&:is(.dark *):not(.guide *):not(.guide));
 
 @theme inline {
   --color-background: var(--background);

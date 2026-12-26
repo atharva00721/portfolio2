@@ -1,0 +1,20 @@
+/* This article is a light, warm page in both themes, wider than the site's column.
+   Only its diagram panels are dark. */
+.guide {
+  --paper: #faf8f4;
+  --ink: #1c1a17;
+  --ink-soft: #4c473f;
+  --ink-muted: #716a5f;
+  --rule: #e6e0d4;
+  --muted: #f1ede5;
+  --border: var(--rule);
+  color-scheme: light;
+  margin-inline: calc(50% - 50vw);
+}
+:root:has(.guide) {
+  overflow-x: clip;
+}
+/* Diagrams sit in their own section, so their spacing is set here. */
+.guide figure {
+  margin-block: 2.5rem;
+}

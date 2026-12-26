@@ -1,48 +1,32 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Node, Pills, Readout, Stage, label, press, type Tone } from "./Stage";
+import { Pills, Stage, label, press } from "./Stage";
+import { usePlay } from "./usePlay";
 import { COMPONENTS, runSteps, type Path } from "./logic";
+import { useState } from "react";
 
+/* 06 · animated timeline: components down the side, the thirteen steps across. */
 export function Execution() {
   const [path, setPath] = useState<Path>("normal");
-  const [at, setAt] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const still = useReducedMotion();
   const steps = runSteps(path);
+  // A run waiting for a person stays stopped until they press Approve.
+  const play = usePlay(steps.length, 1500, path === "approval" ? 8 : -2);
+  const still = useReducedMotion();
+  const at = Math.max(0, play.at);
   const step = steps[at];
-  const last = steps.length - 1;
   const paused = path === "approval" && step.id === "approval";
-
-  useEffect(() => {
-    if (!playing) return;
-    // A run waiting for a person stays stopped until they press Approve.
-    if (at >= last || paused) return;
-    const t = setTimeout(() => setAt(at + 1), 1600);
-    return () => clearTimeout(t);
-  }, [playing, at, last, paused]);
-
-  const running = playing && at < last && !paused;
-  const tone = (i: number): Tone => {
-    if (i > at) return "off";
-    const s = steps[i];
-    if (s.id === "execute" && path === "failure" && i === at) return "stop";
-    if (s.id === "approval" && path === "approval" && i === at) return "wait";
-    return i === at ? (s.who === "model" ? "model" : "ok") : "idle";
-  };
-  const go = (i: number) => { setPlaying(false); setAt(i); };
-
+  const colour = (i: number) => (path === "failure" && steps[i].id === "execute" ? "#fb7185" : path === "approval" && steps[i].id === "approval" ? "#fbbf24" : steps[i].who === "model" ? "#a78bfa" : "#22d3ee");
   return (
     <Stage
       title="“Summarise the latest sales activity and prepare a report for the team.”"
       controls={
         <>
-          <Pills name="Path" value={path} onChange={(p) => { setPath(p); go(0); }} options={[["normal", "Read only"], ["approval", "Post to #team"], ["failure", "A tool fails"]]} />
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button type="button" className={press} onClick={() => { if (at >= last) setAt(0); setPlaying(!running); }}>{running ? "Pause" : at >= last ? "Replay" : "Play"}</button>
-            <button type="button" className={press} disabled={at === 0} onClick={() => go(at - 1)}>Back</button>
-            <button type="button" className={press} disabled={at === last} onClick={() => go(at + 1)}>{paused ? "Approve" : "Step"}</button>
+          <Pills name="Path" value={path} onChange={(p) => { setPath(p); play.go(-1); }} options={[["normal", "Read only"], ["approval", "Post to #team"], ["failure", "A tool fails"]]} />
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" className={press} onClick={play.toggle}>{play.running ? "Pause" : play.done ? "Replay" : "Play"}</button>
+            <button type="button" className={press} disabled={at === 0} onClick={() => play.go(at - 1)}>Back</button>
+            <button type="button" className={press} disabled={play.done} onClick={() => (paused ? play.next() : play.go(play.at + 1))}>{paused ? "Approve" : "Step"}</button>
             <span className={`${label} ml-auto tabular-nums`}>Step {at + 1} of {steps.length}</span>
           </div>
         </>
@@ -50,28 +34,34 @@ export function Execution() {
       legend={[["ok", "Your code"], ["model", "The model"], ["wait", "A person"], ["stop", "Failure"]]}
       note="Only two of the thirteen steps are the model."
     >
-      {/* Where the run is now. */}
-      <ul aria-label={`Active component: ${step.at}`} className="mb-4 flex flex-wrap items-center gap-1">
+      <div className="space-y-px">
         {COMPONENTS.map((c) => (
-          <li key={c} className="relative">
-            {c === step.at && <motion.span layoutId="active-component" className={`absolute inset-0 rounded-md ${path === "failure" && step.id === "execute" ? "bg-pink-500" : paused ? "bg-amber-400" : step.who === "model" ? "bg-ink" : "bg-sky-400"}`} transition={{ duration: still ? 0 : 0.35 }} />}
-            <span className={`relative block px-2 py-1.5 font-mono text-[11px] ${c === step.at ? step.who === "model" && !paused && !(path === "failure" && step.id === "execute") ? "font-semibold text-paper" : "font-semibold text-black" : "text-ink-muted"}`}>{c}</span>
-          </li>
+          <div key={c} className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-2 sm:grid-cols-[6rem_minmax(0,1fr)]">
+            <span className={`font-mono text-[10px] sm:text-xs ${c === step.at ? "text-white" : "text-white/40"}`}>{c}</span>
+            <div className="grid border-b border-white/10" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
+              {steps.map((s, i) => (
+                <button key={s.id} type="button" tabIndex={s.at === c ? 0 : -1} aria-hidden={s.at !== c} aria-label={`${i + 1}. ${s.title}`} onClick={() => play.go(i)} className="relative grid h-9 place-items-center">
+                  {s.at === c && <span className="h-3 w-full max-w-6 rounded-full transition-opacity duration-300" style={{ background: colour(i), opacity: i <= at ? 0.9 : 0.16 }} />}
+                  {s.at === c && i === at && <motion.span layoutId="run-marker" transition={{ duration: still ? 0 : 0.5 }} className="absolute size-7 rounded-full border-2 border-white" />}
+                </button>
+              ))}
+            </div>
+          </div>
         ))}
-      </ul>
-      <div className="grid gap-3 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
-        <ol className="order-2 space-y-1 sm:order-1">
-          {steps.map((s, i) => (
-            <li key={s.id}>
-              <Node tone={tone(i)} pressed={i === at} onClick={() => go(i)} title={<span className="text-[12px]">{i + 1}. {s.title}</span>} />
-            </li>
-          ))}
-        </ol>
-        <div className="order-1 sm:order-2 sm:sticky sm:top-8 sm:self-start" role="status">
-          <p className={label}>{step.who === "code" ? "Your code" : step.who === "model" ? "The model" : "A person"}</p>
-          <p className="mt-1 text-lg font-medium">{step.title}</p>
-          <p className="mt-1 text-sm leading-relaxed text-ink-soft">{step.text}</p>
-          <Readout>{step.log}</Readout>
+      </div>
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
+        <div role="status">
+          <p className={label}>{paused ? "Stopped: waiting for a person" : step.who === "code" ? "Your code" : step.who === "model" ? "The model" : "A person"}</p>
+          <p className="mt-1.5 text-xl font-medium leading-snug">{at + 1}. {step.title}</p>
+          <p className="mt-2 text-sm leading-relaxed text-white/70">{step.text}</p>
+        </div>
+        <div className="min-w-0 rounded-lg border border-white/10 bg-black/40 p-3 font-mono text-[11px] leading-relaxed">
+          <p className={label}>State of the run</p>
+          <ul className="mt-2">
+            {steps.slice(Math.max(0, at - 4), at + 1).map((s, i, shown) => (
+              <li key={s.id} className={`[overflow-wrap:anywhere] ${i === shown.length - 1 ? "text-white" : "text-white/40"}`}>{s.log}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </Stage>
