@@ -66,6 +66,7 @@ export function PauseDiagram() {
 const JOBS = [
   { name: "Note in your calendar", undo: true, others: false },
   { name: "Move the 10am", undo: true, others: true },
+  { name: "Give up your lunch booking", undo: false, others: false },
   { name: "Message Priya", undo: false, others: true },
   { name: "Post in #general", undo: false, others: true, wide: true },
 ];
@@ -79,29 +80,29 @@ export function RiskDiagram() {
     <div className="min-h-24 space-y-1.5 rounded-lg border border-neutral-200 p-1.5 dark:border-white/10">
       {JOBS.filter((job) => job.undo === undo && job.others === others).map((job) => (
         <Node key={job.name} tone={asks(job) ? (job.wide ? "bad" : "plain") : "good"} title={job.name}>
-          {asks(job) ? (job.wide ? "asks, 212 people" : "asks you") : "does it, tells you"}
+          {asks(job) ? (job.wide ? "asks, shows 212 people" : "asks you") : job.others ? "does it, tells you" : "just does it"}
         </Node>
       ))}
     </div>
   );
   return (
-    <Frame caption="Ask about the bottom row. Do the top row and say so.">
+    <Frame caption="Undo decides whether to ask. Who else sees it decides how much to say.">
       <div className={canvas}>
         <div className="grid grid-cols-[1.25rem_1fr_1fr] gap-1.5">
           <span />
           <p className={`${mono} text-center`}>only you</p>
           <p className={`${mono} text-center`}>other people</p>
-          <p className={`${mono} rotate-180 text-center [writing-mode:vertical-rl]`}>can undo</p>
+          <p className={`${mono} rotate-180 text-center [writing-mode:vertical-rl]`}>undo</p>
           {cell(true, false)}
           {cell(true, true)}
-          <p className={`${mono} rotate-180 text-center [writing-mode:vertical-rl]`}>can’t undo</p>
+          <p className={`${mono} rotate-180 text-center [writing-mode:vertical-rl]`}>no undo</p>
           {cell(false, false)}
           {cell(false, true)}
         </div>
       </div>
       <div className={`${controls} space-y-2`}>
         <Choice label="Questions" value={mode} onChange={setMode} options={[{ value: "all", label: "Ask every time" }, { value: "risk", label: "Ask by risk" }]} />
-        <p role="status" className={result}>{count === 4 ? "Four questions. The one that matters looks like the rest." : "Two questions, both about things you can’t take back."}</p>
+        <p role="status" className={result}>{count === JOBS.length ? "Five questions. The one that matters looks like the rest." : "Three questions, all about things you can’t take back."}</p>
       </div>
     </Frame>
   );
@@ -149,17 +150,19 @@ export function PipelineDiagram() {
         </Node>
         <Down />
         <Node tone={waits ? "good" : "off"} title="Good moment?">
-          {waits ? "Hold it until you pause for 0.8 s. If it can’t wait, skip the queue." : "Skipped. It speaks the moment it knows."}
+          {rule === "all" && "Skipped. It speaks the moment it knows."}
+          {rule === "pause" && "Hold everything until you pause for 0.8 s."}
+          {rule === "both" && "Can it wait? Then hold it for a pause. Sam can’t, because your message is about to go."}
         </Node>
         <Down />
         <Node tone={rule === "both" ? "good" : "bad"} title="You">
           {rule === "all" && "Three banners, wherever your sentence happens to be."}
           {rule === "pause" && "Three banners in your pauses, with Sam last in the queue."}
-          {rule === "both" && "One banner: Sam cancelled."}
+          {rule === "both" && "One banner, straight away: Sam cancelled."}
         </Node>
       </div>
       <div className={controls}>
-        <Choice label="Rule" value={rule} onChange={setRule} options={[{ value: "all", label: "Say all" }, { value: "pause", label: "Wait" }, { value: "both", label: "Sort, then wait" }]} />
+        <Choice label="Rule" value={rule} onChange={setRule} options={[{ value: "all", label: "Say all" }, { value: "pause", label: "Wait" }, { value: "both", label: "Sort first" }]} />
       </div>
     </Frame>
   );
@@ -169,8 +172,8 @@ export function PipelineDiagram() {
 const MORNING = [
   { text: "Tip of the day", score: 1, needed: false },
   { text: "It’s raining", score: 2, needed: false },
-  { text: "Parcel arrived", score: 3, needed: false },
-  { text: "Sam’s running late too", score: 4, needed: true },
+  { text: "Sam’s running late too", score: 3, needed: true },
+  { text: "Parcel arrived", score: 4, needed: false },
   { text: "Sam cancelled", score: 5, needed: true },
 ];
 

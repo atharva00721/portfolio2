@@ -33,7 +33,7 @@ Try that rule on two messages.`,
 
 The assistant I work on runs routines, small jobs that start when something changes. Changes it made itself don’t start them, which stops it chasing its own tail. It also means that if you *ask* it to change something, the routine watching that thing stays quiet, and that might be the one time you wanted it.
 
-The finer rule is to ask what caused a change, not only who made it. GitHub draws a line of the same kind: most things its automation does with its own token [don’t start new runs](https://docs.github.com/en/actions/concepts/security/github_token), so a workflow can’t set itself off by accident.`,
+GitHub draws the first kind of line: most things its automation does with its own token [don’t start new runs](https://docs.github.com/en/actions/concepts/security/github_token), so a workflow can’t set itself off by accident. The finer rule asks what *caused* a change, not only who made it.`,
       visual: "cause",
     },
     {

@@ -30,7 +30,7 @@ When the tool is one that needs a person, the program saves where it got to and 
       title: "Which ones should ask",
       body: `The tempting fix for a careless yes is another warning, which is just another thing to press through. What helps is asking less.
 
-Sort each step by two things: can it be taken back, and who else sees it if it’s wrong. Whatever can be put back can simply be done and reported. Keep the question for the rest, so a question still means something when it turns up.`,
+Sort each step by two things: can it be taken back, and who else sees it if it’s wrong. The first decides whether to ask: what can be put back can simply be done. The second decides how much to say, from nothing at all to the number of people about to read it. A question still means something when it only turns up for the rest.`,
       visual: "risk",
     },
     {
