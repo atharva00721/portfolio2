@@ -28,6 +28,9 @@ const stage =
   "rounded-xl border border-neutral-200 bg-[#f7f7f7] dark:border-white/10 dark:bg-[#101010]";
 const bigButton =
   "h-12 w-full max-w-xs touch-manipulation select-none rounded-xl bg-ink text-[15px] font-medium text-paper";
+// Sinks at once, then springs back a little past its size.
+const pressable =
+  "transition-transform duration-300 ease-[cubic-bezier(0.34,1.8,0.64,1)] active:scale-[0.96] active:duration-75 active:ease-out motion-reduce:transition-none motion-reduce:active:scale-100";
 // Holding Enter should not count as dozens of presses.
 const noRepeat = (e: React.KeyboardEvent) => {
   if (e.repeat) e.preventDefault();
@@ -130,7 +133,7 @@ export function PressOnce() {
   }, [done, n]);
 
   return (
-    <Frame caption={done ? "No cabs were harmed. Or ordered." : "Station to home."}>
+    <Frame caption={done ? "No cabs were harmed. Or ordered." : "Your ride home."}>
       <Trip>
         <div role="status" className="contents">
           {done && (
@@ -144,8 +147,8 @@ export function PressOnce() {
         {!done && (
           <>
             <Route />
-            {/* No pressed state on purpose. That is the whole problem. */}
-            <button type="button" onClick={press} onKeyDown={noRepeat} className={bigButton}>
+            {/* It moves under the thumb but never says it heard you. That is the whole problem. */}
+            <button type="button" onClick={press} onKeyDown={noRepeat} className={`${bigButton} ${pressable}`}>
               Book cab
             </button>
           </>
@@ -310,7 +313,7 @@ function Wait({ kind, name, onDone }: { kind: number; name: string; onDone: () =
         type="button"
         onClick={() => state !== "waiting" && run()}
         aria-label={`Book with ${name}`}
-        className="h-9 rounded-lg bg-ink text-[13px] font-medium text-paper"
+        className={`h-9 rounded-lg bg-ink text-[13px] font-medium text-paper ${pressable}`}
       >
         {state === "done" ? "Again" : "Book"}
       </button>
@@ -471,7 +474,7 @@ export function PressAgain() {
               type="button"
               onClick={press}
               onKeyDown={noRepeat}
-              className={`${bigButton} relative overflow-hidden transition-transform duration-100 active:scale-[0.97] motion-reduce:transition-none`}
+              className={`${bigButton} relative overflow-hidden ${pressable}`}
             >
               {n > 0 && (
                 <span

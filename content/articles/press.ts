@@ -16,7 +16,7 @@ export const press: Note = {
       title: "About what just happened",
       body: `The button worked the first time. It needed five seconds, and it didn’t think to mention that.
 
-From where you’re sitting, a slow button and a broken button are the same button. Neither one moves. So if you pressed it again, you did the sensible thing, the thing people do to lifts and pedestrian crossings. You were asking if it heard you.`,
+From where you’re sitting, a slow button and a broken button are the same button. Neither one tells you anything. So if you pressed it again, you did the sensible thing, the thing people do to lifts and pedestrian crossings. You were asking if it heard you.`,
     },
     {
       title: "Your clock against mine",
