@@ -1,5 +1,5 @@
 import React from 'react';
-import { Project, Experience, Social, SkillCategory, BlogPost, PlaygroundItem } from './types';
+import { Project, Experience, Social, SkillCategory, BlogPost, PlaygroundItem, Note } from './types';
 
 export const EMAIL = "atharvaraj@gmail.com";
 export const PHONE = "+91 7471134354";
@@ -13,25 +13,33 @@ export const SOCIALS: Social[] = [
 
 export const EXPERIENCE: Experience[] = [
   {
-    company: "Upsurge Labs",
-    role: "Jr. Developer",
-    date: "Sept. 2025 – Jan. 2026",
-    location: "Bangalore/ India",
+    company: "Yaan",
+    role: "Full-stack engineer · Client project",
+    date: "Nov 2026 – Present",
+    location: "Indore, India",
     description: [
-      "Worked on the product's client-side, contributing to features, UI improvements, and codebase stability.",
-      "Served as QA for Bhindi and OpenBio, ensuring smooth workflows, regression testing, and bug verification.",
-      "Collaborated in a fast-paced startup environment, maintaining clean code practices."
+      "Built the booking and dispatch platform mostly solo, from the rider app to the tools staff use to assign cars and drivers.",
+      "Enforced vehicle scheduling rules in PostgreSQL and added recovery for interrupted bookings and offline driver updates."
+    ]
+  },
+  {
+    company: "Upsurge Labs",
+    role: "Junior developer",
+    date: "Sep 2025 – Jan 2026",
+    location: "Bangalore, India",
+    description: [
+      "Worked on client-side features and UI fixes, then tested key workflows in Bhindi and OpenBio.",
+      "Reproduced bugs, verified fixes and ran regression checks across both products."
     ]
   },
   {
     company: "Play-In Trampoline Park",
-    role: "Freelance Web Developer",
-    date: "Jan. 2024 – Feb. 2024",
-    location: "Indore/ India",
+    role: "Freelance web developer",
+    date: "Jan – Feb 2024",
+    location: "Indore, India",
     description: [
-      "Engineered and launched a responsive business website using WordPress.",
-      "Customized themes and integrated plugins to support booking, location services, and event listings.",
-      "Enhanced site speed and delivered a CMS tutorial to streamline content updates."
+      "Launched a responsive WordPress site with bookings, directions and event listings.",
+      "Created a walkthrough so staff could update the site themselves."
     ]
   }
 ];
@@ -40,841 +48,469 @@ export const PROJECTS: Project[] = [
   {
     slug: "yaan",
     title: "Yaan",
-    description: "Client project, built mostly solo: a cab platform spanning three web apps, three mobile apps and an AI-operable backend. 865 commits in under six weeks.",
-    longDescription: "Yaan is the whole software side of an electric chauffeur-cab service in Indore, built mostly solo for a client. One Bun and TypeScript monorepo holds rider, driver and admin products on web and mobile, with shared design tokens, a Postgres database and an MCP server that lets AI assistants run operations. The interesting work is in the failure cases: two requests for the same car, a booking response lost on a bad network, concurrent rewards draining a budget, or a test environment messaging a real person.",
-    techStack: ["TypeScript", "Next.js 16", "React Native", "Expo", "React 19", "Tailwind CSS 4", "PostgreSQL", "Drizzle", "Better Auth", "Bun", "Vercel", "Upstash QStash", "Sentry", "MSG91", "Vitest", "Playwright"],
-    imageUrl: "/yaan/site-home.webp",
-    demoUrl: "https://yaancabs.in",
+    category: "Client work",
     featured: true,
-    category: "Mobility Platform",
-    riderCountUrl: "https://yaancabs.in/api/public/stats",
-    workflow: [
-      "Next.js 16 and React 19 serve the web apps; Expo and React Native power the mobile apps, all in one monorepo.",
-      "Postgres with Drizzle holds bookings, pricing versions and budgets, with overlap and spend rules enforced at the database.",
-      "Better Auth with phone OTP, Upstash QStash for background work, MSG91 for WhatsApp and SMS, Sentry for errors.",
-      "Vitest and Playwright cover testing, and the web apps deploy on Vercel.",
+    description: "A booking and dispatch platform for electric cabs in Indore. I built three web apps and three mobile apps mostly solo.",
+    longDescription: "A rider requests a cab, a dispatcher assigns a car, and a driver picks up the passenger. Those three people can be looking at different versions of the same trip. I built Yaan mostly solo for a client, with PostgreSQL responsible for the rules that have to hold across all six apps.",
+    techStack: [
+      "TypeScript",
+      "Next.js",
+      "React Native",
+      "Expo",
+      "PostgreSQL",
+      "Drizzle",
+      "Better Auth",
+      "Bun",
+      "QStash",
+      "Sentry",
+      "Vitest",
+      "Playwright"
     ],
-    featureGroups: [
-      {
-        title: "Product surface",
-        items: [
-          "Rider web and mobile: upfront fares, scheduled and multi-stop rides, waiting fees, free ride rewards, ride PIN and trusted contacts.",
-          "Driver web and native app in Hindi and English, with an offline action queue.",
-          "Admin web console and native app: approvals, assignment, schedule, fleet, driver time off and analytics.",
-          "Marketing site for yaancabs.in.",
-        ],
-      },
-      {
-        title: "Systems",
-        items: [
-          "Versioned pricing engine with traffic rules.",
-          "MCP server for operations, where risky actions need a dry run and confirmation.",
-          "Referral rewards paid only after a finished paid ride, with per-person and total budget caps and admin review.",
-          "Coupon and offer engine with per-rider coupons and atomic publishing.",
-          "WhatsApp campaign engine: consent and opt-out, spend limits, event triggers, A/B tests with holdout, CSV export.",
-          "Audience builder with nested all/any conditions and negation.",
-        ],
-      },
-    ],
-    highlights: [
-      "Three web apps and three mobile apps from one TypeScript monorepo.",
-      "865 commits between 16 November and late December 2026.",
-      "Full stack: database, backend, web and mobile.",
-      "Mobile-first, thumb-zone UI in Material 3 Expressive with shared design tokens.",
-    ],
-    challenges: [
-      "Double-booking: the database itself rejects overlapping assignments for a car, using transactional locks.",
-      "Overspending: budget limits are checked under a database lock, so concurrent sends or rewards cannot pass the cap together.",
-      "Lost responses: when a booking reply never arrives, the app recovers the outcome without creating a second booking.",
-      "Dead zones: the driver app queues actions offline.",
-      "Messaging safety: consent checks and de-duplication, and non-production environments refuse numbers outside an allowlist.",
-    ],
-    limitations: [
-      "Serves one city, Indore.",
-      "No online payments yet; in development.",
-      "iOS apps are not released, and the admin mobile app is Android only.",
-      "WhatsApp link taps are not tracked.",
-    ],
-    futureGoals: [
-      "Online payments.",
-      "iOS release with Live Activities.",
-      "English and Hindi message variants.",
-      "Link-tap tracking, to compare WhatsApp against push.",
-    ],
-    metrics: {
-      development: {
-        timeToComplete: "Since Nov 2026",
-        commitCount: 865,
-      },
-    },
+    imageUrl: "/yaan/site-home.webp",
+    videoUrl: "/yaan/walkthrough.mp4",
+    demoUrl: "https://yaancabs.in",
     gallery: [
       {
         title: "Rider app (iOS)",
-        note: "Native build on an iOS simulator. Home and Account are my own account; the rest use made-up data. The iOS release is still in progress.",
+        note: "An iOS simulator running the native app in development. Home and Account show my own account. The other screens use demo data.",
         layout: "phone",
         images: [
-          { url: "/yaan/rider-home.webp", alt: "Home" },
-          { url: "/yaan/rider-account.webp", alt: "Account and free ride progress" },
-          { url: "/yaan/rider-welcome.webp", alt: "Welcome" },
-          { url: "/yaan/rider-trips.webp", alt: "Upcoming trips" },
-          { url: "/yaan/rider-refer.webp", alt: "Refer a friend" },
-        ],
+          {
+            url: "/yaan/rider-home.webp",
+            alt: "Home"
+          },
+          {
+            url: "/yaan/rider-account.webp",
+            alt: "Account and free ride progress"
+          },
+          {
+            url: "/yaan/rider-welcome.webp",
+            alt: "Welcome"
+          },
+          {
+            url: "/yaan/rider-trips.webp",
+            alt: "Upcoming trips"
+          },
+          {
+            url: "/yaan/rider-refer.webp",
+            alt: "Refer a friend"
+          }
+        ]
       },
       {
         title: "Driver app",
-        note: "Native build on an iOS simulator with made-up data.",
+        note: "Native build on an iOS simulator with demo data.",
         layout: "phone",
         images: [
-          { url: "/yaan/driver-home.webp", alt: "Home" },
-          { url: "/yaan/driver-ride.webp", alt: "Ride details" },
-          { url: "/yaan/driver-trips.webp", alt: "Trips" },
-        ],
+          {
+            url: "/yaan/driver-home.webp",
+            alt: "Home"
+          },
+          {
+            url: "/yaan/driver-ride.webp",
+            alt: "Ride details"
+          },
+          {
+            url: "/yaan/driver-trips.webp",
+            alt: "Trips"
+          }
+        ]
       },
       {
-        title: "Admin web console",
-        note: "Made-up data; the figures are not business results.",
+        title: "Admin console and website",
+        note: "All rides and revenue shown here are simulated.",
         layout: "wide",
         images: [
-          { url: "/yaan/admin-dashboard.webp", alt: "Daily overview" },
-          { url: "/yaan/admin-analytics.webp", alt: "Analytics" },
-          { url: "/yaan/admin-referrals.webp", alt: "Referral controls" },
-        ],
+          {
+            url: "/yaan/admin-dashboard.webp",
+            alt: "Daily overview"
+          },
+          {
+            url: "/yaan/admin-analytics.webp",
+            alt: "Analytics"
+          },
+          {
+            url: "/yaan/admin-referrals.webp",
+            alt: "Referral controls"
+          },
+          { url: "/yaan/site-home.webp", alt: "Yaan marketing website" }
+        ]
       },
       {
         title: "On a phone",
         note: "The marketing site and admin web console at phone size.",
         layout: "phone",
         images: [
-          { url: "/yaan/site-phone.webp", alt: "Marketing site" },
-          { url: "/yaan/admin-phone-overview.webp", alt: "Admin overview" },
-          { url: "/yaan/admin-phone-bookings.webp", alt: "Admin bookings" },
-        ],
-      },
+          {
+            url: "/yaan/site-phone.webp",
+            alt: "Marketing site"
+          },
+          {
+            url: "/yaan/admin-phone-overview.webp",
+            alt: "Admin overview"
+          },
+          {
+            url: "/yaan/admin-phone-bookings.webp",
+            alt: "Admin bookings"
+          }
+        ]
+      }
     ],
+    role: "Full-stack engineer · Built mostly solo",
+    metrics: {
+      development: {
+        timeToComplete: "Since Nov 2026"
+      }
+    },
+    workflow: [
+      "Three Next.js apps and three Expo apps share design tokens in a TypeScript monorepo.",
+      "PostgreSQL enforces scheduling and budget rules. Drizzle connects the application to the database.",
+      "QStash schedules background work. MSG91 handles WhatsApp and SMS, and Sentry captures errors.",
+      "Staff can also use an AI assistant through an MCP server. High-impact actions require a dry run and confirmation."
+    ],
+    challenges: [
+      "Two dispatchers can select the same car before either saves. Transactional locks and overlap checks in PostgreSQL prevent a second assignment from booking that car for the same time.",
+      "A dropped response can leave a rider unsure whether a booking succeeded. The app recovers the result of the original request before creating another ride. Drivers can queue updates offline.",
+      "Two rewards can each fit the remaining budget and still exceed it together. Checking the balance under a database lock keeps concurrent rewards and campaign sends within their limits."
+    ],
+    featureGroups: [
+      {
+        title: "Riders, drivers and dispatchers",
+        items: [
+          "Riders see the fare up front, schedule multi-stop trips and share ride details with trusted contacts. A PIN confirms pickup.",
+          "Drivers manage upcoming trips in English or Hindi. Dispatchers approve bookings, assign vehicles and manage driver time off.",
+          "Operations staff maintain versioned pricing and traffic rules, review safety reports and manage the fleet."
+        ]
+      },
+      {
+        title: "Offers and messaging",
+        items: [
+          "Referral credits depend on a completed paid ride. Personal coupons belong to one rider. Both have budget controls.",
+          "Staff can combine ride history, location and spend to define audiences, then compare campaign variants with a holdout group.",
+          "WhatsApp sends check consent, opt-outs, duplicate events and spend limits. Test environments restrict delivery to approved numbers."
+        ]
+      }
+    ],
+    limitations: [
+      "Service is limited to Indore. Online payments are in development.",
+      "The iOS apps are unreleased. The native admin app is Android only.",
+      "WhatsApp campaigns do not track link taps yet."
+    ],
+    futureGoals: [
+      "Add online payments and iOS Live Activities.",
+      "Support English and Hindi message variants and compare link engagement across WhatsApp and push notifications."
+    ]
   },
   {
     slug: "mimick-me",
     title: "Mimick-Me",
-    description: "An AI-powered client operating system for freelancers and agencies, featuring automated lead capture, intelligent portfolio generation, and smart scheduling integrations.",
-    longDescription: "Mimick-Me serves as a comprehensive toolset designed to radically streamline operations for creative professionals and agencies. It acts as an intelligent intermediary between you and your potential clients. The platform features an interactive AI onboarding agent to perfectly configure your workspace, dynamic portfolio generation that crafts custom proposals on-the-fly via a credit-based system, and robust end-to-end lead management. When new inquiries arrive, Mimick-Me captures detailed project requirements, integrates with Calendly for frictionless scheduling, and employs background agents to secretly enrich lead profiles with valuable context—empowering you to close deals faster with zero manual research.",
+    category: "AI tools",
+    featured: true,
+    description: "A portfolio builder that turns client conversations into project briefs and booked meetings.",
+    longDescription: "Freelancers often collect a brief in one place and schedule the meeting somewhere else. I connected a portfolio, an embedded chat widget and a lead dashboard so a conversation can carry through to a Calendly booking.",
     techStack: [
-      "Next.js App Router",
-      "React",
+      "Next.js",
       "TypeScript",
-      "Vercel AI SDK 3.0",
-      "Tailwind CSS",
-      "TanStack React Query",
       "PostgreSQL",
-      "Upstash / QStash (Webhooks)",
-      "Calendly API"
+      "Vercel AI SDK",
+      "TanStack Query",
+      "QStash",
+      "Calendly"
     ],
     imageUrl: "/mimick-me/dashboard.png",
-    videoUrl: "/mimick-me/Screen Recording 2026-03-05 at 2.58.25 PM.mov",
     screenshots: [
-      { url: "/mimick-me/leads.png", alt: "Intelligent Lead Management" },
-      { url: "/mimick-me/AI-Agent.png", alt: "AI Onboarding Agent" },
-      { url: "/mimick-me/portfolio center.png", alt: "Dynamic Portfolio Center" },
-      { url: "/mimick-me/analytics.png", alt: "Performance Analytics" },
-      { url: "/mimick-me/custom-sub-domain.png", alt: "Custom Sub-domain Configuration" },
-    ],
-    demoUrl: "https://www.mimick.me/",
-    codeUrl: "https://github.com/atharva00721/Mimick-Me",
-    featured: true,
-    category: "Full Stack AI Application",
-    ctaText: "View Dashboard Demo",
-    ctaLink: "https://www.mimick.me/",
-    features: [
-      "Dynamic Portfolio Generation: Create tailored, multi-section portfolio sites on the fly using an AI-driven, dynamic credit consumption system.",
-      "Intelligent Lead Management: Automatically extracts structured project requirements, budgets, and meeting availability from initial client inquiries.",
-      "Automated Scheduling & Webhooks: Deep Calendly integration seamlessly books meetings and triggers secure background QStash workflows.",
-      "AI Onboarding Assistant: A conversational agent that guides new users through setting up their custom workspace and API integrations.",
-      "Background Lead Enrichment ('The Spy'): Automatically researches new leads via webhooks, gathering company size and recent news to provide critical insights before you even reply."
-    ],
-    futureGoals: [
-      "Integrate seamless CRM syncing (Salesforce, HubSpot) for enriched leads.",
-      "Expand 'The Spy' agent to automatically draft personalized email responses.",
-      "Implement real-time collaboration features on generated portfolio drafts."
-    ],
-    documentation: {
-      setup: "Clone the repository, install dependencies with `bun install`. Required environment variables for database, Upstash, Calendly and API keys must be set in `.env.local`. Run with `bun dev`.",
-      usage: "Access the dashboard to configure your AI agent integrations and webhook settings. Lead captures on the public-facing site automatically trigger background enrichment workflows and scheduling logic."
-    },
-    highlights: [
-      "Architected background webhook system preventing long-running AI tasks from blocking the UI thread.",
-      "Successfully migrated to and resolved complex type issues in Vercel AI SDK 3.0 (CoreMessage to ModelMessage).",
-      "Built a scalable credit consumption logic based on active JSON payload generation for dynamic portfolio sections."
-    ],
-    challenges: [
-      "Managing strict module boundaries and avoiding client-bundle bloat when mixing Server Actions with complex AI generation logic.",
-      "Ensuring TanStack Query context providers wrap deep client components efficiently without compromising Server Component benefits.",
-      "Handling unreliable third-party API response times during webhook-triggered lead enrichment without degrading the user experience."
-    ],
-    metrics: {
-      performance: {
-        loadTime: "Fast (App Router optimized)",
-        lighthouse: {
-          performance: 92,
-          accessibility: 98,
-          seo: 100,
-          bestPractices: 95
-        },
-        apiResponse: "Sub-200ms for standard mutations"
+      {
+        url: "/mimick-me/leads.png",
+        alt: "Intelligent Lead Management"
       },
-      development: {
-        timeToComplete: "Continuous Development",
-        commitCount: 342,
-        testsWritten: 85,
-        testCoverage: "78%",
-        bugsFixed: 47,
-        featuresDelivered: 15
+      {
+        url: "/mimick-me/AI-Agent.png",
+        alt: "AI Onboarding Agent"
       },
-      learning: {
-        newTechnologies: [
-          "Vercel AI SDK 3.0",
-          "TanStack React Query",
-          "Next.js App Router (Server Actions)",
-          "QStash / Background Webhooks",
-          "Calendly Webhook API"
-        ],
-        technicalChallenges: [
-          "Managing Next.js Server & Client component boundaries securely",
-          "Handling breaking type changes in external AI libraries",
-          "Implementing reliable background webhook processing without timing out"
-        ],
-        timeInvested: {
-          research: "45h",
-          implementation: "180h",
-          testing: "60h"
-        }
+      {
+        url: "/mimick-me/portfolio center.png",
+        alt: "Dynamic Portfolio Center"
+      },
+      {
+        url: "/mimick-me/analytics.png",
+        alt: "Performance Analytics"
+      },
+      {
+        url: "/mimick-me/custom-sub-domain.png",
+        alt: "Custom Sub-domain Configuration"
       }
-    }
+    ],
+    codeUrl: "https://github.com/atharva00721/Mimick-Me",
+    demoUrl: "https://www.mimick.me/",
+    videoUrl: "/mimick-me/demo.mp4",
+    challenges: [
+      "External research can take longer than submitting a brief. I moved the follow-up work into background jobs so a slow provider does not block the initial interaction.",
+      "Generated portfolios vary in length. The credit calculation uses the sections the model actually produces, represented as structured JSON."
+    ],
+    features: [
+      "Generate an editable portfolio from an onboarding conversation.",
+      "Collect requirements, budget and availability through an embedded assistant.",
+      "Keep meeting bookings and incoming leads together using Calendly webhooks."
+    ]
   },
   {
-    slug: "presently",
-    title: "PresentLy",
-    description:
-      "An AI-powered presentation generator making it easy to create presentations effortlessly.",
-    longDescription:
-      "PresentLy transforms presentation workflows by combining intuitive design with AI-powered capabilities. Built with TypeScript and Next.js alongside the Gemini AI API for content generation, it offers real-time editing, AI-based content suggestions, and a library of premade themes to streamline the presentation creation process.",
-    techStack: [
-      "TypeScript",
-      "Next.js",
-      "WebSocket",
-      "Zustand",
-      "TailwindCSS",
-      "PostgreSQL",
-      "Prisma",
-      "BunJS",
-      "Gemini AI",
-      "Pexel API",
-    ],
-    imageUrl: "/presently/hero.webp",
-    screenshots: [
-      {
-        url: "/presently/auth.webp",
-        alt: "PresentLy auth interface made with BetterAuth",
-      },
-      {
-        url: "/presently/outlines.webp",
-        alt: "Generate outlines with one prompt",
-      },
-      {
-        url: "/presently/themes.webp",
-        alt: "Choose from a variety of premade themes",
-      },
-      {
-        url: "/presently/ppt.webp",
-        alt: "Edit presentations",
-      },
-    ],
-    demoUrl: "https://presntlypro.vercel.app/",
-    codeUrl: "https://github.com/atharva00721/presntly",
+    slug: "codebased",
+    title: "Codebased",
+    category: "Developer tools",
     featured: true,
-    category: "Productivity",
-    ctaText: "Try PresentLy",
-    ctaLink: "https://presntlypro.vercel.app/",
-    features: [
-      "AI-powered content generation based on user input prompts.",
-      "Real-time collaboration allowing multiple users to edit presentations simultaneously using WebSockets.",
-      "Pre-made themes for easy selection and consistent design quality.",
-      "Intuitive user interface for creating slides efficiently and quickly.",
-      "Responsive design ensuring cross-platform usability.",
-      "Secure database layer powered by PostgreSQL and Prisma.",
-    ],
-    futureGoals: [
-      "AI-powered advanced presentation templates.",
-      "Multi-language support for global usability.",
-      "Implementing real-time collaboration without performance degradation.",
-      "AI-generated images for enhancing slide aesthetics.",
-    ],
-    highlights: [
-      "Streamlined the presentation creation process with AI-powered content.",
-      "Real-time collaborative editing backed by WebSocket integration.",
-      "Premade themes that allow users to save hours on design.",
-    ],
-    challenges: [
-      "Optimizing the image-fetching pipeline via Pexel API.",
-      "Enhancing performance for handling large presentation files.",
-    ],
-    metrics: {
-      performance: {
-        loadTime: "Average page load time reduced to under 500ms.",
-        apiResponse: "Average Presentation Generation Time: 10.5s",
-      },
-      development: {
-        timeToComplete: "3 days",
-        commitCount: 61,
-        bugsFixed: 7,
-        featuresDelivered: 6,
-      },
-      learning: {
-        newTechnologies: [
-          "WebSocket",
-          "Zustand",
-          "BunJS",
-          "Pexel API",
-          "React-dnd",
-        ],
-        technicalChallenges: [
-          "Implemented real-time collaboration with WebSockets.",
-          "Built custom state management with Zustand.",
-          "Optimized rendering performance for large presentations.",
-          "Developed AI content suggestion pipeline with Gemini AI.",
-        ],
-        timeInvested: {
-          research: "3-4 hours",
-          implementation: "24 hours",
-        },
-      },
-    },
-  },
-  {
-    slug: "the-watcher",
-    title: "The Watcher",
-    description: "Advanced AI-Powered Surveillance System",
-    longDescription:
-      "The Watcher is a cutting-edge AI surveillance system that leverages deep learning to process real-time CCTV footage. Using a sophisticated combination of CLIP model and custom neural networks, it detects potentially dangerous situations including violence, crimes, and accidents. The system provides immediate alerts to authorities, creating a proactive approach to public safety and emergency response.",
+    description: "Ask questions about a GitHub repository and inspect the source files behind each answer.",
+    longDescription: "When I open an unfamiliar repository, I want to know where a behaviour lives. Codebased retrieves relevant code, passes it to Gemini and shows source files alongside the answer so the reader can check the explanation.",
     techStack: [
-      "PyTorch",
-      "TensorFlow",
-      "CLIP Model",
-      "OpenCV",
-      "Python",
-      "React",
-      "Streamlit",
-      "Flask",
-      "FastAPI",
-      "BunJS",
+      "Next.js",
+      "TypeScript",
+      "Gemini",
+      "Prisma",
+      "PostgreSQL",
+      "Octokit"
     ],
-    imageUrl: "/mock/7.jpg",
-    codeUrl: "https://github.com/atharva00721/The-Watcher",
-    demoUrl: "https://watcher.arvie.tech",
-    featured: false,
-    category: "AI/ML",
-    ctaText: "GitHub",
-    ctaLink: "https://github.com/atharva00721/The-Watcher",
-    features: [
-      "Real-time video processing with advanced anomaly detection",
-      "Multi-model architecture combining CLIP and custom neural networks",
-      "Automated alert system with priority-based notification",
-      "Support for multiple event types including accidents, fights, and vandalism",
-      "Continuous CCTV monitoring with minimal latency",
-      "Distributed processing capabilities for multiple video streams",
-    ],
-    futureGoals: [
-      "Cloud infrastructure integration for scalable deployment",
-      "Remote system access through secure cloud endpoints",
-      "Real-time cloud processing for large-scale surveillance",
-      "Latency optimization for live video analysis",
-      "Edge computing integration for improved performance",
-    ],
-    highlights: [
-      "Custom-trained models for specific threat detection",
-      "Real-time processing capability of 30+ FPS",
-      "Scalable architecture supporting multiple CCTV feeds",
-      "Low false-positive rate through ensemble learning",
-    ],
+    imageUrl: "/codebased/chat.webp",
+    codeUrl: "https://github.com/atharva00721/Codebased",
+    demoUrl: "https://codebased.vercel.app",
+    videoUrl: "/codebased/demo.mp4",
     challenges: [
-      "Optimizing real-time video processing while maintaining accuracy",
-      "Balancing computational resources across multiple streams",
-      "Implementing efficient alert prioritization system",
-      "Managing high-volume data processing in real-time",
+      "A repository can be much larger than a useful prompt. Semantic search narrows the context to relevant snippets, while file-specific questions let the reader constrain the search further.",
+      "Current code explains what runs today. Summaries of commit diffs give developers a separate way to investigate how that behaviour changed."
     ],
-    documentation: {
-      setup: "Comprehensive setup guide including model initialization",
-      api: "RESTful API documentation for system integration",
-      usage: "Detailed usage scenarios and best practices",
-    },
-    content: (
-      <div className="space-y-4 text-neutral-600 dark:text-neutral-400">
-        <p className="flex items-center space-x-2">
-          <span>
-            Capable of processing multiple video streams with sub-second latency
-          </span>
-        </p>
-      </div>
-    ),
+    features: [
+      "Ask a question in plain language and inspect the retrieved files.",
+      "Return to saved conversations and review commit summaries."
+    ]
   },
   {
     slug: "devhack-terminal",
-    title: "DevHack Terminal Puzzle",
-    description:
-      "An interactive terminal-style puzzle site revealing hackathon details through creative problem-solving.",
-    longDescription:
-      "A gamified marketing approach for Echelon Dev Society's hackathon, styled as a terminal interface. Users solve coding-themed puzzles to unlock information about the upcoming hackathon. Built with Next.js and Framer Motion, it features terminal-like animations, command processing, and interactive responses that engage potential participants while showcasing technical creativity.",
+    title: "DevHack Terminal",
+    category: "Creative development",
+    featured: true,
+    description: "A playable terminal that reveals hackathon details as visitors solve command-line puzzles.",
+    longDescription: "I built a launch page for Echelon Dev Society where visitors uncover the event details by typing commands. The terminal starts with a boot sequence and responds to puzzle answers, requests for hints and hidden commands.",
     techStack: [
       "Next.js",
       "TypeScript",
       "Framer Motion",
-      "Tailwind CSS",
-      "BunJS",
+      "Tailwind CSS"
     ],
     imageUrl: "/edsterminal/terminal.webp",
     screenshots: [
       {
         url: "/edsterminal/loading.webp",
-        alt: "Terminal boot-up animation with glowing green text",
+        alt: "Terminal boot-up animation with glowing green text"
       },
       {
         url: "/edsterminal/signin.webp",
-        alt: "Terminal login interface with authentication prompt",
+        alt: "Terminal login interface with authentication prompt"
       },
       {
         url: "/edsterminal/terminal.webp",
-        alt: "Main terminal interface showing command input and response",
+        alt: "Main terminal interface showing command input and response"
       },
       {
         url: "/edsterminal/demo.webp",
-        alt: "Interactive puzzle solving interface with command history",
+        alt: "Interactive puzzle solving interface with command history"
       },
       {
         url: "/edsterminal/admin.webp",
-        alt: "Administrator view showing system controls and monitoring",
-      },
+        alt: "Administrator view showing system controls and monitoring"
+      }
     ],
-    demoUrl: "https://devhack-cooking.vercel.app/",
     codeUrl: "https://github.com/atharva00721/EDS-Terminal-Promo",
-    featured: true,
-    category: "Creative Development",
-    ctaText: "Try the Puzzle",
-    ctaLink: "https://devhack-cooking.vercel.app/",
-    features: [
-      "Terminal-style interface with realistic animations",
-      "Interactive command processing system",
-      "Progressive puzzle revelation system",
-      "Custom animations using Framer Motion",
-      "Easter eggs and hidden commands",
-      "Responsive design maintaining terminal aesthetics",
-      "Real-time command feedback and hints",
-    ],
-    futureGoals: [
-      "Multiple puzzle paths and difficulty levels",
-      "User progress tracking system",
-      "Interactive terminal tutorials",
-      "More complex command combinations",
-      "Additional terminal customization options",
-    ],
-    highlights: [
-      "Creative marketing approach for hackathon promotion",
-      "Authentic terminal experience with modern animations",
-      "Engaging puzzle mechanics that test coding knowledge",
-      "Seamless integration of marketing content with gameplay",
-    ],
+    demoUrl: "https://devhack-cooking.vercel.app/",
     challenges: [
-      "Creating authentic terminal behavior with modern web tech",
-      "Balancing puzzle difficulty with accessibility",
-      "Implementing smooth animations without compromising performance",
-      "Managing state for multiple terminal commands and responses",
+      "An empty prompt is a difficult starting point for a first-time visitor. Inline hints and immediate command feedback help players find the next step without leaving the terminal.",
+      "The interface has to remember earlier answers. Puzzle progression determines what gets revealed when a command runs."
+    ]
+  },
+  {
+    slug: "presently",
+    title: "PresentLy",
+    category: "Productivity",
+    featured: false,
+    description: "Turn a prompt into a slide deck, then edit the outline, layout and theme.",
+    longDescription: "Gemini produces an initial outline. A live preview lets the author refine individual sections, swap themes and collaborate on slides over WebSockets.",
+    techStack: [
+      "Next.js",
+      "Gemini",
+      "Zustand",
+      "WebSockets",
+      "PostgreSQL"
     ],
-    metrics: {
-      performance: {
-        loadTime: "Initial load under 1.5s",
-        lighthouse: {
-          performance: 96,
-          accessibility: 98,
-          seo: 100,
-          bestPractices: 95,
-        },
+    imageUrl: "/presently/hero.webp",
+    screenshots: [
+      {
+        url: "/presently/auth.webp",
+        alt: "PresentLy auth interface made with BetterAuth"
       },
-      development: {
-        timeToComplete: "1 day",
-        commitCount: 9,
+      {
+        url: "/presently/outlines.webp",
+        alt: "Generate outlines with one prompt"
       },
-      learning: {
-        timeInvested: {
-          research: "30-45 minutes",
-          implementation: "1.5 hours",
-        },
+      {
+        url: "/presently/themes.webp",
+        alt: "Choose from a variety of premade themes"
       },
-    },
+      {
+        url: "/presently/ppt.webp",
+        alt: "Edit presentations"
+      }
+    ],
+    demoUrl: "https://presntlypro.vercel.app/"
+  },
+  {
+    slug: "the-watcher",
+    title: "The Watcher",
+    category: "Computer vision",
+    featured: false,
+    description: "A camera monitoring prototype that flags potential incidents for review.",
+    longDescription: "The pipeline extracts frames with OpenCV, runs detection models and sends alerts with frame context through Telegram. A generated incident report gives the reviewer a starting point for inspecting the footage.",
+    techStack: [
+      "Python",
+      "OpenCV",
+      "PyTorch",
+      "Flask",
+      "Qwen2.5"
+    ],
+    imageUrl: "/theWatcher/flowchart.jpg",
+    codeUrl: "https://github.com/atharva00721/The-Watcher",
+    demoUrl: "https://watcher.arvie.tech"
+  },
+  {
+    slug: "aether-lms",
+    title: "Aether LMS",
+    category: "Education",
+    featured: false,
+    description: "A learning platform with adaptive recommendations and progress tracking.",
+    longDescription: "Learners can follow a course, review progress and discuss lessons with their group. TensorFlow.js powers recommendations based on learning activity.",
+    techStack: [
+      "Next.js",
+      "TensorFlow.js",
+      "PostgreSQL",
+      "Prisma",
+      "Redis"
+    ],
+    imageUrl: "/aetherlms/hero.png",
+    videoUrl: "/aetherlms/landing.mp4"
   },
   {
     slug: "aether-connect",
     title: "Aether Connect",
-    description: "Video Calls with Real-time Engagement using Stream API",
-    longDescription:
-      "Aether Connect is a sophisticated video conferencing platform that transforms virtual meetings through seamless integration of Next.js, Clerk authentication, and Stream API. Beyond basic video calling, it empowers users with advanced features like meeting scheduling, session recording, interactive emoji reactions, and real-time chat capabilities - all within an intuitive, modern interface.",
+    category: "Real-time video",
+    featured: false,
+    description: "Schedule meetings, join video rooms and revisit recordings.",
+    longDescription: "I used Clerk for sign-in and Stream for calls, chat and recordings. The dashboard separates upcoming meetings, previous calls and personal rooms.",
     techStack: [
       "Next.js",
-      "Tailwind CSS",
-      "Clerk",
-      "Stream API",
       "TypeScript",
-      "BunJS",
-      "WebRTC",
+      "Clerk",
+      "Stream",
+      "WebRTC"
     ],
     imageUrl: "/aetherconnect/dashboard.webp",
     screenshots: [
       {
         url: "/aetherconnect/History.webp",
-        alt: "Video calling History",
+        alt: "Video calling History"
       },
       {
         url: "/aetherconnect/PresonalRoom.webp",
-        alt: "A private video calling room",
+        alt: "A private video calling room"
       },
       {
         url: "/aetherconnect/recordings.webp",
-        alt: "see all the saved recordings",
+        alt: "see all the saved recordings"
       },
       {
         url: "/aetherconnect/upcoming.webp",
-        alt: "plan a hangout session with friends",
-      },
+        alt: "plan a hangout session with friends"
+      }
     ],
-    demoUrl: "https://aetherconnect.vercel.app",
-    codeUrl: "https://github.com/atharva00721/AetherConnect",
-    featured: false,
-    category: "Web Development",
-    ctaText: "GitHub",
-    ctaLink: "https://github.com/atharva00721/AetherConnect",
-    features: [
-      "Schedule and record meetings with advanced calendar integration",
-      "Real-time emoji reactions for interactive engagement",
-      "Secure authentication powered by Clerk",
-      "High-quality video streaming with Stream API",
-      "Responsive design for cross-device compatibility",
-      "Real-time chat functionality within video sessions",
-    ],
-    futureGoals: [
-      "Implement AI-based noise cancellation for enhanced audio clarity.",
-      "Expand functionality to include collaborative whiteboarding.",
-      "Support for larger group video calls with improved performance.",
-      "Multi-language support for global usability.",
-      "Improved meeting analytics such as engagement insights.",
-    ],
-    highlights: [
-      "Built with BunJS for optimal performance.",
-      "Modern, secure authentication flow using Clerk.",
-      "Real-time communication achieved through WebRTC technology.",
-      "Scalable architecture capable of handling multiple concurrent calls.",
-      "Integrated meeting scheduling with robust calendar support.",
-    ],
-    challenges: [
-      "Implementing low-latency video streaming across multiple participants.",
-      "Managing state synchronization for real-time interactions.",
-      "Optimizing bandwidth usage for consistent high-quality streaming.",
-      "Ensuring seamless cross-browser compatibility.",
-      "Adapting to edge cases such as poor network conditions.",
-    ],
-    metrics: {
-      performance: {
-        loadTime: "Reduced average connection time to under 2 seconds.",
-      },
-      development: {
-        timeToComplete: "2 days",
-        commitCount: 27,
-        bugsFixed: 2,
-        featuresDelivered: 8,
-      },
-      learning: {
-        newTechnologies: ["WebRTC", "Stream API", "Clerk", "BunJS"],
-        technicalChallenges: [
-          "Developed real-time video communication with WebRTC.",
-          "Integrated Stream API for high-quality video call streaming.",
-          "Implemented state management for multiple participants in sessions.",
-          "Implemented secure user authentication workflow using Clerk.",
-        ],
-        timeInvested: {
-          research: "2 hours",
-          implementation: "12 hours",
-        },
-      },
-    },
-  },
-  {
-    slug: "aether-lms",
-    title: "Aether LMS",
-    description: "AI-Powered Learning Management System Inspired by Skool",
-    longDescription:
-      "Aether LMS takes inspiration from traditional school-centric frameworks like Skool but elevates the experience by blending AI-powered personalization with modern web technologies. Designed as a platform for creating connected and dynamic learning communities, it features an interactive interface, custom learning paths, and collaboration tools. Backed by robust AI algorithms and scalable architecture, it provides adaptable learning journeys tailored to individual progress and goals.",
-    techStack: [
-      "Next.js",
-      "Tailwind CSS",
-      "PostgreSQL",
-      "NeonDB",
-      "BunJS",
-      "TypeScript",
-      "Prisma",
-      "TensorFlow.js",
-      "Redis",
-    ],
-    imageUrl: "/aetherlms/hero.png",
-    screenshots: [
-      {
-        url: "/aetherlms/landing.mp4",
-        alt: "Aether LMS Landing Page",
-      },
-    ],
-    codeUrl: "https://github.com/atharva00721/AetherLMS",
-    featured: true,
-    category: "Web Development",
-    ctaText: "View on GitHub",
-    ctaLink: "https://github.com/atharva00721/AetherLMS",
-    features: [
-      "AI-Powered Recommendation System: Learners get curated content and resources tailored to their progress.",
-      "Interactive Dashboards: Real-time insights into learning performance and metrics.",
-      "Dynamic Content Delivery: Lessons adapt to individual learning patterns and needs.",
-      "Scalable Database: NeonDB as the backbone for handling large user bases.",
-      "Gamified Progression: Achievements, badges, and progress levels for learner engagement.",
-      "Community Collaboration: Discussion boards, group learning sessions, and resource sharing.",
-      "Real-time Feedback: Track user satisfaction and lesson performance metrics.",
-      "Secure and Scalable: Built with Redis caching, Prisma, and BunJS for speed.",
-    ],
-    futureGoals: [
-      "AI-Powered Assessment: Build an engine that adapts questions based on user responses.",
-      "Gamification Expansion: Multi-level challenges tied with classroom activities.",
-      "Blockchain Integration: Use blockchain to validate and secure credentials.",
-      "Global Scalability: Implement edge-based caching to support worldwide learning communities.",
-      "Seamless Collaboration Tools: Real-time group chats, video classrooms, and whiteboards.",
-      "Complete Offline Mode: Deliver educational experiences even without internet connectivity.",
-    ],
-    highlights: [
-      "Inspired by Skool but redefined with AI-driven personalization.",
-      "Built with BunJS for ultra-fast operations and better server performance.",
-      "Integrates TensorFlow.js for real-time adaptive content recommendation.",
-      "Uses NeonDB and Redis for scalable real-time features.",
-    ],
-    challenges: [
-      "Creating a scalable recommendation engine synchronized in real-time.",
-      "Optimizing performance for large datasets and simultaneous users.",
-      "Maintaining seamless real-time collaboration while minimizing latency.",
-      "Balancing robust personalization tools with overall platform stability.",
-    ],
-    metrics: {
-      development: {
-        timeToComplete: "2 weeks",
-        commitCount: 10,
-        bugsFixed: 6,
-        featuresDelivered: 12,
-      },
-      learning: {
-        newTechnologies: [
-          "TensorFlow.js for ML-powered recommendations",
-          "Redis caching for real-time data updates",
-          "NeonDB for scalable cloud databases",
-          "Prisma for schema-first database interactions",
-        ],
-        technicalChallenges: [
-          "Developed an AI algorithm for collaborative filtering-based content suggestions.",
-          "Deplyment",
-          "Implemented adaptive content delivery driven by TensorFlow.js recommendations.",
-          "Created a fault-tolerant microservices architecture for optimal scalability.",
-        ],
-        timeInvested: {
-          research: "10 hours",
-          implementation: "50 hours",
-        },
-      },
-    },
-  },
-  {
-    slug: "codebased",
-    title: "Codebased",
-    description: "Turn Any GitHub Repository into a Smart RAG-Powered Chatbot",
-    longDescription:
-      "Codebased is a developer-focused platform that transforms any GitHub repository into an AI-powered chatbot using Retrieval-Augmented Generation (RAG). Built with modern web technologies and powered by Gemini, it provides contextual, code-aware responses that help developers navigate, understand, and explore large codebases with ease. Whether you’re onboarding to a new repo or diving deep into legacy code, Codebased enhances productivity through intelligent conversation and instant insights.",
-    techStack: [
-      "Next.js 15",
-      "Tailwind CSS",
-      "ShadCN/UI",
-      "TypeScript",
-      "NeonDB",
-      "Prisma",
-      "Gemini",
-    ],
-    imageUrl: "/codebased/cover.png",
-    screenshots: [
-      {
-        url: "/codebased/demo.mp4",
-        alt: "Codebased Live Chatbot Demo",
-      },
-    ],
-    codeUrl: "https://github.com/atharva00721/Codebased",
-    demoUrl: "https://codebased.vercel.app",
-    featured: true,
-    category: "AI & Developer Tools",
-    ctaText: "View on GitHub",
-    ctaLink: "https://github.com/atharva00721/Codebased",
-    features: [
-      "RAG-Powered AI Chatbot: Leverages Gemini to answer contextual questions from your repo.",
-      "GitHub Integration: Easily connect any public or private repository.",
-      "Commit Summaries: Understand what changed and why with AI-generated summaries.",
-      "File-Specific QA: Ask questions about specific files or modules.",
-      "Semantic Code Search: Find functions, classes, or logic using natural language.",
-      "Persistent Conversations: Chat history saves your previous questions and answers.",
-      "Developer-Friendly UI: Clean and minimal interface built with ShadCN and Tailwind.",
-      "Database-Backed: Uses NeonDB and Prisma for scalable data handling.",
-    ],
-    futureGoals: [
-      "Multi-Repo Chat Support: Chat across multiple repositories simultaneously.",
-      "Org-Wide Integration: Enable enterprise use across company-wide codebases.",
-      "VS Code Extension: Interact with Codebased directly inside your IDE.",
-      "Code Change Alerts: Notify users when important files or modules are updated.",
-      "Advanced Debugging Assistant: Use AI to help trace and debug issues in real-time.",
-      "Team Collaboration Mode: Share queries, bookmarks, and insights across teams.",
-    ],
-    highlights: [
-      "Transforms codebases into RAG-powered chatbots using Gemini.",
-      "Helps developers onboard and debug faster by answering deep code-level questions.",
-      "Minimal yet powerful UI built with Next.js, Tailwind, and ShadCN.",
-      "NeonDB and Prisma ensure high performance and scalable data sync.",
-    ],
-    challenges: [
-      "Indexing large repositories efficiently for fast AI access.",
-      "Fine-tuning prompts for reliable and relevant RAG responses.",
-      "Ensuring accurate semantic understanding of varied coding styles.",
-      "Building real-time sync and update pipelines for changing repos.",
-    ],
-    metrics: {
-      development: {
-        timeToComplete: "1 weeks",
-        commitCount: 20,
-        bugsFixed: 4,
-        featuresDelivered: 3,
-      },
-      learning: {
-        newTechnologies: [
-          "Gemini for embeddings and RAG workflows",
-          "NeonDB for embeddings storage and retrieval",
-        ],
-        technicalChallenges: [
-          "Built a tokenizer and chunking system for large code parsing.",
-          "Integrated RAG workflows with Gemini for code-aware Q&A.",
-          "Created GitHub webhook listeners for real-time repo updates.",
-          "Handled multi-file context linking to improve response accuracy.",
-        ],
-        timeInvested: {
-          research: "4 hours",
-          implementation: "40 hours",
-        },
-      },
-    },
+    codeUrl: "https://github.com/atharva00721/AetherConnect"
   },
   {
     slug: "lost-letters",
     title: "Lost Letters",
-    description: "A Minimal Platform for Thoughtful Digital Messages",
-    longDescription:
-      "Lost Letters is a cozy, story-driven platform where people from around the world can share, discover, and collect heartfelt digital letters. Built for emotional expression and timeless storytelling, it offers a minimalist space for reflection, encouragement, and connection. Whether it’s a message to the future, a note of gratitude, or a letter of hope, Lost Letters celebrates the enduring power of words in a fast-paced world.",
+    category: "Social writing",
+    featured: false,
+    description: "An anonymous letter editor and shared library for personal stories.",
+    longDescription: "The editor gives writers space to compose and format a letter without attaching a name. Published letters appear on a shared wall where readers can browse the collection.",
     techStack: [
-      "Next.js 15",
-      "Tailwind CSS",
-      "ShadCN/UI",
+      "Next.js",
       "TypeScript",
       "Prisma",
-      "NeonDB",
+      "PostgreSQL",
+      "Tailwind CSS"
     ],
     imageUrl: "/lostletters/cover.png",
     screenshots: [
       {
         url: "/lostletters/ss1.png",
-        alt: "Lost Letters Interface Demo",
+        alt: "Lost Letters Interface Demo"
       },
       {
         url: "/lostletters/ss2.png",
-        alt: "Lost Letters Letter Library",
+        alt: "Lost Letters Letter Library"
       },
       {
         url: "/lostletters/ss3.png",
-        alt: "Lost Letters Create Your Letter",
-      },
+        alt: "Lost Letters Create Your Letter"
+      }
     ],
     codeUrl: "https://github.com/atharva00721/lost-letters",
-    demoUrl: "https://lostletters.arvie.tech",
-    featured: true,
-    category: "Storytelling & Digital Journals",
-    ctaText: "Read the Letters",
-    ctaLink: "https://lostletters.arvie.tech",
-    features: [
-      "Letter Library: Discover beautifully written digital letters from across the globe.",
-      "Anonymous Sharing: Write and share letters without needing to reveal your identity.",
-      "Minimalist Design: A calm, distraction-free interface focused on the words.",
-      "Create Your Letter: An elegant editor to write, format, and submit your own letter.",
-      "Global Wall: A collective, scrollable feed of all letters ever submitted.",
-    ],
-    futureGoals: [
-      "Audio Letters: Let users record and share voice-based messages.",
-      "Letter Collections: Users can bookmark and group their favorite letters.",
-      "Emotional Tags: Auto-tagging letters based on sentiment analysis.",
-      "Time Capsules: Schedule letters to be delivered or published on a future date.",
-      "Print Integration: Order physical postcards of selected letters.",
-    ],
-    highlights: [
-      "Built to celebrate expression, emotion, and timeless storytelling.",
-      "Encourages global empathy through letter sharing.",
-      "Simple yet poetic user interface powered by Next.js and ShadCN.",
-      "Backed by Prisma and NeonDB for scalable and secure content handling.",
-    ],
-    challenges: [
-      "Creating a calming, emotionally resonant UX without clutter.",
-      "Ensuring moderation while preserving anonymity and free expression.",
-      "Designing for emotional impact with minimal UI distractions.",
-      "Building scalable content storage for thousands of letter submissions.",
-    ],
-    metrics: {
-      development: {
-        timeToComplete: "1 day",
-        commitCount: 35,
-        bugsFixed: 1,
-        featuresDelivered: 2,
-      },
-      learning: {
-        newTechnologies: ["Anonymous publishing flows with content moderation"],
-        technicalChallenges: [
-          "Built a clean, distraction-free reader experience.",
-          "Handled scalability with NeonDB for large text storage.",
-        ],
-        timeInvested: {
-          research: "1 hours",
-          implementation: "4 hours",
-        },
-      },
-    },
-  },
-];
-
-export const SKILLS: SkillCategory[] = [
-  {
-    category: "Languages",
-    skills: ["TypeScript", "JavaScript", "Python", "C/C++", "SQL (Postgres)", "HTML/CSS"]
-  },
-  {
-    category: "Frameworks",
-    skills: ["Next.js", "React", "Node.js", "Express.js", "FastAPI", "Shadcn-UI"]
-  },
-  {
-    category: "Tools & Libraries",
-    skills: ["Git", "Docker", "GitHub Actions", "Vercel", "OpenAI", "Gemini", "Tailwind CSS"]
+    demoUrl: "https://lostletters.arvie.tech"
   }
 ];
 
+export const SKILLS: SkillCategory[] = [
+  { category: "Web & mobile", skills: ["TypeScript", "React", "Next.js", "React Native", "Expo"] },
+  { category: "Backend & data", skills: ["Node.js", "Python", "PostgreSQL", "Drizzle", "Redis"] },
+  { category: "Delivery & testing", skills: ["Docker", "GitHub Actions", "Vercel", "Vitest", "Playwright"] },
+];
+
 export const EDUCATION = {
-  institution: "Chameli Devi Group of Institutions (CDGI)",
+  institution: "Chameli Devi Group of Institutions",
   degree: "B.Tech in Artificial Intelligence & Data Science",
   location: "Indore, India",
-  duration: "Aug. 2022 – Expected 2026"
+  duration: "Started Aug 2022",
 };
+
+export const NOTES: Note[] = [
+  {
+    slug: "double-booking",
+    project: "yaan",
+    title: "What if two dispatchers pick the same car?",
+    summary: "Why Yaan checks availability again when a dispatcher saves an assignment.",
+    sections: [
+      { title: "A free car can disappear", body: "At 9 am, two dispatchers open the schedule. Both see the same car free at noon. One assigns it to an airport pickup while the other books a trip across town. Each screen was correct when it loaded. The conflict appears between reading the schedule and saving a decision." },
+      { title: "Put the rule next to the write", body: "For Yaan, I used transactional locks and overlap checks in PostgreSQL. When competing assignments touch the same vehicle, the second decision has to account for the first one. A dispatcher can still see an outdated list, but saving an overlapping assignment will fail." },
+      { title: "The test I care about", body: "I’d start two requests against the same free car with overlapping pickup windows. The useful assertion is on the saved schedule. Exactly one assignment should exist. Then I’d repeat the test with different cars to check that unrelated bookings can still proceed." },
+    ],
+  },
+  {
+    slug: "missing-booking-response",
+    project: "yaan",
+    title: "When a booking succeeds but the reply gets lost",
+    summary: "Handling the gap between a server saving a ride and a phone seeing the confirmation.",
+    sections: [
+      { title: "One timeout, two possibilities", body: "Imagine tapping Book just as the phone loses signal. The request might never have reached the server. It might also have arrived, created a ride and lost the response on the way back. The same spinner appears in both cases." },
+      { title: "Find the original outcome", body: "Yaan recovers the result of the original booking request before creating another ride. This changes what retry means to the rider. They can return to the booking they already made, even if the first confirmation never reached their phone." },
+      { title: "Testing the gap", body: "A useful test drops the response after the database has saved the ride. Reconnect, retry and inspect the rider’s trip list and the dispatcher’s queue. Both should refer to the same single ride. Dropping the request before it reaches the server tests the other path." },
+    ],
+  },
+  {
+    slug: "background-jobs",
+    project: "mimick-me",
+    title: "What can wait after a client submits a brief?",
+    summary: "Separating lead capture from slow third-party calls in Mimick-Me.",
+    sections: [
+      { title: "Decide what the visitor needs", body: "A visitor submitting a project brief needs confirmation that the freelancer has their request. Any extra research about the company is for the freelancer, who may open the dashboard much later." },
+      { title: "Split the work", body: "I used background webhooks and QStash for the follow-up work in Mimick-Me. That keeps the visitor’s interaction independent of how quickly an external research provider responds. The trade-off is that the dashboard can receive the brief before all its context is ready." },
+      { title: "Make partial results useful", body: "I’d test this by delaying the research provider. The brief should still be readable, the contact details should be available, and a second delivery of the same event should never create a second lead. Those checks tell me more than a fast response on a good connection." },
+    ],
+  },
+];
 
 export const BLOG_POSTS: BlogPost[] = [
   {

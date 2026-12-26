@@ -1,111 +1,73 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowLeft, ChevronDown } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { useTheme } from 'next-themes';
+"use client";
 
-interface HeaderProps {
-  view: 'home' | 'projects' | 'project-detail' | 'blog' | 'blog-detail' | 'experience';
-  handleNav: (target: 'home' | 'projects' | 'blog' | 'experience') => void;
-  borderClass: string;
-  mutedText: string;
-}
+import Link from "next/link";
+import NextImage from "next/image";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
+import Container from "@/components/Container";
+import ThemeToggle from "@/components/ThemeToggle";
 
-const Header: React.FC<HeaderProps> = ({ 
-  view, 
-  handleNav, 
-  borderClass, 
-  mutedText 
-}) => {
-  const [time, setTime] = useState(new Date());
-  const [menuOpen, setMenuOpen] = useState(false);
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+const NAV = [
+  { href: "/projects", label: "Work" },
+  { href: "/experience", label: "Experience" },
+  { href: "/notes", label: "Notes" },
+] as const;
 
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true);
-  }, []);
+export default function SiteHeader() {
+  const pathname = usePathname();
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTime(new Date());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
+  const isActive = (href: string) =>
+    pathname === href || (pathname.startsWith(`${href}/`) && href !== "/");
 
   return (
-    <header className={`border-b ${borderClass} relative z-40 bg-inherit`}>
-      <div className="grid grid-cols-2 lg:grid-cols-4">
-        
-        {/* Cell 1: Pages Menu / Home Link */}
-        <div className={`col-span-1 relative text-xs font-mono uppercase tracking-widest ${mutedText} border-b border-r lg:border-b-0 ${borderClass} group transition-colors`}>
-            {view === 'home' ? (
-               <>
-                   <button 
-                       className="w-full h-full p-4 md:p-6 flex items-center justify-between cursor-pointer hover:bg-neutral-100/50 dark:hover:bg-neutral-800/50" 
-                       onClick={() => setMenuOpen(!menuOpen)}
-                   >
-                       <span>PAGES</span>
-                       <ChevronDown size={12} className={`transition-transform duration-300 ${menuOpen ? 'rotate-180' : ''}`} />
-                   </button>
-                   
-                   <AnimatePresence>
-                       {menuOpen && (
-                           <motion.div 
-                               initial={{ opacity: 0, y: -10 }}
-                               animate={{ opacity: 1, y: 0 }}
-                               exit={{ opacity: 0, y: -10 }}
-                               className={`absolute top-full left-0 w-[200%] md:w-full z-50 border-x border-b ${borderClass} bg-background`}
-                           >
-                               <button 
-                                   onClick={(e) => { e.stopPropagation(); handleNav('projects'); setMenuOpen(false); }}
-                                   className={`w-full text-left p-4 hover:bg-neutral-100 dark:hover:bg-neutral-900 border-b ${borderClass}`}
-                               >
-                                   PROJECTS
-                               </button>
-                               <button 
-                                   onClick={(e) => { e.stopPropagation(); handleNav('experience'); setMenuOpen(false); }}
-                                   className={`w-full text-left p-4 hover:bg-neutral-100 dark:hover:bg-neutral-900`}
-                               >
-                                   EXPERIENCE
-                               </button>
-                           </motion.div>
-                       )}
-                   </AnimatePresence>
-               </>
-            ) : (
-                <button 
-                    onClick={() => handleNav('home')}
-                    className="w-full h-full p-4 md:p-6 flex items-center justify-between text-neutral-900 dark:text-neutral-100 font-bold hover:text-purple-500 transition-colors cursor-pointer"
-                >
-                     <span>ATHARVA RAJ</span>
-                     <ArrowLeft size={12} />
-                </button>
-            )}
-        </div>
-
-        {/* Cell 2: Mode - Interactive Toggle */}
-        <button 
-          onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-          className={`col-span-1 w-full p-4 md:p-6 text-xs font-mono uppercase tracking-widest ${mutedText} border-b lg:border-b-0 lg:border-r ${borderClass} hover:bg-neutral-100/50 dark:hover:bg-neutral-800/50 transition-colors cursor-pointer text-right md:text-left`}
-          aria-label="Toggle Theme"
+    <header className="border-b border-rule">
+      <Container className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-4 md:h-20 md:flex-nowrap md:py-0">
+        <Link
+          href="/"
+          aria-label="Atharva Raj, home"
+          className="shrink-0 rounded-sm"
         >
-          {mounted && resolvedTheme === 'dark' ? 'Dark Edition' : 'Light Edition'}
-        </button>
+          <NextImage
+            src="/signature.png"
+            alt=""
+            width={495}
+            height={129}
+            priority
+            className="h-8 w-auto dark:invert sm:h-9"
+          />
+        </Link>
 
-        {/* Cell 3: Time Info */}
-        <div className={`col-span-1 p-4 md:p-6 text-xs font-mono uppercase tracking-widest ${mutedText} border-r lg:border-b-0 ${borderClass} flex items-center justify-between`}>
-          <span>BANGALORE, IN</span>
-          <span>{time.toLocaleTimeString('en-US', { timeZone: 'Asia/Kolkata', hour12: false })}</span>
+        <div className="flex w-full items-center justify-between gap-2 md:w-auto md:justify-end md:gap-6">
+          <nav aria-label="Primary" className="flex w-full items-center justify-between text-[13px] sm:text-sm md:w-auto md:gap-8">
+            {NAV.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`underline-offset-[6px] transition-colors hover:text-ink hover:underline hover:decoration-rule ${
+                    active ? "text-ink underline decoration-vermilion decoration-2" : "text-ink-soft"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 whitespace-nowrap text-ink-soft transition-colors hover:text-ink"
+            >
+              Résumé
+              <ArrowUpRight size={14} aria-hidden="true" />
+              <span className="sr-only">(PDF, opens in a new tab)</span>
+            </a>
+          </nav>
+          <div className="absolute right-5 top-4 sm:right-8 md:static"><ThemeToggle /></div>
         </div>
-
-        {/* Cell 4: Date */}
-        <div className={`col-span-1 p-4 md:p-6 text-xs font-mono uppercase tracking-widest ${mutedText} lg:border-b-0 ${borderClass} flex items-center justify-end`}>
-           {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
-        </div>
-      </div>
+      </Container>
     </header>
   );
-};
-
-export default Header;
+}

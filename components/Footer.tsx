@@ -1,56 +1,65 @@
-import React from 'react';
-import NextImage from 'next/image';
-import { Github, Linkedin, Mail, Twitter } from 'lucide-react';
-import { EMAIL, SOCIALS } from '../constants';
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import Container from "@/components/Container";
+import CopyEmailButton from "@/components/CopyEmailButton";
+import { EMAIL, SOCIALS } from "@/constants";
 
-interface FooterProps {
-  borderClass: string;
-  mutedText: string;
-  isDark: boolean;
-}
+export default function SiteFooter() {
+  const year = new Date().getFullYear();
+  const links = SOCIALS.filter((social) => social.name !== "Email");
 
-const Footer: React.FC<FooterProps> = ({ borderClass, mutedText, isDark }) => {
   return (
-    <footer id="contact" className={`border-t ${borderClass} mt-auto`}>
-        <div className="grid grid-cols-1 md:grid-cols-2">
-            <div className={`p-8 md:p-12 border-b md:border-b-0 md:border-r ${borderClass}`}>
-                 <h3 className="font-serif italic text-2xl mb-4">Let&apos;s build something
-exceptional together.
-</h3>
-                 <div className="block w-48 md:w-64 relative h-16 md:h-20 opacity-80 hover:opacity-100 transition-opacity">
-                    <NextImage 
-                        src="/signature.png" 
-                        alt={EMAIL}
-                        fill
-                        className={`object-contain object-left ${isDark ? 'invert' : ''}`}
-                    />
-                 </div>
-            </div>
-            <div className="p-8 md:p-12 flex flex-col justify-between">
-                <div className="grid grid-cols-2 gap-4">
-                    {SOCIALS.map((social) => (
-                        <a 
-                            key={social.name} 
-                            href={social.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`flex items-center gap-3 p-3 border ${isDark ? 'border-neutral-800 hover:bg-neutral-800' : 'border-neutral-300 hover:bg-neutral-200'} transition-colors group`}
-                        >
-                            {social.name === 'GitHub' && <Github size={18} />}
-                            {social.name === 'LinkedIn' && <Linkedin size={18} />}
-                            {social.name === 'Email' && <Mail size={18} />}
-                            {social.name === 'Twitter' && <Twitter size={18} />}
-                            <span className="text-sm font-medium">{social.name}</span>
-                        </a>
-                    ))}
-                </div>
-                <div className={`mt-8 text-right text-xs font-mono ${mutedText}`}>
-                    &copy; 2025 ATHARVA RAJ SINGH THAKUR
-                </div>
-            </div>
+    <footer id="contact" className="border-t border-rule">
+      <Container className="grid gap-12 py-16 md:grid-cols-[1.25fr_1fr] md:gap-16 md:py-24">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">Contact</p>
+          <p className="mt-5 font-serif text-4xl leading-[1.05] md:text-5xl">
+            Have a product that <em>needs building?</em>
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-4">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="font-serif text-2xl underline decoration-rule underline-offset-[6px] transition-colors hover:decoration-ink md:text-3xl"
+            >
+              {EMAIL}
+            </a>
+            <CopyEmailButton email={EMAIL} />
+          </div>
         </div>
+
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">Elsewhere</p>
+          <ul className="mt-5 divide-y divide-rule border-y border-rule">
+            {links.map((social) => (
+              <li key={social.name}>
+                <a
+                  href={social.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-4 py-4 text-[15px] text-ink-soft transition-colors hover:text-ink"
+                >
+                  <span className="text-ink">{social.name}</span>
+                  <span className="flex min-w-0 items-center gap-2 font-mono text-xs text-ink-muted">
+                    <span className="truncate">{social.label}</span>
+                    <ArrowUpRight size={14} aria-hidden="true" className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+
+      <div className="border-t border-rule">
+        <Container className="flex flex-wrap items-center justify-between gap-4 py-6 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+          <span>© {year} Atharva Raj</span>
+          <span className="flex items-center gap-6">
+            <span>Bangalore, India</span>
+            <Link href="/projects" className="transition-colors hover:text-ink">Work</Link>
+            <Link href="/notes" className="transition-colors hover:text-ink">Notes</Link>
+          </span>
+        </Container>
+      </div>
     </footer>
   );
-};
-
-export default Footer;
+}

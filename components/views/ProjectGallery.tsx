@@ -1,18 +1,19 @@
+"use client";
+
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import NextImage from 'next/image';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { Project } from '../../types';
+import type { Project } from '@/types';
 
 type Group = NonNullable<Project['gallery']>[number];
 
 interface ProjectGalleryProps {
   gallery: Group[];
-  borderClass: string;
-  mutedText: string;
 }
 
-const arrowClass = 'p-2 rounded-full border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors';
+const arrowClass =
+  'inline-flex size-9 items-center justify-center rounded-full border border-rule text-ink-soft transition-colors hover:border-ink-muted hover:text-ink disabled:opacity-35';
 
 /** Stacked blurs, each masked closer to the edge, so the blur ramps up gradually. */
 const EdgeBlur: React.FC<{ side: 'left' | 'right'; visible: boolean }> = ({ side, visible }) => (
@@ -30,16 +31,14 @@ const EdgeBlur: React.FC<{ side: 'left' | 'right'; visible: boolean }> = ({ side
         />
       );
     })}
-    <div className={`absolute inset-0 from-white/60 dark:from-black/60 to-transparent ${side === 'left' ? 'bg-linear-to-r' : 'bg-linear-to-l'}`} />
+    <div className={`absolute inset-0 from-paper/70 to-transparent ${side === 'left' ? 'bg-linear-to-r' : 'bg-linear-to-l'}`} />
   </div>
 );
 
 const Carousel: React.FC<{
   group: Group;
-  borderClass: string;
-  mutedText: string;
   onOpen: (url: string) => void;
-}> = ({ group, borderClass, mutedText, onOpen }) => {
+}> = ({ group, onOpen }) => {
   const track = useRef<HTMLDivElement>(null);
   const phone = group.layout === 'phone';
 
@@ -66,49 +65,59 @@ const Carousel: React.FC<{
   };
 
   return (
-    <div className={`p-8 border-b ${borderClass}`}>
-      <div className="flex items-center justify-between gap-4 mb-1">
-        <h3 className="font-serif italic text-xl">{group.title}</h3>
-        <div className="flex gap-2 shrink-0">
-          <button type="button" aria-label={`Scroll ${group.title} back`} onClick={() => scroll(-1)} className={arrowClass}>
-            <ChevronLeft size={16} />
+    <div className="border-t border-rule py-10">
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <h3 className="font-serif text-3xl leading-tight">{group.title}</h3>
+          {group.note && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{group.note}</p>}
+        </div>
+        <div className="flex shrink-0 gap-2" hidden={!edges.left && !edges.right}>
+          <button type="button" aria-label={`Scroll ${group.title} back`} disabled={!edges.left} onClick={() => scroll(-1)} className={arrowClass}>
+            <ChevronLeft size={16} aria-hidden="true" />
           </button>
-          <button type="button" aria-label={`Scroll ${group.title} forward`} onClick={() => scroll(1)} className={arrowClass}>
-            <ChevronRight size={16} />
+          <button type="button" aria-label={`Scroll ${group.title} forward`} disabled={!edges.right} onClick={() => scroll(1)} className={arrowClass}>
+            <ChevronRight size={16} aria-hidden="true" />
           </button>
         </div>
       </div>
-      {group.note && <p className={`text-sm ${mutedText}`}>{group.note}</p>}
-      <div className="relative mt-6">
-      <div ref={track} onScroll={updateEdges} className="flex gap-4 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {group.images.map((image) => (
-          <figure key={image.url} className={`shrink-0 snap-start ${phone ? 'w-[45%] sm:w-[31%]' : 'w-full'}`}>
-            <button type="button" onClick={() => onOpen(image.url)} className="block w-full cursor-zoom-in">
-              <NextImage
-                src={image.url}
-                alt={image.alt}
-                width={phone ? 640 : 1600}
-                height={phone ? 1391 : 1000}
-                sizes={phone ? '(min-width: 640px) 200px, 45vw' : '(min-width: 1024px) 600px, 90vw'}
-                className={`w-full h-auto border ${borderClass} ${phone ? 'rounded-2xl' : 'rounded-sm'}`}
-              />
-            </button>
-            <figcaption className={`mt-2 text-xs ${mutedText}`}>{image.alt}</figcaption>
-          </figure>
-        ))}
-      </div>
-      <EdgeBlur side="left" visible={edges.left} />
-      <EdgeBlur side="right" visible={edges.right} />
+      <div className="relative mt-8">
+        <div
+          ref={track}
+          onScroll={updateEdges}
+          tabIndex={0}
+          role="region"
+          aria-label={`${group.title} images`}
+          className="flex gap-4 overflow-x-auto snap-x snap-mandatory rounded-sm pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {group.images.map((image) => (
+            <figure key={image.url} className={`shrink-0 snap-start ${phone ? 'w-[44%] sm:w-[30%] lg:w-[21%]' : 'w-[88%] sm:w-[82%]'}`}>
+              <button type="button" onClick={() => onOpen(image.url)} className="block w-full cursor-zoom-in rounded-[inherit]">
+                <NextImage
+                  src={image.url}
+                  alt={image.alt}
+                  width={phone ? 640 : 1600}
+                  height={phone ? 1391 : 1000}
+                  sizes={phone ? '(min-width: 1024px) 220px, (min-width: 640px) 30vw, 44vw' : '(min-width: 640px) 900px, 88vw'}
+                  className={`h-auto w-full border border-rule ${phone ? 'rounded-[1.4rem]' : 'rounded-[3px]'}`}
+                />
+              </button>
+              <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">{image.alt}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <EdgeBlur side="left" visible={edges.left} />
+        <EdgeBlur side="right" visible={edges.right} />
       </div>
     </div>
   );
 };
 
-const ProjectGallery: React.FC<ProjectGalleryProps> = ({ gallery, borderClass, mutedText }) => {
+const ProjectGallery: React.FC<ProjectGalleryProps> = ({ gallery }) => {
   const images = gallery.flatMap((group) => group.images.map((image) => ({ ...image, group: group.title })));
   const count = images.length;
   const [open, setOpen] = useState<number | null>(null);
   const touchX = useRef(0);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const isOpen = open !== null;
 
   const move = useCallback(
@@ -118,6 +127,8 @@ const ProjectGallery: React.FC<ProjectGalleryProps> = ({ gallery, borderClass, m
 
   useEffect(() => {
     if (!isOpen) return;
+    const dialog = dialogRef.current;
+    dialog?.showModal();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') move(1);
       if (e.key === 'ArrowLeft') move(-1);
@@ -127,6 +138,7 @@ const ProjectGallery: React.FC<ProjectGalleryProps> = ({ gallery, borderClass, m
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
     return () => {
+      dialog?.close();
       document.body.style.overflow = overflow;
       window.removeEventListener('keydown', onKey);
     };
@@ -140,18 +152,17 @@ const ProjectGallery: React.FC<ProjectGalleryProps> = ({ gallery, borderClass, m
         <Carousel
           key={group.title}
           group={group}
-          borderClass={borderClass}
-          mutedText={mutedText}
           onOpen={(url) => setOpen(images.findIndex((image) => image.url === url))}
         />
       ))}
 
       {current && createPortal(
-        <div
-          role="dialog"
+        <dialog
+          ref={dialogRef}
+          onCancel={() => setOpen(null)}
           aria-modal="true"
           aria-label={current.alt}
-          className="fixed inset-0 z-[100] flex flex-col bg-black/95 text-white p-4"
+          className="fixed inset-0 m-0 flex h-dvh max-h-none w-screen max-w-none flex-col bg-black/95 p-2 text-white sm:p-4"
           onClick={() => setOpen(null)}
           onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
           onTouchEnd={(e) => {
@@ -159,24 +170,24 @@ const ProjectGallery: React.FC<ProjectGalleryProps> = ({ gallery, borderClass, m
             if (Math.abs(delta) > 50) move(delta < 0 ? 1 : -1);
           }}
         >
-          <button type="button" aria-label="Close" autoFocus className="self-end p-2 text-white/70 hover:text-white">
-            <X size={28} />
+          <button type="button" aria-label="Close" className="self-end p-2 text-white/70 hover:text-white" onClick={() => setOpen(null)}>
+            <X size={28} aria-hidden="true" />
           </button>
-          <div className="flex flex-1 min-h-0 items-center gap-2">
-            <button type="button" aria-label="Previous image" onClick={(e) => { e.stopPropagation(); move(-1); }} className="p-2 text-white/70 hover:text-white">
-              <ChevronLeft size={40} />
+          <div className="flex min-h-0 flex-1 items-center gap-2">
+            <button type="button" aria-label="Previous image" onClick={(e) => { e.stopPropagation(); move(-1); }} className="p-1 text-white/70 hover:text-white sm:p-2">
+              <ChevronLeft size={28} aria-hidden="true" />
             </button>
-            <div className="relative flex-1 h-full" onClick={(e) => e.stopPropagation()}>
+            <div className="relative h-full flex-1" onClick={(e) => e.stopPropagation()}>
               <NextImage key={current.url} src={current.url} alt={current.alt} fill sizes="100vw" className="object-contain" />
             </div>
-            <button type="button" aria-label="Next image" onClick={(e) => { e.stopPropagation(); move(1); }} className="p-2 text-white/70 hover:text-white">
-              <ChevronRight size={40} />
+            <button type="button" aria-label="Next image" onClick={(e) => { e.stopPropagation(); move(1); }} className="p-1 text-white/70 hover:text-white sm:p-2">
+              <ChevronRight size={28} aria-hidden="true" />
             </button>
           </div>
-          <p className="pt-3 text-center text-sm text-white/70">
+          <p className="pt-3 text-center font-mono text-xs text-white/70">
             {current.group}: {current.alt} · {open! + 1} / {count}
           </p>
-        </div>,
+        </dialog>,
         document.body,
       )}
     </>

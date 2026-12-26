@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   images: {
     remotePatterns: [
       {
@@ -10,7 +9,17 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  devIndicators: false,
   reactCompiler: true,
+  async redirects() {
+    return [
+      {
+        source: "/resume",
+        destination: "/resume.pdf",
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -68,7 +68,6 @@ export interface Project {
     layout: 'phone' | 'wide';
     images: { url: string; alt: string }[];
   }[];
-  riderCountUrl?: string;
   role?: string;
   workflow?: string[];
   featureGroups?: { title: string; note?: string; items: string[] }[];
@@ -90,6 +89,14 @@ export interface Social {
   name: string;
   link: string;
   label: string;
+}
+
+export interface Note {
+  project: string;
+  slug: string;
+  title: string;
+  summary: string;
+  sections: { title: string; body: string }[];
 }
 
 export interface PlaygroundItem {
