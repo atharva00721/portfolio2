@@ -189,30 +189,6 @@
   from { opacity: 0; transform: translateX(40px); }
 }
 
-/* Small signs of life for the assistant in the reminder article. */
-@keyframes robot-blink {
-  0%, 94%, 100% { transform: scaleY(1); }
-  97% { transform: scaleY(0.1); }
-}
-@keyframes robot-breathe {
-  50% { transform: translateY(-1.2px); }
-}
-@keyframes robot-hop {
-  0%, 60%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-7px); }
-  78% { transform: translateY(-2px); }
-}
-.robot-blink {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: robot-blink 3.8s infinite;
-}
-.robot-breathe { animation: robot-breathe 2.6s ease-in-out infinite; }
-.robot-hop { animation: robot-hop 620ms ease-out; }
-@media (prefers-reduced-motion: reduce) {
-  .robot-blink, .robot-breathe, .robot-hop { animation: none; }
-}
-
 /* A dot dropping onto the map, and the line of text that goes with it. */
 @keyframes dot-land {
   from { opacity: 0; transform: scale(3); }

@@ -1,6 +1,4 @@
 // Hand-drawn covers for each article. Pure SVG; motion is triggered by hovering the card.
-import { Robot } from "./articles/Robot";
-
 const line = "stroke-neutral-300 dark:stroke-white/15 fill-none";
 const bar = "fill-neutral-200 dark:fill-white/10";
 const panel = "fill-white stroke-neutral-200 dark:fill-[#1a1a1a] dark:stroke-white/10";
@@ -32,26 +30,6 @@ const ART: Record<string, React.ReactNode> = {
       <path d="M40 200H360" className={line} strokeDasharray="6 6" />
       <g className={`${move} -translate-x-[130px] group-hover:translate-x-0`}>
         <Taxi x={168} y={168} />
-      </g>
-    </>
-  ),
-  "nobody-told-the-robot": (
-    <>
-      <rect x="50" y="34" width="150" height="180" rx="10" className={panel} />
-      <path d="M50 60V44a10 10 0 0 1 10 -10H190a10 10 0 0 1 10 10V60z" className="fill-pink-400" />
-      {[2, 3, 4, 5].map((hour, i) => (
-        <g key={hour}>
-          <text x="66" y={86 + i * 37} className={label}>{hour}pm</text>
-          <path d={`M60 ${99 + i * 37}H190`} className={line} />
-        </g>
-      ))}
-      <rect x="100" y="66" width="90" height="28" rx="7" className={line} strokeDasharray="3 4" />
-      <rect x="100" y="140" width="90" height="28" rx="7" className={sky} />
-      <text x="112" y="159" className="fill-sky-950 text-[13px] font-semibold">Dentist</text>
-      <rect x="226" y="36" width="138" height="34" rx="12" className="fill-ink" />
-      <text x="295" y="58" textAnchor="middle" className="fill-paper text-[14px] font-semibold">It’s 2! Dentist!</text>
-      <g className={`${move} group-hover:-translate-y-2`}>
-        <Robot x={295} y={214} scale={1.75} mood="wow" arms="up" />
       </g>
     </>
   ),
