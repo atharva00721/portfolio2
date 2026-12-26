@@ -214,6 +214,8 @@ export const PROJECTS: Project[] = [
       "ESP-IDF"
     ],
     imageUrl: "/openui-device-kit/cover.webp",
+    videoUrl: "/openui-device-kit/launch.mp4",
+    videoPoster: "/openui-device-kit/launch-poster.webp",
     codeUrl: "https://github.com/atharva00721/openui-device-kit",
     demoUrl: "https://spectre-panel.vercel.app",
     gallery: [
