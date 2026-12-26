@@ -67,11 +67,14 @@ export default async function NotePage({ params }: Params) {
           <CopyLink />
         </div>
 
-        <div className="mt-4 overflow-hidden rounded-2xl border p-1.5">
-          <div className="group overflow-hidden rounded-xl">
-            <NoteArt slug={note.slug} wide />
+        {/* This article opens on a working button, so a drawing of one would get in the way. */}
+        {note.slug !== "press-once" && (
+          <div className="mt-4 overflow-hidden rounded-2xl border p-1.5">
+            <div className="group overflow-hidden rounded-xl">
+              <NoteArt slug={note.slug} wide />
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="mt-8 grid gap-8 md:mt-12 md:grid-cols-[11rem_minmax(0,1fr)]">
           <ArticleNav items={items} words={note.words} minutes={note.minutes} />

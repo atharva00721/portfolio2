@@ -44,8 +44,8 @@ The numbers behind this are older than the web. A tenth of a second feels instan
 My button took five seconds. Long enough to doubt it, too short to go and make tea.`,
     },
     {
-      title: "But people will still press twice",
-      body: `Better words help. They don’t fix a train going into a tunnel. The phone sends your booking, the server saves it, and the reply never makes it back. You see an error. You press again. You’d be mad not to.
+      title: "Then the train enters a tunnel",
+      body: `Better words help. They can’t do much about a tunnel. The phone sends your booking, the server saves it, and the reply never makes it back. You see an error. You press again. You’d be mad not to.
 
 You could switch the button off after one press. That works until the app gives up waiting and has to switch it back on.
 
