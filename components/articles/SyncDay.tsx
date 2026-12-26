@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Check, X } from "lucide-react";
 import { Frame, button, card, mono, stage } from "./Demo";
+import { Robot } from "./Robot";
 
 const DEALS = ["Acme", "Bolt", "Crumb"] as const;
 type Deal = (typeof DEALS)[number];
@@ -132,12 +133,11 @@ export function SyncDay() {
         <div className={`${stage} p-2 sm:p-3`}>
           <p className={`${mono} pb-2 text-center`}>{one ? "the assistant" : "the assistant’s copy"}</p>
           {one ? (
-            <div className="grid h-[11.25rem] w-full place-items-center rounded-lg border border-dashed px-3 text-center text-[13px] leading-relaxed text-ink-muted">
-              {looking ? (
-                <span className="text-ink">Looking at {latest.deal}…</span>
-              ) : (
-                <span>No notebook. It reads yours.</span>
-              )}
+            <div className="flex h-[11.25rem] w-full flex-col items-center justify-center gap-3 text-center text-[13px] leading-snug text-ink-muted">
+              <svg viewBox="-22 -54 44 58" aria-hidden="true" className="h-24">
+                <Robot x={0} y={0} look={looking ? -1 : 0} />
+              </svg>
+              <span className={looking ? "text-ink" : ""}>{looking ? `Reading ${latest.deal}…` : "No notebook. It reads yours."}</span>
             </div>
           ) : (
             <ul className="space-y-1.5">

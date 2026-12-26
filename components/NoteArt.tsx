@@ -1,4 +1,6 @@
 // Hand-drawn covers for each article. Pure SVG; motion is triggered by hovering the card.
+import { Paper, Robot } from "./articles/Robot";
+
 const line = "stroke-neutral-300 dark:stroke-white/15 fill-none";
 const bar = "fill-neutral-200 dark:fill-white/10";
 const panel = "fill-white stroke-neutral-200 dark:fill-[#1a1a1a] dark:stroke-white/10";
@@ -35,17 +37,18 @@ const ART: Record<string, React.ReactNode> = {
   ),
   "the-assistant-said-done": (
     <>
-      <rect x="46" y="40" width="212" height="42" rx="18" className="fill-ink" />
-      <text x="66" y="66" className="fill-paper text-[13px]">Remind me every Monday.</text>
-      <rect x="250" y="96" width="92" height="42" rx="18" className={bar} />
-      <text x="296" y="122" textAnchor="middle" className="fill-ink text-[13px]">Done!</text>
-      <rect x="92" y="156" width="216" height="58" rx="10" className={panel} />
-      <text x="110" y="180" className={label}>Your reminders</text>
-      <text x="110" y="199" className="fill-pink-500 font-mono text-[11px]">None.</text>
-      <g className={`${move} translate-y-[70px] group-hover:translate-y-0`}>
-        <rect x="190" y="188" width="150" height="46" rx="8" className="fill-sky-100 stroke-sky-400 dark:fill-sky-950" />
-        <text x="204" y="215" className="fill-ink font-mono text-[11px]">Monday. In here.</text>
-      </g>
+      <path d="M30 206H370" className={line} />
+      <rect x="52" y="44" width="112" height="72" rx="6" className={panel} />
+      <text x="108" y="68" textAnchor="middle" className="fill-ink text-[12px] font-medium">Your reminders</text>
+      <text x="108" y="96" textAnchor="middle" className="fill-pink-500 text-[12px]">none yet</text>
+      <rect x="258" y="28" width="112" height="178" className="fill-neutral-100 dark:fill-[#242424]" />
+      <rect x="288" y="118" width="58" height="88" rx="4" className="fill-neutral-300 dark:fill-neutral-600" />
+      <Paper x={317} y={126} tilt={-4} />
+      <rect x="294" y="132" width="46" height="30" rx="2" className="fill-neutral-200 dark:fill-neutral-500" />
+      <rect x="258" y="28" width="112" height="178" className={`fill-neutral-900 dark:fill-black ${fade} group-hover:opacity-0`} />
+      <rect x="180" y="86" width="56" height="28" rx="10" className="fill-ink" />
+      <text x="208" y="105" textAnchor="middle" className="fill-paper text-[13px] font-medium">Done!</text>
+      <Robot x={208} y={210} scale={1.6} />
     </>
   ),
   "little-car": (

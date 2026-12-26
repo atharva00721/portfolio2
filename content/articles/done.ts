@@ -8,16 +8,16 @@ export const done: Note = {
   sections: [
     {
       title: "Ask it for something small",
-      body: `This is an assistant for a sales team. It’s keen. Go on, give it a job.`,
-      visual: "remind",
+      body: `It’s Friday. You want to call Acme on Mondays, and you will forget. Luckily you have an assistant, and it’s very keen.`,
+      visual: "office",
     },
     {
       title: "It really did do it",
-      body: `That’s the annoying part. It heard you, made a reminder, and told you so. The reminder was just in a place only the assistant could see.
+      body: `That’s the annoying part. It heard you, made a reminder, and told you so. It rolled right past your board to do it.
 
 I work on an assistant like this at Morphic. It looks after deals, tasks and meetings, and we first built it on top of [Hermes](https://github.com/NousResearch/hermes-agent), an open-source agent from Nous Research. Hermes is good. It comes with its own way of scheduling things, which is exactly what you’d want if Hermes were the whole product.
 
-Ours already had a place for reminders. So “every Monday” had two homes, and one day the assistant picked the other one.`,
+Ours already had a place for reminders. So “every Monday” had two homes, your board and the back room, and one day the assistant picked the back room.`,
       quote: "It wasn’t confused about Monday. It was confused about whose Monday.",
     },
     {
@@ -42,9 +42,7 @@ We took slower, and then spent a lot of effort winning the time back. It looks u
 
 Some of ours reached inside Hermes and swapped its parts while it ran. These are called \`monkeypatches\`, and we had more than twenty. Each one was reasonable on the day. Each one also assumed the inside of somebody else’s program would stay where it was.
 
-Then that program gets an update, as good programs do.`,
-      visual: "tape",
-      formula: ["nothing breaks", "=", "every patch survives", "×", "every update"],
+Then that program gets an update, as good programs do. Even if every patch has a 98% chance of surviving, twenty-two of them all make it through only 64% of the time.`,
     },
     {
       title: "When does borrowing stop being cheap?",
@@ -90,7 +88,7 @@ I also can’t tell you ours is better than Hermes. We never raced them fairly. 
 
 I’d ask one question: who keeps the notebook? Borrow the engine, the model, the wheels. If the thing you borrowed starts keeping its own version of *your* truth, that’s the day to worry.
 
-And when an assistant tells you “Done!”, smile, say thank you, and go and look.`,
+And when an assistant tells you “Done!”, smile, say thank you, and go and put the light on.`,
     },
   ],
   references: [
