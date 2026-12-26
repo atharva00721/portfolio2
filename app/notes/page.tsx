@@ -9,51 +9,74 @@ export const metadata: Metadata = {
   alternates: { canonical: "/notes" },
 };
 
-const tag = "absolute font-mono text-[11px] font-normal tracking-normal text-ink-muted";
+const frame =
+  "rounded-2xl border p-1.5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-ink-muted focus-visible:border-sky-400 motion-reduce:transform-none";
+
+function Guide({ className, name }: { className: string; name: string }) {
+  return (
+    <span aria-hidden="true" className={`absolute left-0 h-px w-[calc(100%+1.5rem)] bg-sky-400/60 ${className}`}>
+      <span className="absolute -top-[7px] left-full hidden whitespace-nowrap pl-2 font-mono text-[11px] font-normal leading-[14px] tracking-normal text-ink-muted sm:block">
+        {name}
+      </span>
+    </span>
+  );
+}
 
 export default function NotesPage() {
+  const [first, ...rest] = NOTES;
   return (
     <div className="border-b px-5 py-12 md:px-10 md:py-20">
-      <header className="mx-auto max-w-[40rem]">
-        <h1 className="text-[2.6rem] font-medium leading-[1.05] tracking-[-0.035em] md:text-6xl">
-          <span className="relative inline-block">
-            Notes on
-            <span aria-hidden="true" className="absolute inset-x-0 top-[27%] h-px bg-sky-400" />
-            <span aria-hidden="true" className="absolute inset-x-0 bottom-[16%] h-px bg-sky-400" />
-          </span>{" "}
-          the
-          <br />
-          <span className="relative mt-2 inline-block">
-            <em className="font-serif font-normal">small</em>
-            <span aria-hidden="true" className="absolute -inset-x-1.5 inset-y-0 border border-sky-400 bg-sky-400/5" />
-            <span aria-hidden="true" className={`${tag} top-0 left-full ml-4 hidden whitespace-nowrap sm:block`}>annotations: on</span>
-          </span>{" "}
-          details
-        </h1>
-        <p className="mt-7 max-w-[30rem] text-[15px] leading-[1.7] text-ink-soft">
-          A slider that keeps your value. A save button that tells the truth. These are decisions from
-          things I&rsquo;ve built, most with something to try.
-        </p>
-      </header>
+      <div className="mx-auto max-w-[46rem]">
+        <header>
+          <h1 className="text-[2.6rem] font-medium leading-[1.08] tracking-[-0.035em] md:text-6xl">
+            <span className="relative block w-fit">
+              Notes on the
+              <Guide className="top-[27%]" name="x-height" />
+              <Guide className="bottom-[19%]" name="baseline" />
+            </span>
+            <span className="relative mt-2 inline-block px-1.5">
+              <em className="font-serif font-normal">small</em>
+              <span aria-hidden="true" className="absolute inset-0 border border-sky-400 bg-sky-400/10" />
+              {["-left-1 -top-1", "-right-1 -top-1", "-bottom-1 -left-1", "-bottom-1 -right-1"].map((at) => (
+                <span key={at} aria-hidden="true" className={`absolute ${at} size-[7px] border border-sky-400 bg-paper`} />
+              ))}
+            </span>{" "}
+            details
+          </h1>
+          <p className="mt-7 max-w-[30rem] text-pretty text-[15px] leading-[1.7] text-ink-soft">
+            A slider that keeps your value. A save button that tells the truth. These are decisions
+            from things I&rsquo;ve built, most with something to try.
+          </p>
+        </header>
 
-      <ol className="mx-auto mt-14 grid max-w-[46rem] gap-x-5 gap-y-10 sm:grid-cols-2">
-        {NOTES.map((note, i) => (
-          <li key={note.slug} className={i === 0 ? "sm:col-span-2" : ""}>
-            <Link href={`/notes/${note.slug}`} className="group block">
-              <div className="relative overflow-hidden rounded-2xl border bg-muted/40 p-1.5 transition-colors group-hover:border-ink-muted group-focus-visible:border-sky-400">
-                <div className={`overflow-hidden rounded-xl bg-paper ${i === 0 ? "px-6 sm:px-24" : ""}`}>
+        <Link href={`/notes/${first.slug}`} className={`group mt-14 grid items-center sm:grid-cols-[1fr_1.3fr] ${frame}`}>
+          <div className="order-2 p-4 sm:order-1 sm:p-6">
+            <span className="rounded-full border border-sky-400/40 bg-sky-400/10 px-2.5 py-1 text-[11px] text-sky-500">New</span>
+            <h2 className="mt-5 text-balance text-2xl font-medium leading-tight tracking-[-0.02em]">{first.title}</h2>
+            <p className="mt-3 text-pretty text-[13px] leading-relaxed text-ink-muted">{first.summary}</p>
+            <p className="mt-4 text-[13px] text-ink-muted">{first.topic} · {first.minutes} min</p>
+          </div>
+          <div className="order-1 overflow-hidden rounded-xl sm:order-2">
+            <NoteArt slug={first.slug} />
+          </div>
+        </Link>
+
+        <ol className="mt-5 grid gap-5 sm:grid-cols-2">
+          {rest.map((note) => (
+            <li key={note.slug}>
+              <Link href={`/notes/${note.slug}`} className={`group flex h-full flex-col ${frame}`}>
+                <div className="overflow-hidden rounded-xl">
                   <NoteArt slug={note.slug} />
                 </div>
-                {i === 0 && (
-                  <span className="absolute left-4 top-4 rounded-full border border-sky-400/40 bg-sky-400/10 px-2.5 py-1 text-[11px] text-sky-500">New</span>
-                )}
-              </div>
-              <h2 className="mt-4 text-pretty text-[17px] font-medium leading-snug tracking-[-0.01em]">{note.title}</h2>
-              <p className="mt-1 text-[13px] text-ink-muted">{note.topic} · {note.minutes} min</p>
-            </Link>
-          </li>
-        ))}
-      </ol>
+                <div className="flex flex-1 flex-col justify-between gap-3 px-3 pb-2.5 pt-4">
+                  <h2 className="text-pretty text-[16px] font-medium leading-snug tracking-[-0.01em]">{note.title}</h2>
+                  <p className="text-[13px] text-ink-muted">{note.topic} · {note.minutes} min</p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   );
 }

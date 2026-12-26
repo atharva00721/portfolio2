@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ChevronLeft } from "lucide-react";
+import NoteArt from "@/components/NoteArt";
 import ArticleBody from "@/components/articles/ArticleBody";
 import { PROJECTS } from "@/constants";
 import { NOTES } from "@/content/articles";
@@ -75,7 +76,12 @@ export default async function NotePage({ params }: Params) {
                 </>
               )}
             </p>
-            <p className="mt-5 text-[15px] leading-[1.7] text-ink-soft">{note.summary}</p>
+            <div className="mt-6 overflow-hidden rounded-2xl border p-1.5">
+              <div className="group overflow-hidden rounded-xl">
+                <NoteArt slug={note.slug} />
+              </div>
+            </div>
+            <p className="mt-6 text-[15px] leading-[1.7] text-ink-soft">{note.summary}</p>
           </header>
           <ArticleBody note={note} />
         </div>
