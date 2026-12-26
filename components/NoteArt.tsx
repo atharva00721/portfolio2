@@ -35,16 +35,41 @@ const ART: Record<string, React.ReactNode> = {
   ),
   "can-i-interrupt": (
     <>
-      {[52, 78, 104, 130, 156, 182, 208].map((y, i) => (
-        <rect key={y} x="70" y={y} width={[260, 238, 252, 190, 260, 244, 150][i]} height="8" rx="4" className={bar} />
-      ))}
-      <g className={`${move} translate-y-[14px] group-hover:translate-y-0`}>
-        <rect x="118" y="104" width="232" height="66" rx="16" className="fill-white stroke-neutral-300 dark:fill-[#1f1f1f] dark:stroke-white/20" />
-        <text x="136" y="129" className="fill-ink-muted text-[12px]">Assistant</text>
-        <text x="136" y="151" className="fill-ink text-[15px] font-medium">Your 4pm is still at 4pm.</text>
-        <path d="M326 121l8 8m0-8l-8 8" className="fill-none stroke-ink-muted" strokeWidth="1.500" strokeLinecap="round" />
+      <rect x="60" y="50" width="280" height="150" rx="16" className={panel} />
+      <path d="M60 94H340" className={line} />
+      <text x="80" y="78" className="fill-ink-muted text-[13px]">To: Sam</text>
+      <text x="80" y="128" className="fill-ink text-[16px]">Running late becau</text>
+      <path d="M226 114v18" className="stroke-sky-500" strokeWidth="2" />
+      <g className={`${move} -translate-y-[24px] group-hover:translate-y-0`}>
+        <rect x="70" y="58" width="260" height="36" rx="11" className="fill-white stroke-neutral-300 dark:fill-[#262626] dark:stroke-white/20" />
+        <text x="86" y="81" className="fill-ink text-[13px]">It’s started raining.</text>
       </g>
     </>
+  ),
+  "you-just-approved-that": (
+    <>
+      <rect x="92" y="38" width="216" height="140" rx="16" className={panel} />
+      <rect x="80" y="52" width="240" height="152" rx="16" className={panel} />
+      <text x="100" y="92" className="fill-ink text-[17px] font-semibold">Post it in #general?</text>
+      <text x="100" y="118" className={`fill-ink-muted text-[13px] transition-colors duration-500 group-hover:fill-pink-500`}>212 people</text>
+      <rect x="100" y="142" width="92" height="40" rx="11" className={line} />
+      <text x="146" y="167" textAnchor="middle" className="fill-ink text-[14px]">No</text>
+      <g className={`${move} origin-[254px_162px] group-hover:scale-95`}>
+        <rect x="208" y="142" width="92" height="40" rx="11" className="fill-ink" />
+        <text x="254" y="167" textAnchor="middle" className="fill-paper text-[14px] font-medium">Yes</text>
+      </g>
+    </>
+  ),
+  "you-started-this": (
+    <g className={`${move} group-hover:translate-y-[34px]`}>
+      {[-22, 12, 46, 80, 114, 148, 182, 216].map((y, i) => (
+        <g key={y}>
+          <rect x="70" y={y} width="260" height="28" rx="8" className={panel} />
+          <text x="86" y={y + 19} className="fill-ink text-[12px] font-semibold">{i % 2 ? "You" : "Dana"}</text>
+          <text x="128" y={y + 19} className="fill-ink-muted text-[12px]">{i % 2 ? "I’m away till Monday." : "I’m away too!"}</text>
+        </g>
+      ))}
+    </g>
   ),
   "it-said-done": (
     <>

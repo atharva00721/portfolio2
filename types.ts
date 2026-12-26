@@ -108,7 +108,7 @@ export interface Note {
     quote?: string;
     /** A rule shown as a row of pills under the demo. */
     formula?: string[];
-    visual?: "press" | "guess" | "waits" | "tickets" | "again" | "drive" | "glide" | "guessroad" | "silence" | "schedule" | "stubborn" | "phone" | "kinder" | "shift" | "cabinet" | "cafe" | "slips" | "askonce" | "yourlist" | "itslist" | "askagain" | "patchit" | "sayyes" | "tally" | "threequestions" | "stillon";
+    visual?: "press" | "guess" | "waits" | "tickets" | "again" | "drive" | "glide" | "guessroad" | "silence" | "schedule" | "stubborn" | "phone" | "kinder" | "shift" | "cabinet" | "cafe" | "slips" | "askonce" | "yourlist" | "itslist" | "askagain" | "patchit" | "compose" | "replay" | "swap" | "rules" | "morning" | "lateline" | "ooo" | "skip";
     code?: { label: string; source: string };
   }[];
   references: { label: string; url: string }[];
