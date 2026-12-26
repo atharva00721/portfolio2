@@ -101,8 +101,6 @@ export interface Note {
   title: string;
   summary: string;
   topic: string;
-  /** Laid out as a long field guide with numbered chapters. */
-  guide?: boolean;
   sections: {
     title: string;
     body: string;
@@ -110,10 +108,7 @@ export interface Note {
     quote?: string;
     /** A rule shown as a row of pills under the demo. */
     formula?: string[];
-    visual?: "press" | "guess" | "waits" | "tickets" | "again" | "drive" | "glide" | "guessroad" | "silence" | "schedule" | "stubborn" | "phone" | "kinder" | "shift" | "cabinet" | "cafe" | "slips" | "askonce" | "yourlist" | "itslist" | "askagain" | "patchit" | "compose" | "replay" | "swap" | "rules" | "morning" | "lateline" | "ooo" | "skip" | "pause" | "risk" | "bind" | "pipeline" | "threshold" | "loop" | "cause" | "cooldown" | "confide" | "channel";
-    /** Short name in the chapter bar. Sections that have one are numbered. */
-    chapter?: string;
-    stage?: "architecture" | "identity" | "memory" | "connectors" | "permissions" | "execution" | "agents" | "approvals" | "traces" | "deployment";
+    visual?: "press" | "guess" | "waits" | "tickets" | "again" | "drive" | "glide" | "guessroad" | "silence" | "schedule" | "stubborn" | "phone" | "kinder" | "shift" | "cabinet" | "cafe" | "slips" | "askonce" | "yourlist" | "itslist" | "askagain" | "patchit" | "compose" | "replay" | "swap" | "rules" | "morning" | "lateline" | "ooo" | "skip" | "pause" | "risk" | "bind" | "pipeline" | "threshold" | "loop" | "cause" | "cooldown" | "confide" | "channel" | "arch" | "scopes" | "access" | "lifecycle";
     code?: { label: string; source: string };
   }[];
   references: { label: string; url: string }[];

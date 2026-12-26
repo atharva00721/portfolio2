@@ -6,7 +6,6 @@ import NoteArt from "@/components/NoteArt";
 import ArticleBody from "@/components/articles/ArticleBody";
 import ArticleNav from "@/components/articles/ArticleNav";
 import CopyLink from "@/components/articles/CopyLink";
-import Guide from "@/components/guide/Guide";
 import { PROJECTS } from "@/constants";
 import { NOTES } from "@/content/articles";
 
@@ -55,25 +54,6 @@ export default async function NotePage({ params }: Params) {
     ...note.sections.map((section, i) => ({ id: `section-${i}`, title: section.title })),
   ];
 
-  const nextLink = (
-    <Link href={`/notes/${next.slug}`} className="group flex items-center justify-between gap-6 p-6 transition-colors hover:bg-muted md:p-8">
-      <span>
-        <span className="block font-mono text-[11px] uppercase tracking-wider text-ink-muted">Next article</span>
-        <span className="mt-2 block text-lg font-medium leading-snug">{next.title}</span>
-      </span>
-      <ArrowRight size={20} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-1" />
-    </Link>
-  );
-
-  if (note.guide) {
-    return (
-      <>
-        <Guide note={note} />
-        {nextLink}
-      </>
-    );
-  }
-
   return (
     <>
       <article className="border-b px-6 pb-14 pt-5 md:px-8">
@@ -119,7 +99,13 @@ export default async function NotePage({ params }: Params) {
         </div>
       </article>
 
-      {nextLink}
+      <Link href={`/notes/${next.slug}`} className="group flex items-center justify-between gap-6 p-6 transition-colors hover:bg-muted md:p-8">
+        <span>
+          <span className="block font-mono text-[11px] uppercase tracking-wider text-ink-muted">Next article</span>
+          <span className="mt-2 block text-lg font-medium leading-snug">{next.title}</span>
+        </span>
+        <ArrowRight size={20} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-1" />
+      </Link>
     </>
   );
 }

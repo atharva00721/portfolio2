@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { ArrowDown } from "lucide-react";
 import { Choice, Frame, button, card, goodBox, badBox, mono, stage } from "./Demo";
 
-// The reader's private note, carried into the channel and into the memory diagram.
+// The reader's private note, carried into the channel.
 const FALLBACK = "I’m not ready for Friday. Don’t tell Sam.";
 let note = "";
 const listeners = new Set<() => void>();

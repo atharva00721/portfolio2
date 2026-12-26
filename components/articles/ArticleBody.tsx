@@ -13,6 +13,8 @@ import { KinderBox, PhoneDemo, StubbornBox } from "./StubbornBox";
 import { DriveHome, GlideDemo, GuessDemo, SilenceDemo } from "./LittleCar";
 import { GuessThree, PressAgain, PressOnce, ThreeWaits, TicketDemo } from "./Press";
 import Code from "./Code";
+import { Architecture, Memory, Permissions } from "@/components/guide/Diagrams";
+import RunSwimlane from "@/components/guide/RunSwimlane";
 import { Formula } from "./Demo";
 import { ArrowUpRight } from "lucide-react";
 
@@ -57,10 +59,14 @@ const diagrams = {
   cooldown: CooldownDiagram,
   confide: Confide,
   channel: ChannelAsk,
+  arch: Architecture,
+  scopes: Memory,
+  access: Permissions,
+  lifecycle: RunSwimlane,
 };
 
 // Article bodies use `code` for chips, *word* for italic serif and [text](/path) for links.
-export function inline(text: string) {
+function inline(text: string) {
   return text.split(/(`[^`]+`|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/).map((part, i) => {
     if (i % 2 === 0) return part;
     if (part.startsWith("[")) {
