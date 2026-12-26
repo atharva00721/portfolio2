@@ -263,3 +263,49 @@ export function Zero() {
     </Frame>
   );
 }
+
+const options = [
+  { name: "Keep patching", good: "Nothing changes today.", catch: "Nothing changes today." },
+  { name: "Keep the engine, bin the tape", good: "Quick, and most of the mess goes.", catch: "Still two notebooks, just thinner ones." },
+  { name: "Copy the engine and own it", good: "Every feature on day one.", catch: "You now look after a large program you didn’t write." },
+  { name: "Write everything yourself", good: "All yours, top to bottom.", catch: "First you rebuild retries, streaming and checking. Then you start." },
+  { name: "Borrow a library, keep the notebook", good: "Someone else’s model plumbing, your memory.", catch: "Everything the old engine did for free is now your job.", ours: true },
+];
+
+/** Every choice has a catch, including the one we made. */
+export function Options() {
+  const [pick, setPick] = useState<number | null>(null);
+  const chosen = pick === null ? null : options[pick];
+  return (
+    <Frame caption="Five doors, five catches.">
+      <div className={`${stage} p-3 sm:p-5`}>
+        <div role="group" aria-label="What would you do?" className="grid gap-1.5">
+          {options.map((o, i) => (
+            <button
+              key={o.name}
+              type="button"
+              aria-pressed={pick === i}
+              onClick={() => setPick(i)}
+              className={`${card} min-h-11 px-4 py-2.5 text-left text-sm transition-colors hover:border-ink-muted aria-pressed:border-sky-500`}
+            >
+              {o.name}
+            </button>
+          ))}
+        </div>
+        <div role="status" className="mt-4 min-h-28 text-sm leading-relaxed">
+          {chosen ? (
+            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 px-1">
+              <dt className="text-ink-muted">Nice</dt>
+              <dd>{chosen.good}</dd>
+              <dt className="text-ink-muted">The catch</dt>
+              <dd className={bad}>{chosen.catch}</dd>
+              {chosen.ours && <dd className="col-span-2 pt-1.5 text-ink-soft">This is the one we picked. We knew about the catch.</dd>}
+            </dl>
+          ) : (
+            <p className="pt-4 text-center text-[13px] text-ink-muted">There isn’t a free one.</p>
+          )}
+        </div>
+      </div>
+    </Frame>
+  );
+}

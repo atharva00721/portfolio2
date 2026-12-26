@@ -38,14 +38,21 @@ Then that program gets an update, as good programs do.`,
       formula: ["nothing breaks", "=", "every patch survives", "×", "every update"],
     },
     {
-      title: "The sensible plan, which we didn’t follow",
-      body: `We wrote down the options. The one we recommended to ourselves was to *keep* Hermes and throw out most of what we’d piled on top. A lot of the mess was ours, after all.
+      title: "Your turn to decide",
+      body: `Something had to change, and there was no shortage of ideas. These were all real options for us. Pick the one you’d go for.`,
+      visual: "options",
+    },
+    {
+      title: "One notebook",
+      body: `Our own first plan was to *keep* Hermes and throw out most of what we’d piled on top. A lot of the mess was ours, after all. Then we went further and rebuilt the core.
 
-We went further in the end and rebuilt the core. The main idea fits in one line: there is one notebook, and it isn’t the assistant’s.
+The main idea fits in one line: there is one notebook, and it isn’t the assistant’s.
 
 It starts each turn by reading what it needs. When it wants to change something, it writes down the change and a person says yes. If the assistant falls over halfway, nothing important was in its head.
 
-And no, we didn’t write every bolt ourselves. The new one stands on [Pydantic AI](https://ai.pydantic.dev/). We just borrowed a smaller piece, and kept the part that has to remember things.`,
+And no, we didn’t write every bolt ourselves. The new one stands on [Pydantic AI](https://ai.pydantic.dev/), which talks to the model and runs the tools. It’s a library, so it does its bit and hands control back. The remembering stays with us.
+
+We kept the old one around as a way back, and made a list of everything it could do. It’s very easy to forget a feature you never had to write.`,
       formula: ["read the notebook", "→", "suggest a change", "→", "you say yes"],
     },
     {
