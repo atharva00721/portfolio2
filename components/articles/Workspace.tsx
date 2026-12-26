@@ -187,24 +187,24 @@ export function MemoryDiagram() {
   const [rule, setRule] = useState<"bucket" | "scoped">("scoped");
   const [place, setPlace] = useState<"dm" | "team">("team");
   const stores = [
-    { title: "Your private memory", text: `“${written}”`, private: true },
-    { title: "#team memory", text: "Review moved to Friday.", private: false },
-    { title: "Workspace playbook", text: "Quotes are valid for 30 days.", private: false },
+    { title: "Your private memory", text: `“${written}”`, kind: "private" },
+    { title: "#team memory", text: "Review moved to Friday.", kind: "channel" },
+    { title: "Workspace playbook", text: "Quotes are valid for 30 days.", kind: "workspace" },
   ];
-  const loads = (isPrivate: boolean) => !isPrivate || rule === "bucket" || place === "dm";
+  const loads = (kind: string) => rule === "bucket" || kind === "workspace" || kind === (place === "dm" ? "private" : "channel");
   const leaked = rule === "bucket" && place === "team";
   return (
     <Frame caption="Your note from the top of the page, filed by where you said it.">
       <div className={canvas}>
         <div className="space-y-1.5">
           {stores.map((store) => (
-            <Node key={store.title} tone={!loads(store.private) ? "off" : store.private && leaked ? "bad" : "good"} title={`${store.title} · ${loads(store.private) ? "loaded" : "left out"}`}>
+            <Node key={store.title} tone={!loads(store.kind) ? "off" : store.kind === "private" && leaked ? "bad" : "good"} title={`${store.title} · ${loads(store.kind) ? "loaded" : "left out"}`}>
               {store.text}
             </Node>
           ))}
         </div>
         <Down />
-        <Node title="What the model reads">{leaked ? "Everything, including what you said in private." : place === "dm" ? "Your note, plus what the team shares." : "Only what the channel already knows."}</Node>
+        <Node title="What the model reads">{leaked ? "Everything, including what you said in private." : place === "dm" ? "Your note, plus what the whole workspace shares." : "What the channel and the workspace already know."}</Node>
       </div>
       <div className={controls}>
         <Choice label="Asked in" value={place} onChange={setPlace} options={[{ value: "dm", label: "Your DM" }, { value: "team", label: "#team" }]} />
@@ -218,7 +218,7 @@ export function MemoryDiagram() {
 const ACTIONS = [
   { name: "Read the #team notes", agent: true, sam: true, lead: true },
   { name: "Open the commission sheet", agent: true, sam: false, lead: true },
-  { name: "Delete a deal", agent: false, sam: false, lead: true },
+  { name: "Delete a deal they own", agent: false, sam: true, lead: true },
 ];
 
 /** Whose permission an action borrows. */
@@ -411,7 +411,7 @@ export function PickerDiagram() {
       <div className={canvas}>
         <div className="grid gap-1.5 sm:grid-cols-2">
           {(Object.keys(PICKS) as (keyof typeof PICKS)[]).map((key) => (
-            <button key={key} type="button" aria-pressed={pick === key} onClick={() => setPick(key)} className="min-h-12 rounded-lg border border-neutral-200 bg-white px-3.5 text-left text-[13px] aria-pressed:border-sky-500 aria-pressed:bg-sky-400/10 dark:border-white/10 dark:bg-[#1a1a1a]">
+            <button key={key} type="button" aria-pressed={pick === key} onClick={() => setPick(key)} className="min-h-12 rounded-lg border border-neutral-200 bg-white px-3.5 text-left text-[13px] aria-pressed:border-sky-500 aria-pressed:bg-sky-400/10 dark:border-white/10 dark:bg-[#1a1a1a] dark:aria-pressed:border-sky-500 dark:aria-pressed:bg-sky-400/10">
               {PICKS[key].label}
             </button>
           ))}

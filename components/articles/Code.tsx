@@ -1,6 +1,6 @@
 // Just enough highlighting for the short snippets in these articles.
 const TOKEN =
-  /(\/\/[^\n]*|--[^\n]*|#[^\n]*)|('[^'\n]*'|"[^"\n]*"|\/\\s\+\/)|\b(type|function|const|return|if|for|in|string|def|and|or|not|CREATE|EXTENSION|IF|NOT|EXISTS|TEMP|TABLE|NULL|CHECK|DEFAULT|EXCLUDE|USING|WITH|WHERE|INSERT|INTO|VALUES)\b|\b(true|false|\d+)\b/g;
+  /(\/\/[^\n]*|--[^\n]*|#[^\n]*)|('[^'\n]*'|"[^"\n]*"|\/\\s\+\/)|\b(type|function|const|return|if|for|in|string|def|and|or|not|CREATE|EXTENSION|IF|NOT|EXISTS|TEMP|TABLE|NULL|CHECK|DEFAULT|EXCLUDE|USING|WITH|WHERE|INSERT|INTO|VALUES)\b|\b(true|false|True|False|None|\d+)\b/g;
 const STYLES = ["text-ink-muted italic", "text-emerald-700 dark:text-emerald-300", "text-sky-700 dark:text-sky-400", "text-amber-700 dark:text-amber-300"];
 
 function highlight(source: string) {
