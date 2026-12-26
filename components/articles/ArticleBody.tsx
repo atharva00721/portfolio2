@@ -1,6 +1,7 @@
 import type { Note } from "@/types";
 import ProjectGallery from "@/components/views/ProjectGallery";
 import { Jobs, Retrieval, Retry, Schedule, Terminal, Viewport } from "./Experiments";
+import StreamRetry from "./StreamRetry";
 import { ArrowUpRight } from "lucide-react";
 
 function GalleryExample() {
@@ -27,6 +28,7 @@ function GalleryExample() {
 }
 
 const diagrams = {
+  stream: StreamRetry,
   schedule: Schedule,
   retrieval: Retrieval,
   terminal: Terminal,
@@ -38,15 +40,15 @@ const diagrams = {
 
 export default function ArticleBody({ note }: { note: Note }) {
   return (
-    <div className="mx-auto max-w-[43rem] space-y-14">
+    <div className="max-w-[34rem] space-y-10">
       {note.sections.map((section, i) => {
         const Diagram = section.visual && diagrams[section.visual];
         return (
-          <section key={section.title} aria-labelledby={`section-${i}`}>
-            <h2 id={`section-${i}`} className="mb-5 font-serif text-3xl leading-tight">
+          <section key={section.title} aria-labelledby={`section-${i}`} className="scroll-mt-8">
+            <h2 id={`section-${i}`} className="mb-3 scroll-mt-8 text-[15px] text-ink-muted">
               {section.title}
             </h2>
-            <div className="space-y-5 text-[17px] leading-[1.75] text-ink-soft">
+            <div className="space-y-3 text-[15px] leading-[1.7] text-ink-soft">
               {section.body.split(/\n{2,}/).map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}

@@ -49,25 +49,36 @@ export default async function NotePage({ params }: Params) {
 
   return (
     <article>
-      <div className="sticky top-0 z-30 border-b bg-paper/85 p-4 backdrop-blur-sm">
-        <Link href="/notes" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest transition-colors hover:text-purple-500">
-          <ChevronLeft size={14} aria-hidden="true" /> Back to Articles
-        </Link>
-      </div>
-
-      <header className="border-b p-6 md:p-12">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-ink-muted">{note.topic} · {note.minutes} min read</p>
-        <h1 className="mt-4 text-balance font-serif text-4xl leading-tight md:text-6xl">{note.title}</h1>
-        <p className="mt-5 max-w-prose text-lg leading-relaxed text-ink-muted">{note.summary}</p>
-        {project && (
-          <Link href={`/projects/${project.slug}`} className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest transition-colors hover:text-purple-500">
-            {project.title} project <ArrowRight size={14} aria-hidden="true" />
+      <div className="grid gap-8 border-b px-6 py-10 md:grid-cols-[9rem_1fr] md:px-10 md:py-16">
+        <nav aria-label="Contents" className="text-[13px] text-ink-muted md:sticky md:top-8 md:self-start">
+          <Link href="/notes" className="inline-flex items-center gap-1 transition-colors hover:text-ink">
+            <ChevronLeft size={14} aria-hidden="true" /> Articles
           </Link>
-        )}
-      </header>
+          <ol className="mt-8 hidden space-y-2 md:block">
+            {note.sections.map((section, i) => (
+              <li key={section.title}>
+                <a href={`#section-${i}`} className="transition-colors hover:text-ink">{section.title}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
 
-      <div className="border-b px-6 py-10 md:px-12 md:py-14">
-        <ArticleBody note={note} />
+        <div className="min-w-0">
+          <header className="mb-8 max-w-[34rem]">
+            <h1 className="text-balance font-serif text-3xl leading-tight">{note.title}</h1>
+            <p className="mt-2 text-[13px] text-ink-muted">
+              {note.topic} · {note.minutes} min read
+              {project && (
+                <>
+                  {" · "}
+                  <Link href={`/projects/${project.slug}`} className="underline underline-offset-4 hover:text-ink">{project.title}</Link>
+                </>
+              )}
+            </p>
+            <p className="mt-5 text-[15px] leading-[1.7] text-ink-soft">{note.summary}</p>
+          </header>
+          <ArticleBody note={note} />
+        </div>
       </div>
 
       <Link href={`/notes/${next.slug}`} className="group flex items-center justify-between gap-6 p-6 transition-colors hover:bg-muted md:p-8">

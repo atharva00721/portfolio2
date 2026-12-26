@@ -101,7 +101,7 @@ export interface Note {
   sections: {
     title: string;
     body: string;
-    visual?: "schedule" | "retrieval" | "terminal" | "retry" | "jobs" | "gallery" | "viewport";
+    visual?: "stream" | "schedule" | "retrieval" | "terminal" | "retry" | "jobs" | "gallery" | "viewport";
     code?: { label: string; source: string };
   }[];
   references: { label: string; url: string }[];
