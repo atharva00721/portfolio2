@@ -15,7 +15,7 @@ export interface Project {
   longDescription?: string;
   techStack: string[];
   featured: boolean;
-  category: string;
+  category?: string;
   imageUrl?: string;
   videoUrl?: string;
   videoPoster?: string;

@@ -38,7 +38,6 @@ export const PROJECTS: Project[] = [
   {
     slug: "yaan",
     title: "Yaan",
-    category: "Client work",
     featured: true,
     description: "A booking and dispatch platform for electric cabs in Indore. I built three web apps and three mobile apps mostly solo.",
     longDescription: "A rider requests a cab, a dispatcher assigns a car, and a driver picks up the passenger. Those three people can be looking at different versions of the same trip. I built Yaan mostly solo for a client, with PostgreSQL responsible for the rules that have to hold across all six apps.",

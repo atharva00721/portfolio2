@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowRight, ArrowUpRight, ChevronLeft, Github, Monitor } from "lucide-react";
 import YaanRiderCount from "@/components/YaanRiderCount";
+import ProjectVideo from "@/components/ProjectVideo";
 import ProjectGallery from "@/components/views/ProjectGallery";
 import { PROJECTS } from "@/constants";
 import { NOTES } from "@/content/articles";
@@ -143,7 +144,7 @@ export default async function ProjectPage({ params }: Params) {
         <div className="min-w-0">
           <h1 className="font-serif text-4xl md:text-6xl">{project.title}</h1>
           <div className="mt-2 flex flex-wrap items-center gap-3">
-            <span className={tag}>{project.category}</span>
+            {project.category && <span className={tag}>{project.category}</span>}
             {project.featured && (
               <span className={`${tag} border-purple-500/20 bg-purple-500/10 text-highlight`}>Featured</span>
             )}
@@ -170,15 +171,7 @@ export default async function ProjectPage({ params }: Params) {
           {(project.videoUrl || project.imageUrl) && (
             <div className="border-b p-6 md:p-8">
               {project.videoUrl ? (
-                <video
-                  src={project.videoUrl}
-                  controls
-                  poster={project.videoPoster ?? project.imageUrl}
-                  preload="metadata"
-                  playsInline
-                  aria-label={`${project.title} video`}
-                  className="block h-auto w-full rounded-sm border"
-                />
+                <ProjectVideo src={project.videoUrl} poster={project.videoPoster ?? project.imageUrl} title={project.title} />
               ) : (
                 <div className="relative aspect-video overflow-hidden rounded-sm border bg-muted">
                   <NextImage
