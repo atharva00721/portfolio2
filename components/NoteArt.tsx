@@ -33,6 +33,21 @@ const ART: Record<string, React.ReactNode> = {
       </g>
     </>
   ),
+  "the-assistant-said-done": (
+    <>
+      <rect x="46" y="40" width="212" height="42" rx="18" className="fill-ink" />
+      <text x="66" y="66" className="fill-paper text-[13px]">Remind me every Monday.</text>
+      <rect x="250" y="96" width="92" height="42" rx="18" className={bar} />
+      <text x="296" y="122" textAnchor="middle" className="fill-ink text-[13px]">Done!</text>
+      <rect x="92" y="156" width="216" height="58" rx="10" className={panel} />
+      <text x="110" y="180" className={label}>Your reminders</text>
+      <text x="110" y="199" className="fill-pink-500 font-mono text-[11px]">None.</text>
+      <g className={`${move} translate-y-[70px] group-hover:translate-y-0`}>
+        <rect x="190" y="188" width="150" height="46" rx="8" className="fill-sky-100 stroke-sky-400 dark:fill-sky-950" />
+        <text x="204" y="215" className="fill-ink font-mono text-[11px]">Monday. In here.</text>
+      </g>
+    </>
+  ),
   "little-car": (
     <>
       {[0, 1, 2].map((col) => [0, 1].map((row) => (
