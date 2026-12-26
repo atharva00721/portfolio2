@@ -51,6 +51,6 @@ Those failures call for different fixes. Missing evidence sends me back to index
       label: "Lewis et al. · Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
       url: "https://arxiv.org/abs/2005.11401",
     },
-    { label: "Codebased · Public repository", url: "https://github.com/atharva00721/Codebased" },
+    { label: "Codebased · Live site", url: "https://codebased-v2.vercel.app" },
   ],
 };

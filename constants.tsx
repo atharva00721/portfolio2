@@ -248,27 +248,38 @@ export const PROJECTS: Project[] = [
     title: "Codebased",
     category: "Developer tools",
     featured: true,
-    description: "Ask questions about a GitHub repository and inspect the source files behind each answer.",
-    longDescription: "When I open an unfamiliar repository, I want to know where a behaviour lives. Codebased retrieves relevant code, passes it to Gemini and shows source files alongside the answer so the reader can check the explanation.",
+    description: "Ask how a GitHub repository works, trace what a change would affect, and check the code behind each answer.",
+    longDescription: "When I open an unfamiliar repository, I want to know where a behaviour lives and what else depends on it. Codebased indexes the code by meaning and maps how files and functions connect. It uses both to answer questions, then shows the code it relied on so the reader can check.",
     techStack: [
       "Next.js",
       "TypeScript",
-      "Gemini",
-      "Prisma",
       "PostgreSQL",
-      "Octokit"
+      "pgvector",
+      "Prisma",
+      "Vercel AI SDK",
+      "Gemini",
+      "Trigger.dev",
+      "Redis"
     ],
-    imageUrl: "/codebased/chat.webp",
-    codeUrl: "https://github.com/atharva00721/Codebased",
-    demoUrl: "https://codebased.vercel.app",
-    videoUrl: "/codebased/demo.mp4",
+    imageUrl: "/codebased/home.webp",
+    screenshots: [
+      {
+        url: "/codebased/ask.webp",
+        alt: "Example question and answer from the Codebased site"
+      }
+    ],
+    demoUrl: "https://codebased-v2.vercel.app",
     challenges: [
-      "A repository can be much larger than a useful prompt. Semantic search narrows the context to relevant snippets, while file-specific questions let the reader constrain the search further.",
-      "Current code explains what runs today. Summaries of commit diffs give developers a separate way to investigate how that behaviour changed."
+      "Similar code is not always related code: A vector search can find a function and miss its callers. I combine it with a graph of imports, calls and definitions, then rank both sets of results together.",
+      "Different questions need different evidence: A question about impact should lean on the graph, while an exact file or function name should put that code first. The ranking changes with the kind of question.",
+      "Repositories keep changing: Pushes arrive through GitHub webhooks and are processed in background jobs, which also clear stale cached answers and wiki pages.",
+      "A confident guess is worse than no answer: When the search finds too little relevant code, the app says so and suggests a narrower question."
     ],
     features: [
-      "Ask a question in plain language and inspect the retrieved files.",
-      "Return to saved conversations and review commit summaries."
+      "Ask questions in plain language and inspect the files and lines used.",
+      "See which files a change could affect, with a risk level for each.",
+      "Generate a repository wiki and refresh only the pages affected by new commits.",
+      "Return to saved conversations with earlier context intact."
     ]
   },
   {
