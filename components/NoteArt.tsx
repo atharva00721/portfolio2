@@ -1,0 +1,135 @@
+// Hand-drawn covers for each article. Pure SVG; motion is triggered by hovering the card.
+const line = "stroke-rule fill-none";
+const panel = "fill-paper stroke-rule";
+const label = "fill-ink-muted font-mono text-[9px]";
+const move = "transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none";
+const fade = "transition-opacity duration-500";
+const sky = "fill-sky-400";
+const pink = "stroke-pink-500 fill-none";
+
+function Guide({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} className="fill-sky-400/5 stroke-sky-400" />
+      {[[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([cx, cy]) => (
+        <rect key={`${cx}-${cy}`} x={cx - 2.5} y={cy - 2.5} width="5" height="5" className="fill-paper stroke-sky-400" />
+      ))}
+    </g>
+  );
+}
+
+const ART: Record<string, React.ReactNode> = {
+  "surviving-a-dropped-stream": (
+    <>
+      <rect x="70" y="40" width="260" height="170" rx="16" className={panel} />
+      <text x="92" y="72" className={label}>AIRFLOW</text>
+      <text x="308" y="72" textAnchor="end" className="fill-ink font-mono text-[11px]">70%</text>
+      <rect x="92" y="96" width="216" height="6" rx="3" className="fill-rule" />
+      <rect x="92" y="96" width="151" height="6" rx="3" className={sky} />
+      <circle cx="243" cy="99" r="11" className={`fill-ink ${move} origin-[243px_99px] group-hover:scale-125`} />
+      <rect x="92" y="146" width="216" height="36" rx="10" className="fill-rule" />
+      <text x="200" y="168" textAnchor="middle" className={`${label} ${fade} group-hover:opacity-0`}>Apply locked</text>
+      <rect x="92" y="146" width="216" height="36" rx="10" className={`${sky} ${fade} opacity-0 group-hover:opacity-100`} />
+      <text x="200" y="168" textAnchor="middle" className={`fill-black font-mono text-[10px] ${fade} opacity-0 group-hover:opacity-100`}>Apply</text>
+      <path d="M243 40V18" className={pink} strokeDasharray="3 3" />
+      <text x="251" y="24" className="fill-pink-500 font-mono text-[9px]">touched: true</text>
+    </>
+  ),
+  "double-booking": (
+    <>
+      {[70, 130, 190, 250, 310].map((x, i) => (
+        <g key={x}>
+          <path d={`M${x} 45V205`} className={line} strokeDasharray="3 4" />
+          <text x={x} y="34" textAnchor="middle" className={label}>{["10:00", "10:15", "10:30", "10:45", "11:00"][i]}</text>
+        </g>
+      ))}
+      <rect x="70" y="76" width="160" height="40" rx="9" className={panel} />
+      <text x="84" y="100" className={label}>Station pickup</text>
+      <g className={`${move} group-hover:translate-x-[40px]`}>
+        <rect x="190" y="132" width="120" height="40" rx="9" className="fill-pink-500/10 stroke-pink-500" />
+        <text x="204" y="156" className="fill-pink-500 font-mono text-[9px]">Airport</text>
+      </g>
+      <rect x="190" y="68" width="40" height="112" className={`fill-pink-500/15 ${fade} group-hover:opacity-0`} />
+    </>
+  ),
+  "reading-a-repository": (
+    <>
+      <rect x="56" y="34" width="288" height="182" rx="14" className={panel} />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+        <g key={i}>
+          <text x="78" y={66 + i * 22} className={label}>{42 + i}</text>
+          <rect x={102 + (i % 3) * 12} y={60 + i * 22} width={[150, 120, 180, 96, 160, 130, 80][i]} height="5" rx="2.5" className="fill-rule" />
+        </g>
+      ))}
+      <g className={`${move} group-hover:translate-y-[44px]`}>
+        <Guide x={70} y={94} w={260} h={22} />
+        <rect x="114" y="104" width="120" height="5" rx="2.5" className={sky} />
+      </g>
+    </>
+  ),
+  "the-first-command": (
+    <>
+      <rect x="62" y="42" width="276" height="166" rx="14" className={panel} />
+      {[0, 1, 2].map((i) => <circle key={i} cx={82 + i * 14} cy="62" r="4" className="fill-rule" />)}
+      <text x="82" y="108" className="fill-ink-muted font-mono text-[12px]">access restricted.</text>
+      <text x="82" y="136" className="fill-ink font-mono text-[12px]">$ help</text>
+      <rect x="128" y="125" width="8" height="14" className={`${sky} motion-safe:group-hover:animate-pulse`} />
+      <text x="82" y="170" className={`fill-sky-400 font-mono text-[11px] ${fade} opacity-0 group-hover:opacity-100`}>try: ls, whoami, hint</text>
+    </>
+  ),
+  "missing-booking-response": (
+    <>
+      <rect x="62" y="30" width="96" height="190" rx="18" className={panel} />
+      <rect x="92" y="40" width="36" height="8" rx="4" className="fill-rule" />
+      <rect x="74" y="170" width="72" height="30" rx="9" className={sky} />
+      <text x="110" y="189" textAnchor="middle" className="fill-black font-mono text-[10px]">Book</text>
+      <rect x="262" y="80" width="76" height="90" rx="12" className={panel} />
+      <text x="300" y="129" textAnchor="middle" className={label}>saved ✓</text>
+      <path d="M158 105H262" className="stroke-sky-400" />
+      <path d="M262 145H222" className={pink} strokeDasharray="4 4" />
+      <path d="M205 137l16 16M221 137l-16 16" className={pink} />
+      <circle cx="166" cy="105" r="4" className={`${sky} ${move} group-hover:translate-x-[88px]`} />
+    </>
+  ),
+  "background-jobs": (
+    <>
+      {[0, 1, 2].map((i) => (
+        <g key={i} className={`${move} group-hover:-translate-y-[14px]`} style={{ transitionDelay: `${i * 90}ms` }}>
+          <rect x={86 + i * 10} y={74 + i * 46} width={228 - i * 20} height="36" rx="10" className={panel} />
+          <circle cx={106 + i * 10} cy={92 + i * 46} r="5" className={i === 0 ? sky : "fill-rule"} />
+          <text x={122 + i * 10} y={95 + i * 46} className={label}>{["save the brief", "research the lead", "email a summary"][i]}</text>
+        </g>
+      ))}
+      <path d="M70 122H330" className={pink} strokeDasharray="3 4" />
+      <text x="330" y="44" textAnchor="end" className="fill-pink-500 font-mono text-[9px]">visitor can leave</text>
+    </>
+  ),
+  "carousel-edges": (
+    <>
+      <defs>
+        <linearGradient id="edge" x1="0" x2="1">
+          <stop offset="0" stopColor="var(--paper)" stopOpacity="0" />
+          <stop offset="1" stopColor="var(--paper)" />
+        </linearGradient>
+      </defs>
+      <g className={`${move} group-hover:-translate-x-[92px]`}>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <g key={i}>
+            <rect x={60 + i * 92} y="40" width="78" height="164" rx="14" className={panel} />
+            <rect x={72 + i * 92} y="58" width="40" height="6" rx="3" className="fill-rule" />
+            <rect x={72 + i * 92} y="76" width="54" height="52" rx="8" className={i === 1 ? "fill-sky-400/30" : "fill-rule"} />
+          </g>
+        ))}
+      </g>
+      <rect x="290" y="30" width="110" height="190" fill="url(#edge)" />
+    </>
+  ),
+};
+
+export default function NoteArt({ slug }: { slug: string }) {
+  return (
+    <svg viewBox="0 0 400 250" aria-hidden="true" className="block h-auto w-full">
+      {ART[slug]}
+    </svg>
+  );
+}
