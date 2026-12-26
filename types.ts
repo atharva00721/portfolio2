@@ -18,6 +18,7 @@ export interface Project {
   category: string;
   imageUrl?: string;
   videoUrl?: string;
+  videoPoster?: string;
   screenshots?: { url: string; alt: string }[];
   demoUrl?: string;
   codeUrl?: string;

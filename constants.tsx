@@ -57,6 +57,8 @@ export const PROJECTS: Project[] = [
       "Playwright"
     ],
     imageUrl: "/yaan/site-home.webp",
+    videoUrl: "/yaan/launch.mp4",
+    videoPoster: "/yaan/launch-poster.webp",
     demoUrl: "https://yaancabs.in",
     gallery: [
       {

@@ -173,10 +173,10 @@ export default async function ProjectPage({ params }: Params) {
                 <video
                   src={project.videoUrl}
                   controls
-                  poster={project.imageUrl}
+                  poster={project.videoPoster ?? project.imageUrl}
                   preload="metadata"
                   playsInline
-                  aria-label={`${project.title} walkthrough video`}
+                  aria-label={`${project.title} video`}
                   className="block h-auto w-full rounded-sm border"
                 />
               ) : (
