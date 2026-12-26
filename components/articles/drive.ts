@@ -63,6 +63,9 @@ export const DEFAULT_DRIVE: Drive = Array.from({ length: 181 }, (_, i) => ({ t: 
 export const duration = (drive: Drive) => drive[drive.length - 1].t;
 export const length = (drive: Drive) => drive.reduce((sum, p, i) => (i ? sum + distance(drive[i - 1], p) : 0), 0);
 
+/** When a map catches up with the parked cab. Phones keep sending dots after you arrive. */
+export const settled = (drive: Drive, every: number) => (Math.ceil(duration(drive) / every - 1e-6) + 1) * every;
+
 /** Where the cab really is at time t. */
 export function real(drive: Drive, t: number): Point {
   if (t <= 0) return drive[0];

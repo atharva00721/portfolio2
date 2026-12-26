@@ -2,10 +2,10 @@
 
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Pause, Play } from "lucide-react";
-import { Compare, Frame, Slider, Toggle, button, mono, stage } from "./Demo";
+import { Compare, Frame, Slider, Toggle, button, stage } from "./Demo";
 import {
   COLS, DEFAULT_DRIVE, HOME, ROWS, SPEED, START,
-  autopilot, distance, duration, glide, guess, jump, judge, length, pings, real, snap, steer,
+  autopilot, distance, duration, glide, guess, jump, judge, length, pings, real, settled, snap, steer,
   type Drive, type Point,
 } from "./drive";
 
@@ -14,6 +14,8 @@ const H = 220;
 const EVERY = 1;
 // The demos run ten times faster than a real street, so labels show the real number.
 const REAL = 10;
+// A long drive is played back faster, so nobody waits more than this many seconds.
+const LONGEST = 7;
 
 // Every demo after the first replays the reader's own drive.
 let saved = DEFAULT_DRIVE;
@@ -114,7 +116,8 @@ function useReplay(end: number) {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
       // A short rest at the end before going round again.
-      setT((was) => (was > end + 1.2 ? 0 : was + dt));
+      const rate = Math.max(1, end / LONGEST);
+      setT((was) => (was > end + 1.2 * rate ? 0 : was + dt * rate));
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -151,160 +154,205 @@ const arrows: Record<string, Point> = {
   ArrowRight: { x: 100, y: 0 },
 };
 
-function Wheel({ onArrive }: { onArrive: (drive: Drive) => void }) {
-  const [car, setCar] = useState({ ...START, angle: -90 });
+type Act = "drive" | "home" | "dots" | "seen";
+type Side = "yours" | "theirs";
+
+/**
+ * One map from start to finish. The reader's trail draws behind the cab, the dots land on it,
+ * then the trail fades and leaves what the person at home could see.
+ */
+export function DriveHome() {
+  const [drive, setDrive] = useState<Drive>([{ t: 0, ...START }]);
+  const [act, setAct] = useState<Act>("drive");
   const [mode, setMode] = useState<"parked" | "driving" | "auto">("parked");
+  const [side, setSide] = useState<Side>("theirs");
+  const [t, setT] = useState(0);
+  const [playing, setPlaying] = useState(false);
   const map = useRef<HTMLDivElement>(null);
   const goal = useRef<Point | null>(null);
   const key = useRef<Point | null>(null);
-  const log = useRef<Drive>([{ t: 0, ...START }]);
 
+  const end = settled(drive, EVERY) - EVERY;
+  const all = pings(drive, end, EVERY);
+  const truth = (s: number) => real(drive, s);
+  const hop = (s: number) => jump(drive, s, EVERY);
+  const now = drive[drive.length - 1];
+  const shown = playing ? (side === "yours" ? truth : hop) : truth;
+  const at = playing ? t : duration(drive);
+
+  // Driving.
   useEffect(() => {
-    if (mode === "parked") return;
+    if (act !== "drive" || mode === "parked") return;
     let frame = 0;
     let last = performance.now();
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      const was = log.current[log.current.length - 1];
+    let log: Drive = [{ t: 0, ...START }];
+    const tick = (time: number) => {
+      const dt = Math.min(0.05, (time - last) / 1000);
+      last = time;
+      const was = log[log.length - 1];
       const target = key.current ? { x: was.x + key.current.x, y: was.y + key.current.y } : goal.current;
       const next = mode === "auto" ? autopilot(was.t + dt) : target ? steer(was, target, SPEED * dt) : was;
-      const moved = distance(was, next);
       // Time only passes while the cab moves, so nobody has to rewatch a parked car.
-      if (moved > 0.01) {
-        log.current.push({ x: next.x, y: next.y, t: was.t + dt });
-        setCar((c) => ({ ...next, angle: moved > 0.4 ? (Math.atan2(next.y - was.y, next.x - was.x) * 180) / Math.PI : c.angle }));
+      if (distance(was, next) > 0.01) {
+        log = [...log, { x: next.x, y: next.y, t: was.t + dt }];
+        setDrive(log);
       }
-      if (distance(next, HOME) < 3) onArrive(log.current);
+      if (distance(next, HOME) < 3) {
+        goal.current = null;
+        key.current = null;
+        save(log);
+        setAct("home");
+      } else frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [act, mode]);
+
+  // Then the reveal, one step at a time.
+  useEffect(() => {
+    if (act !== "home" && act !== "dots") return;
+    const timer = setTimeout(() => setAct(act === "home" ? "dots" : "seen"), act === "home" ? 900 : 2100);
+    return () => clearTimeout(timer);
+  }, [act]);
+
+  // Playing it back, once, because the reader asked.
+  useEffect(() => {
+    if (!playing) return;
+    let frame = 0;
+    let last = performance.now();
+    let clock = 0;
+    const rate = Math.max(1, end / LONGEST);
+    const tick = (time: number) => {
+      clock += Math.min(0.1, (time - last) / 1000) * rate;
+      last = time;
+      setT(Math.min(clock, end));
+      if (clock > end + 0.6 * rate) setPlaying(false);
       else frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [mode, onArrive]);
+  }, [playing, side, end]);
 
   const aim = (e: React.PointerEvent) => {
     const r = map.current!.getBoundingClientRect();
-    goal.current = { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
+    const to = { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
+    // Close enough to the house counts as the house.
+    goal.current = distance(to, HOME) < 22 ? HOME : to;
   };
   const let_go = () => {
     goal.current = null;
   };
+  const watch = (which: Side) => {
+    setSide(which);
+    setT(0);
+    // Stop first, so pressing the same button again starts from the beginning.
+    setPlaying(false);
+    requestAnimationFrame(() => setPlaying(true));
+  };
+  const again = () => {
+    setPlaying(false);
+    setDrive([{ t: 0, ...START }]);
+    setMode("parked");
+    setSide("theirs");
+    setAct("drive");
+  };
+
+  const revealed = act === "seen";
+  const mine = !revealed || side === "yours";
+  const trail = playing && side === "yours" ? [...drive.filter((p) => p.t <= t), truth(t)] : drive;
+  const metres = Math.round(length(drive));
 
   return (
-    <>
-      <div ref={map} className="relative">
-        <Town label="A small town. The cab is at the station, bottom left. Home is top right.">
-          <Car at={car} angle={car.angle} />
-        </Town>
-        <button
-          type="button"
-          aria-label="The cab. Drag it, or hold an arrow key to drive."
-          style={{ left: `${(car.x / W) * 100}%`, top: `${(car.y / H) * 100}%` }}
-          className="absolute size-14 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none select-none rounded-full active:cursor-grabbing"
-          onPointerDown={(e) => {
-            if (mode === "auto") return;
-            e.currentTarget.setPointerCapture(e.pointerId);
-            aim(e);
-            setMode("driving");
-          }}
-          onPointerMove={(e) => goal.current && aim(e)}
-          onPointerUp={let_go}
-          onPointerCancel={let_go}
-          onContextMenu={(e) => e.preventDefault()}
-          onKeyDown={(e) => {
-            if (!arrows[e.key] || mode === "auto") return;
-            e.preventDefault();
-            key.current = arrows[e.key];
-            setMode("driving");
-          }}
-          onKeyUp={(e) => {
-            if (arrows[e.key] === key.current) key.current = null;
-          }}
-          onBlur={() => {
-            key.current = null;
-          }}
-        >
-          {mode === "parked" && (
-            <span aria-hidden="true" className="absolute inset-1.5 rounded-full border-2 border-amber-400 motion-safe:animate-ping" />
+    <Frame
+      caption={
+        act === "drive"
+          ? "Hold the cab and pull. It only goes where there are roads."
+          : "Ten times faster than a real street, with a dot every ten seconds."
+      }
+    >
+      <div className={`${stage} p-2`}>
+        <div ref={map} className="relative">
+          <Town label="A small town. The cab starts at the station, bottom left. Home is top right.">
+            <polyline
+              points={line(trail)}
+              className={`fill-none stroke-amber-400 transition-opacity duration-1000 motion-reduce:transition-none ${mine ? "opacity-100" : "opacity-0"}`}
+              strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"
+            />
+            {(act === "dots" || revealed) &&
+              all.map((p, i) => (
+                <circle
+                  key={i}
+                  cx={p.x} cy={p.y} r="4.5"
+                  className={`dot-land fill-sky-500 transition-opacity duration-300 ${playing && i * EVERY > t + 0.01 ? "opacity-20" : ""}`}
+                  style={{ animationDelay: `${(i / all.length) * 1200}ms` }}
+                />
+              ))}
+            <Car at={shown(at)} angle={act === "drive" && drive.length === 1 ? -90 : heading(shown, at)} />
+          </Town>
+          {act === "drive" && (
+            <button
+              type="button"
+              aria-label="The cab. Drag it, or hold an arrow key to drive."
+              style={{ left: `${(now.x / W) * 100}%`, top: `${(now.y / H) * 100}%` }}
+              className="absolute size-14 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none select-none rounded-full active:cursor-grabbing"
+              onPointerDown={(e) => {
+                if (mode === "auto") return;
+                e.currentTarget.setPointerCapture(e.pointerId);
+                aim(e);
+                setMode("driving");
+              }}
+              onPointerMove={(e) => goal.current && aim(e)}
+              onPointerUp={let_go}
+              onPointerCancel={let_go}
+              onContextMenu={(e) => e.preventDefault()}
+              onKeyDown={(e) => {
+                if (!arrows[e.key] || mode === "auto") return;
+                e.preventDefault();
+                key.current = arrows[e.key];
+                setMode("driving");
+              }}
+              onKeyUp={(e) => {
+                if (arrows[e.key] === key.current) key.current = null;
+              }}
+              onBlur={() => {
+                key.current = null;
+              }}
+            >
+              {mode === "parked" && (
+                <span aria-hidden="true" className="absolute inset-1.5 rounded-full border-2 border-amber-400 motion-safe:animate-ping" />
+              )}
+            </button>
           )}
-        </button>
-      </div>
-      <div className="flex min-h-9 flex-wrap items-center justify-between gap-2 px-2 py-1 text-[13px]">
-        <span className="text-ink-soft">{mode === "auto" ? "Sit back." : "Drag the cab home."}</span>
-        {mode === "parked" && (
-          <button type="button" onClick={() => setMode("auto")} className={button}>
-            Drive for me
-          </button>
-        )}
-      </div>
-    </>
-  );
-}
-
-function Reveal({ drive, onAgain }: { drive: Drive; onAgain: () => void }) {
-  const { t, box, bar } = useReplay(duration(drive));
-  const metres = length(drive);
-  const all = pings(drive, duration(drive), EVERY).length;
-  const seen = pings(drive, t, EVERY);
-  const truth = (s: number) => real(drive, s);
-  const shown = (s: number) => jump(drive, s, EVERY);
-  const views: [string, ReactNode][] = [
-    [
-      "what you drove",
-      <Town key="a" label="Your drive, exactly as you made it">
-        <polyline points={line(drive.filter((p) => p.t <= t))} className="fill-none stroke-amber-400" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-        <Car at={truth(t)} angle={heading(truth, t)} />
-      </Town>,
-    ],
-    [
-      "what they saw",
-      <Town key="b" label="The same drive as a few separate dots">
-        <Dots at={seen} />
-        <Car at={shown(t)} angle={heading(shown, t)} />
-      </Town>,
-    ],
-  ];
-  return (
-    <div ref={box} className="space-y-1.5">
-      <div role="status" className={`${stage} px-4 py-6 text-center`}>
-        <p className="text-2xl font-semibold tracking-tight">You drove {Math.round(metres)} metres.</p>
-        <p className="mt-1.5 text-sm text-ink-muted">
-          They saw {all} dots.{metres > 1000 ? " And wondered about the route." : ""}
-        </p>
-      </div>
-      <div className="grid gap-1.5 sm:grid-cols-2">
-        {views.map(([name, view]) => (
-          <div key={name} className={`${stage} p-2`}>
-            {view}
-            <p className={`${mono} pt-2 text-center`}>{name}</p>
-          </div>
-        ))}
-      </div>
-      <div className={`${stage} flex items-end gap-3 px-4 py-3`}>
-        <div className="flex-1">{bar}</div>
-        <button type="button" onClick={onAgain} className={`${button} shrink-0`}>
-          Drive again
-        </button>
-      </div>
-    </div>
-  );
-}
-
-export function DriveHome() {
-  const [drive, setDrive] = useState<Drive | null>(null);
-  const [arrive] = useState(() => (done: Drive) => {
-    save(done);
-    setDrive(done);
-  });
-  return (
-    <Frame caption={drive ? "Ten times faster than a real street, with a dot every ten seconds." : "Hold the cab and pull. It only goes where there are roads."}>
-      {drive ? (
-        <Reveal drive={drive} onAgain={() => setDrive(null)} />
-      ) : (
-        <div className={`${stage} p-2`}>
-          <Wheel onArrive={arrive} />
         </div>
-      )}
+      </div>
+      {/* Same height in every act, so the map never moves. */}
+      <div className={`${stage} flex min-h-[12.5rem] flex-col items-center justify-center gap-4 px-4 py-4 text-center sm:min-h-32`}>
+        <p role="status" className="text-balance text-xl font-semibold leading-snug tracking-tight">
+          {act === "drive" ? (mode === "auto" ? "Sit back." : "Drag the cab home.") : `You drove ${metres} metres.`}
+          {" "}
+          {(act === "dots" || revealed) && <span className="walk-up text-sky-600 dark:text-sky-400">They saw {all.length} dots.</span>}
+        </p>
+        <div className="flex min-h-9 flex-wrap justify-center gap-2">
+          {act === "drive" && mode === "parked" && (
+            <button type="button" onClick={() => setMode("auto")} className={button}>
+              Drive for me
+            </button>
+          )}
+          {revealed && (
+            <>
+              <button type="button" aria-pressed={side === "yours"} onClick={() => watch("yours")} className={`${button} aria-pressed:border-amber-400`}>
+                Watch yours
+              </button>
+              <button type="button" aria-pressed={side === "theirs"} onClick={() => watch("theirs")} className={`${button} aria-pressed:border-sky-400`}>
+                Watch theirs
+              </button>
+              <button type="button" onClick={again} className={`${button} !border-transparent !bg-transparent text-ink-muted hover:text-ink`}>
+                Drive again
+              </button>
+            </>
+          )}
+        </div>
+      </div>
     </Frame>
   );
 }
@@ -313,7 +361,7 @@ const buildings = (n: number) => (n === 1 ? "1 building" : `${n} buildings`);
 
 export function GlideDemo() {
   const drive = useDrive();
-  const { t, box, bar } = useReplay(duration(drive));
+  const { t, box, bar } = useReplay(settled(drive, EVERY));
   const [ghost, setGhost] = useState(false);
   const { houses } = useMemo(() => judge(drive, EVERY, glide), [drive]);
   const truth = (s: number) => real(drive, s);
@@ -356,8 +404,8 @@ const onRoad = (drive: Drive, t: number, every: number) => snap(guess(drive, t, 
 
 export function GuessDemo() {
   const drive = useDrive();
-  const { t, box, bar } = useReplay(duration(drive));
   const [every, setEvery] = useState(1);
+  const { t, box, bar } = useReplay(settled(drive, every));
   const [a, b] = useMemo(() => [judge(drive, every, straight), judge(drive, every, onRoad)], [drive, every]);
   const truth = (s: number) => real(drive, s);
 

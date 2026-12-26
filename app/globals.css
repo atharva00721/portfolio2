@@ -189,6 +189,26 @@
   from { opacity: 0; transform: translateX(40px); }
 }
 
+/* A dot dropping onto the map, and the line of text that goes with it. */
+@keyframes dot-land {
+  from { opacity: 0; transform: scale(3); }
+}
+@keyframes walk-up {
+  from { opacity: 0; transform: translateY(6px); }
+}
+.dot-land {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dot-land 380ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
+}
+.walk-up {
+  display: inline-block;
+  animation: walk-up 500ms ease-out backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot-land, .walk-up { animation: none; }
+}
+
 @keyframes fill-up {
   from { transform: scaleX(0); }
 }
