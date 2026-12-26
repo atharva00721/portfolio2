@@ -1,30 +1,18 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-
-const subscribe = () => () => {};
 
 export default function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const mounted = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
-  const isDark = mounted && resolvedTheme === "dark";
-  const nextTheme = isDark ? "light" : "dark";
-
   return (
     <button
       type="button"
-      onClick={() => setTheme(nextTheme)}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      title={isDark ? "Light mode" : "Dark mode"}
-      className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-rule text-ink-soft transition-colors hover:border-ink-muted hover:text-ink"
+      aria-label="Toggle light and dark edition"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className="cursor-pointer border-b p-4 text-right uppercase hover:bg-muted lg:border-b-0 lg:border-r lg:p-6 lg:text-left"
     >
-      {isDark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+      <span className="dark:hidden">Light Edition</span>
+      <span className="hidden dark:inline">Dark Edition</span>
     </button>
   );
 }

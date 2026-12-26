@@ -38,7 +38,6 @@ export const metadata: Metadata = {
   description,
   openGraph: {
     siteName: SITE_NAME,
-    images: [{ url: "/bangalore.webp", alt: "Bangalore skyline in ink" }],
     type: "website",
     description,
   },
@@ -61,8 +60,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf9f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#121110" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };
 
@@ -83,7 +82,7 @@ export default function RootLayout({
           >
             Skip to content
           </a>
-          <div className="flex min-h-dvh flex-col">
+          <div className="mx-auto flex min-h-dvh max-w-4xl flex-col border-x">
             <SiteHeader />
             <main id="main" className="flex-1">
               {children}

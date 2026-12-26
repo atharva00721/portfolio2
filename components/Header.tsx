@@ -1,73 +1,86 @@
 "use client";
 
 import Link from "next/link";
-import NextImage from "next/image";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
-import Container from "@/components/Container";
-import ThemeToggle from "@/components/ThemeToggle";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ChevronDown } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
-const NAV = [
-  { href: "/projects", label: "Work" },
-  { href: "/experience", label: "Experience" },
-  { href: "/notes", label: "Blog" },
-] as const;
+const pages = [
+  ["/projects", "Projects"],
+  ["/experience", "Experience"],
+  ["/notes", "Blog"],
+  ["/resume.pdf", "Résumé"],
+];
 
-export default function SiteHeader() {
-  const pathname = usePathname();
+const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", timeStyle: "medium" });
+const calendar = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", dateStyle: "long" });
 
-  const isActive = (href: string) =>
-    pathname === href || (pathname.startsWith(`${href}/`) && href !== "/");
+function Dateline() {
+  const [now, setNow] = useState<Date>();
+  useEffect(() => {
+    const tick = () => setNow(new Date());
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
-    <header className="border-b border-rule">
-      <Container className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-4 md:h-20 md:flex-nowrap md:py-0">
-        <Link
-          href="/"
-          aria-label="Atharva Raj, home"
-          className="shrink-0 rounded-sm"
-        >
-          <NextImage
-            src="/signature.png"
-            alt=""
-            width={495}
-            height={129}
-            priority
-            className="h-8 w-auto dark:invert sm:h-9"
-          />
-        </Link>
+    <>
+      <div className="flex items-center justify-between gap-1 border-r px-3 py-4 tabular-nums sm:px-5 whitespace-nowrap lg:px-4 lg:py-6">
+        <span>Bangalore<span className="hidden sm:inline">, IN</span></span>
+        <span>{now ? clock.format(now) : "––:––:––"}</span>
+      </div>
+      <div className="flex items-center justify-end px-3 py-4 sm:px-5 lg:p-6">{now && calendar.format(now)}</div>
+    </>
+  );
+}
 
-        <div className="flex w-full items-center justify-between gap-2 md:w-auto md:justify-end md:gap-6">
-          <nav aria-label="Primary" className="flex w-full items-center justify-between text-[13px] sm:text-sm md:w-auto md:gap-8">
-            {NAV.map((item) => {
-              const active = isActive(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`underline-offset-[6px] transition-colors hover:text-ink hover:underline hover:decoration-rule ${
-                    active ? "text-ink underline decoration-vermilion decoration-2" : "text-ink-soft"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 whitespace-nowrap text-ink-soft transition-colors hover:text-ink"
-            >
-              Résumé
-              <ArrowUpRight size={14} aria-hidden="true" />
-              <span className="sr-only">(PDF, opens in a new tab)</span>
-            </a>
-          </nav>
-          <div className="absolute right-5 top-4 sm:right-8 md:static"><ThemeToggle /></div>
-        </div>
-      </Container>
+function Pages() {
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    function outside(e: Event) {
+      if (menu.current && !menu.current.contains(e.target as Node)) menu.current.open = false;
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, []);
+
+  return (
+    <details ref={menu} className="group relative" onKeyDown={e => {
+      if (e.key === "Escape") {
+        e.currentTarget.open = false;
+        e.currentTarget.querySelector("summary")?.focus();
+      }
+    }}>
+      <summary className="flex cursor-pointer list-none items-center justify-between p-4 hover:bg-muted lg:p-6 [&::-webkit-details-marker]:hidden">
+        Pages <ChevronDown size={13} className="transition-transform group-open:rotate-180" />
+      </summary>
+      <nav aria-label="Pages" className="absolute -left-px top-full z-20 w-[calc(100%+2px)] divide-y border bg-paper">
+        {pages.map(([href,label]) => <Link key={href} href={href} onClick={() => { if (menu.current) menu.current.open = false; }}
+          className="block p-4 hover:bg-muted hover:text-ink lg:px-6">{label}</Link>)}
+      </nav>
+    </details>
+  );
+}
+
+export default function SiteHeader() {
+  const home = usePathname() === "/";
+  return (
+    <header className="grid grid-cols-2 border-b font-mono text-[10px] uppercase tracking-wider text-ink-muted sm:text-xs sm:tracking-widest lg:grid-cols-4">
+      <div className="border-b border-r lg:border-b-0">
+        {home ? <Pages /> : (
+          <Link href="/" className="flex items-center justify-between p-4 font-bold text-ink hover:bg-muted lg:p-6">
+            Atharva Raj <ArrowLeft size={13} />
+          </Link>
+        )}
+      </div>
+      <ThemeToggle />
+      <Dateline />
     </header>
   );
 }

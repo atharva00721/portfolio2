@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import Container from "@/components/Container";
+import { ArrowRight, ChevronLeft } from "lucide-react";
 import ArticleBody from "@/components/articles/ArticleBody";
 import { PROJECTS } from "@/constants";
 import { NOTES } from "@/content/articles";
@@ -50,59 +49,34 @@ export default async function NotePage({ params }: Params) {
 
   return (
     <article>
-      <Container className="pt-12 md:pt-16">
-        <Link
-          href="/notes"
-          className="inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-ink"
-        >
-          <ArrowLeft size={16} aria-hidden="true" />
-          All articles
+      <div className="sticky top-0 z-30 border-b bg-paper/85 p-4 backdrop-blur-sm">
+        <Link href="/notes" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest transition-colors hover:text-purple-500">
+          <ChevronLeft size={14} aria-hidden="true" /> Back to Articles
         </Link>
+      </div>
 
-        <header className="mx-auto mt-10 max-w-[48rem] border-b border-rule pb-9 md:mt-14">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-            {note.topic} · {note.minutes} min read
-          </p>
-          <h1 className="mt-5 text-balance font-serif text-5xl leading-[1.02] tracking-[-0.015em] md:text-7xl">
-            {note.title}
-          </h1>
-          <p className="mt-6 text-lg leading-relaxed text-ink-soft md:text-xl">{note.summary}</p>
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 text-sm">
-            <Link href="/" className="font-medium hover:underline">
-              By Atharva Raj
-            </Link>
-            {project && (
-              <Link
-                href={`/projects/${project.slug}`}
-                className="inline-flex items-center gap-1 underline decoration-rule underline-offset-4 hover:decoration-ink"
-              >
-                {project.title} case study <ArrowRight size={15} aria-hidden />
-              </Link>
-            )}
-          </div>
-        </header>
-      </Container>
-
-      <Container className="pb-16 pt-10 md:pt-14">
-        <ArticleBody note={note} />
-      </Container>
-
-      <Container className="border-t border-rule py-16 md:py-20">
-        <div className="mx-auto max-w-[46rem]">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">Next article</p>
-          <Link
-            href={`/notes/${next.slug}`}
-            className="group mt-5 flex items-center justify-between gap-6 font-serif text-3xl leading-tight transition-colors hover:text-vermilion md:text-4xl"
-          >
-            <span>{next.title}</span>
-            <ArrowRight
-              size={28}
-              aria-hidden="true"
-              className="shrink-0 transition-transform group-hover:translate-x-1"
-            />
+      <header className="border-b p-6 md:p-12">
+        <p className="font-mono text-[10px] uppercase tracking-widest text-ink-muted">{note.topic} · {note.minutes} min read</p>
+        <h1 className="mt-4 text-balance font-serif text-4xl leading-tight md:text-6xl">{note.title}</h1>
+        <p className="mt-5 max-w-prose text-lg leading-relaxed text-ink-muted">{note.summary}</p>
+        {project && (
+          <Link href={`/projects/${project.slug}`} className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest transition-colors hover:text-purple-500">
+            {project.title} project <ArrowRight size={14} aria-hidden="true" />
           </Link>
-        </div>
-      </Container>
+        )}
+      </header>
+
+      <div className="border-b px-6 py-10 md:px-12 md:py-14">
+        <ArticleBody note={note} />
+      </div>
+
+      <Link href={`/notes/${next.slug}`} className="group flex items-center justify-between gap-6 p-6 transition-colors hover:bg-muted md:p-8">
+        <span>
+          <span className="block font-mono text-[10px] uppercase tracking-widest text-ink-muted">Next article</span>
+          <span className="mt-2 block font-serif text-2xl leading-tight">{next.title}</span>
+        </span>
+        <ArrowRight size={20} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-1" />
+      </Link>
     </article>
   );
 }

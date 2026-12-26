@@ -43,7 +43,7 @@ export default function ArticleBody({ note }: { note: Note }) {
         const Diagram = section.visual && diagrams[section.visual];
         return (
           <section key={section.title} aria-labelledby={`section-${i}`}>
-            <h2 id={`section-${i}`} className="mb-5 font-serif text-3xl leading-tight sm:text-4xl">
+            <h2 id={`section-${i}`} className="mb-5 font-serif text-3xl leading-tight">
               {section.title}
             </h2>
             <div className="space-y-5 text-[17px] leading-[1.75] text-ink-soft">
@@ -53,8 +53,8 @@ export default function ArticleBody({ note }: { note: Note }) {
             </div>
             {Diagram && <Diagram />}
             {section.code && (
-              <figure className="mt-7 overflow-hidden rounded-md bg-[#1b1b19] text-[#f4f0e7]">
-                <figcaption className="border-b border-white/15 px-5 py-3 font-mono text-xs text-[#ecc6a7]">
+              <figure className="mt-7 overflow-hidden rounded-sm border bg-neutral-950 text-neutral-100">
+                <figcaption className="border-b border-white/15 px-5 py-3 font-mono text-xs text-neutral-400">
                   {section.code.label}
                 </figcaption>
                 <pre

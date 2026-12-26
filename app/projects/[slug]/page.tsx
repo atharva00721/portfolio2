@@ -3,8 +3,7 @@ import Link from "next/link";
 import NextImage from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import Container from "@/components/Container";
+import { ArrowRight, ArrowUpRight, ChevronLeft, Github, Monitor } from "lucide-react";
 import YaanRiderCount from "@/components/YaanRiderCount";
 import ProjectGallery from "@/components/views/ProjectGallery";
 import { PROJECTS } from "@/constants";
@@ -15,14 +14,6 @@ type Params = { params: Promise<{ slug: string }> };
 
 function findProject(slug: string): Project | undefined {
   return PROJECTS.find((project) => project.slug === slug);
-}
-
-function hostname(url: string) {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return url;
-  }
 }
 
 export function generateStaticParams() {
@@ -49,12 +40,52 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 function Block({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="border-t border-rule pt-10">
-      <h2 id={id} className="font-serif text-3xl leading-tight md:text-4xl">
-        {title}
-      </h2>
-      <div className="mt-8">{children}</div>
+    <section aria-labelledby={id} className="border-b p-6 last:border-b-0 md:p-8">
+      <h2 id={id} className="mb-6 font-serif text-2xl italic">{title}</h2>
+      {children}
     </section>
+  );
+}
+
+function BulletList({ items }: { items: string[] }) {
+  return (
+    <ul className="grid gap-4 md:grid-cols-2">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3 text-sm leading-relaxed text-ink-muted">
+          <span aria-hidden="true" className="text-purple-500">•</span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function NumberedList({ items }: { items: string[] }) {
+  return (
+    <ol className="space-y-4">
+      {items.map((item, i) => {
+        const [lead, rest] = splitLead(item);
+        return (
+          <li key={item} className="flex gap-4 text-sm leading-relaxed text-ink-muted">
+            <span className="mt-0.5 shrink-0 font-mono text-xs opacity-70">{String(i + 1).padStart(2, "0")}</span>
+            <p>
+              {lead && <strong className="block font-bold text-ink">{lead}</strong>}
+              {rest}
+            </p>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function DashedList({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-2">
+      {items.map((item) => (
+        <li key={item} className="border-b border-dashed pb-2 text-sm leading-relaxed text-ink-muted">{item}</li>
+      ))}
+    </ul>
   );
 }
 
@@ -97,265 +128,154 @@ export default async function ProjectPage({ params }: Params) {
       : []),
   ];
 
+  const tag = "border px-2 py-1 font-mono text-[10px] uppercase tracking-widest";
+  const action = "flex items-center gap-2 px-6 py-3 text-sm font-bold uppercase tracking-wider transition-colors";
+
   return (
     <article>
-      <Container className="pt-12 md:pt-16">
-        <Link
-          href="/projects"
-          className="inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-ink"
-        >
-          <ArrowLeft size={16} aria-hidden="true" />
-          All projects
+      <div className="sticky top-0 z-30 border-b bg-paper/85 p-4 backdrop-blur-sm">
+        <Link href="/projects" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest transition-colors hover:text-purple-500">
+          <ChevronLeft size={14} aria-hidden="true" /> Back to Projects
         </Link>
+      </div>
 
-        <header className="mt-14 grid gap-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-              {project.category}
-              {project.featured && (
-                <>
-                  <span aria-hidden="true"> · </span>
-                  Featured
-                </>
-              )}
-            </p>
-            <h1 className="mt-5 font-serif text-6xl leading-[0.92] tracking-[-0.02em] md:text-8xl">{project.title}</h1>
-            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink-soft md:text-xl">{project.description}</p>
+      <header className="flex flex-col justify-between gap-6 border-b p-6 md:flex-row md:items-center md:p-12">
+        <div className="min-w-0">
+          <h1 className="font-serif text-4xl md:text-6xl">{project.title}</h1>
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            <span className={tag}>{project.category}</span>
+            {project.featured && (
+              <span className={`${tag} border-purple-500/20 bg-purple-500/10 text-highlight`}>Featured</span>
+            )}
           </div>
+        </div>
+        {(project.demoUrl || project.codeUrl) && (
+          <div className="flex flex-wrap gap-3">
+            {project.demoUrl && (
+              <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className={`${action} bg-ink text-paper hover:opacity-85`}>
+                <Monitor size={16} aria-hidden="true" /> Live site
+              </a>
+            )}
+            {project.codeUrl && (
+              <a href={project.codeUrl} target="_blank" rel="noopener noreferrer" className={`${action} border hover:bg-muted`}>
+                <Github size={16} aria-hidden="true" /> Code
+              </a>
+            )}
+          </div>
+        )}
+      </header>
 
-          {(project.demoUrl || project.codeUrl) && (
-            <div className="flex flex-wrap gap-3">
-              {project.demoUrl && (
-                <a
-                  href={project.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-paper transition-opacity hover:opacity-85"
-                >
-                  Visit {hostname(project.demoUrl)}
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              )}
-              {project.codeUrl && (
-                <a
-                  href={project.codeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-full border border-rule px-5 text-sm font-medium text-ink transition-colors hover:border-ink-muted"
-                >
-                  Source code
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        <div className="min-w-0 border-b lg:col-span-8 lg:border-r">
+          {(project.videoUrl || project.imageUrl) && (
+            <div className="border-b p-6 md:p-8">
+              {project.videoUrl ? (
+                <video
+                  src={project.videoUrl}
+                  controls
+                  poster={project.slug === "yaan" ? "/yaan/tour-poster.webp" : project.imageUrl}
+                  preload="metadata"
+                  playsInline
+                  aria-label={`${project.title} walkthrough video`}
+                  className="block h-auto w-full rounded-sm border"
+                />
+              ) : (
+                <div className="relative aspect-video overflow-hidden rounded-sm border bg-muted">
+                  <NextImage
+                    src={project.imageUrl!}
+                    alt={`${project.title} preview`}
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 530px, 100vw"
+                    className="object-cover object-top"
+                  />
+                </div>
               )}
             </div>
           )}
-        </header>
 
-        {project.videoUrl ? (
-          <figure className="mt-14 overflow-hidden rounded-[4px] border border-rule bg-ink/[0.04]">
-            <video
-              src={project.videoUrl}
-              controls
-              poster={project.slug === "yaan" ? "/yaan/tour-poster.webp" : project.imageUrl}
-              preload="metadata"
-              playsInline
-              aria-label={`${project.title} walkthrough video`}
-              className="block h-auto w-full"
-            />
-          </figure>
-        ) : project.imageUrl ? (
-          <figure className="relative mt-14 aspect-[16/10] overflow-hidden rounded-[4px] border border-rule bg-ochre/40">
-            <NextImage
-              src={project.imageUrl}
-              alt={`${project.title} preview`}
-              fill
-              priority
-              sizes="(min-width: 1100px) 1020px, 100vw"
-              className="object-contain"
-            />
-          </figure>
-        ) : null}
-      </Container>
-
-      <Container className="mt-20 grid gap-16 lg:grid-cols-12 lg:gap-12">
-        <div className="space-y-16 lg:col-span-7">
-          <Block id="overview" title="Overview">
-            <p className="text-lg leading-relaxed text-ink-soft">{project.longDescription ?? project.description}</p>
+          <Block id="about" title="About the Project">
+            <p className="max-w-prose text-lg leading-relaxed text-ink-muted">{project.longDescription ?? project.description}</p>
           </Block>
 
-          {relatedNotes.length > 0 && (
-            <Block id="related-notes" title="Engineering notes">
-              {relatedNotes.map((note) => (
-                <Link key={note.slug} href={`/notes/${note.slug}`} className="flex items-center justify-between gap-5 border-b border-rule py-4 hover:text-vermilion">
-                  {note.title}
-                  <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
-                </Link>
-              ))}
-            </Block>
-          )}
-
-          {project.workflow && project.workflow.length > 0 && (
-            <Block id="how-it-works" title="How it works">
-              <ol className="divide-y divide-rule border-y border-rule">
-                {project.workflow.map((step, i) => (
-                  <li key={step} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 py-5 text-[15px] leading-relaxed text-ink-soft">
-                    <span className="font-mono text-[11px] text-ink-muted">{String(i + 1).padStart(2, "0")}</span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </Block>
+          {!!project.workflow?.length && (
+            <Block id="how-it-works" title="How It Works"><NumberedList items={project.workflow} /></Block>
           )}
 
           {project.featureGroups?.map((group) => (
             <Block key={group.title} id={`features-${group.title.toLowerCase().replace(/\W+/g, "-")}`} title={group.title}>
-              {group.note && <p className="mb-6 text-sm text-ink-soft">{group.note}</p>}
-              <ul className="grid gap-x-10 gap-y-5 md:grid-cols-2">
-                {group.items.map((item) => (
-                  <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-ink-soft">
-                    <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-ink-muted" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              {group.note && <p className="mb-4 text-sm text-ink-muted">{group.note}</p>}
+              <BulletList items={group.items} />
             </Block>
           ))}
 
-          {project.features && project.features.length > 0 && (
-            <Block id="features" title="Key features">
-              <ul className="grid gap-x-10 gap-y-5 md:grid-cols-2">
-                {project.features.map((feature) => (
-                  <li key={feature} className="flex gap-3 text-[15px] leading-relaxed text-ink-soft">
-                    <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-ink-muted" />
-                    <span>{feature}</span>
+          {!!project.features?.length && (
+            <Block id="features" title="Key Features"><BulletList items={project.features} /></Block>
+          )}
+          {!!project.challenges?.length && (
+            <Block id="challenges" title="Challenges"><NumberedList items={project.challenges} /></Block>
+          )}
+          {!!project.highlights?.length && (
+            <Block id="highlights" title="Highlights"><NumberedList items={project.highlights} /></Block>
+          )}
+
+          {relatedNotes.length > 0 && (
+            <Block id="related-notes" title="Engineering Notes">
+              <ul className="divide-y border-y">
+                {relatedNotes.map((note) => (
+                  <li key={note.slug}>
+                    <Link href={`/notes/${note.slug}`} className="flex items-center justify-between gap-5 py-4 font-serif text-xl leading-tight transition-colors hover:text-purple-500">
+                      {note.title}
+                      <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
+                    </Link>
                   </li>
                 ))}
               </ul>
-            </Block>
-          )}
-
-          {project.highlights && project.highlights.length > 0 && (
-            <Block id="highlights" title="Highlights">
-              <ul className="space-y-5">
-                {project.highlights.map((highlight) => (
-                  <li key={highlight} className="flex gap-4 text-[15px] leading-relaxed text-ink-soft">
-                    <span aria-hidden="true" className="mt-[0.7em] h-px w-4 shrink-0 bg-ink-muted" />
-                    <span>{highlight}</span>
-                  </li>
-                ))}
-              </ul>
-            </Block>
-          )}
-
-          {project.challenges && project.challenges.length > 0 && (
-            <Block id="challenges" title="Engineering challenges">
-              <ol className="divide-y divide-rule border-y border-rule">
-                {project.challenges.map((challenge, i) => {
-                  const [lead, rest] = splitLead(challenge);
-                  return (
-                    <li key={challenge} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 py-6 text-[15px] leading-relaxed text-ink-soft">
-                      <span className="font-mono text-[11px] text-ink-muted">{String(i + 1).padStart(2, "0")}</span>
-                      <p>
-                        {lead && <span className="mb-1 block font-serif text-xl italic text-ink">{lead}</span>}
-                        {rest}
-                      </p>
-                    </li>
-                  );
-                })}
-              </ol>
             </Block>
           )}
         </div>
 
-        <aside className="space-y-12 lg:col-span-4 lg:col-start-9 lg:self-start lg:pt-0">
+        <aside className="min-w-0 border-b lg:col-span-4">
           {project.role && (
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">Role</p>
-              <p className="mt-3 text-[15px] leading-relaxed text-ink">{project.role}</p>
-            </div>
+            <Block id="role" title="Role"><p className="text-sm font-medium">{project.role}</p></Block>
           )}
-
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">Stack</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
+          <Block id="stack" title="Tech Stack">
+            <ul className="flex flex-wrap gap-2">
               {project.techStack.map((tech) => (
-                <li key={tech} className="rounded-full border border-rule px-3 py-1 font-mono text-[11px] text-ink-soft">
-                  {tech}
-                </li>
+                <li key={tech} className="border px-3 py-1.5 font-mono text-xs">{tech}</li>
               ))}
             </ul>
-          </div>
-
+          </Block>
           {hasMetrics && (
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">Metrics</p>
-              <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-7 border-y border-rule py-6">
+            <Block id="metrics" title="Metrics">
+              <div className="grid grid-cols-2 gap-4">
                 {metricRows.map(([label, value]) => (
                   <div key={label}>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">{label}</p>
-                    <p className="mt-1.5 font-serif text-2xl leading-tight">{value}</p>
+                    <p className="mb-1 font-mono text-xs uppercase tracking-widest text-ink-muted">{label}</p>
+                    <p className="text-lg font-bold">{value}</p>
                   </div>
                 ))}
                 {project.slug === "yaan" && (
-                  <Suspense fallback={null}>
-                    <YaanRiderCount />
-                  </Suspense>
+                  <Suspense fallback={null}><YaanRiderCount /></Suspense>
                 )}
               </div>
-            </div>
+            </Block>
           )}
-
-          {project.limitations && project.limitations.length > 0 && (
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">Limitations</p>
-              <ul className="mt-4 divide-y divide-rule border-y border-rule">
-                {project.limitations.map((item) => (
-                  <li key={item} className="py-3.5 text-[15px] leading-relaxed text-ink-soft">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {!!project.limitations?.length && (
+            <Block id="limitations" title="Limitations"><DashedList items={project.limitations} /></Block>
           )}
-
-          {project.futureGoals && project.futureGoals.length > 0 && (
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">Next</p>
-              <ul className="mt-4 space-y-3">
-                {project.futureGoals.slice(0, 4).map((goal) => (
-                  <li key={goal} className="flex gap-3 text-[15px] leading-relaxed text-ink-soft">
-                    <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-ink-muted" />
-                    <span>{goal}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {!!project.futureGoals?.length && (
+            <Block id="future-goals" title="Future Goals"><DashedList items={project.futureGoals.slice(0, 4)} /></Block>
           )}
         </aside>
-      </Container>
+      </div>
 
-      {galleryGroups.length > 0 && (
-        <Container className="mt-24 md:mt-28">
-          <section aria-labelledby="gallery-title">
-            <h2 id="gallery-title" className="font-serif text-4xl leading-tight md:text-5xl">
-              Gallery
-            </h2>
-            <div className="mt-6">
-              <ProjectGallery gallery={galleryGroups} />
-            </div>
-          </section>
-        </Container>
-      )}
+      {galleryGroups.length > 0 && <ProjectGallery gallery={galleryGroups} />}
 
-      <Container className="mt-24 border-t border-rule py-16 md:mt-28 md:py-20">
-        <Link
-          href="/projects"
-          className="group inline-flex items-center gap-3 font-serif text-3xl underline decoration-rule underline-offset-[8px] transition-colors hover:decoration-ink md:text-4xl"
-        >
-          <ArrowLeft size={24} aria-hidden="true" className="transition-transform group-hover:-translate-x-1" />
-          All projects
-        </Link>
-      </Container>
+      <Link href="/projects" className="group flex items-center justify-between p-6 font-serif text-xl italic transition-colors hover:bg-muted md:p-8">
+        View All Projects
+        <ArrowRight size={20} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+      </Link>
     </article>
   );
 }

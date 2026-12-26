@@ -65,11 +65,11 @@ const Carousel: React.FC<{
   };
 
   return (
-    <div className="border-t border-rule py-10">
+    <div className="border-b p-6 md:p-8">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h3 className="font-serif text-3xl leading-tight">{group.title}</h3>
-          {group.note && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{group.note}</p>}
+          <h3 className="font-serif text-2xl italic">{group.title}</h3>
+          {group.note && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">{group.note}</p>}
         </div>
         <div className="flex shrink-0 gap-2" hidden={!edges.left && !edges.right}>
           <button type="button" aria-label={`Scroll ${group.title} back`} disabled={!edges.left} onClick={() => scroll(-1)} className={arrowClass}>
@@ -80,7 +80,7 @@ const Carousel: React.FC<{
           </button>
         </div>
       </div>
-      <div className="relative mt-8">
+      <div className="relative mt-6">
         <div
           ref={track}
           onScroll={updateEdges}
@@ -98,10 +98,10 @@ const Carousel: React.FC<{
                   width={phone ? 640 : 1600}
                   height={phone ? 1391 : 1000}
                   sizes={phone ? '(min-width: 1024px) 220px, (min-width: 640px) 30vw, 44vw' : '(min-width: 640px) 900px, 88vw'}
-                  className={`h-auto w-full border border-rule ${phone ? 'rounded-[1.4rem]' : 'rounded-[3px]'}`}
+                  className={`h-auto w-full border border-rule ${phone ? 'rounded-2xl' : 'rounded-sm'}`}
                 />
               </button>
-              <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">{image.alt}</figcaption>
+              <figcaption className="mt-2 text-xs text-ink-muted">{image.alt}</figcaption>
             </figure>
           ))}
         </div>

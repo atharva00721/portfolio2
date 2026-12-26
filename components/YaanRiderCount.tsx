@@ -25,10 +25,10 @@ export default async function YaanRiderCount() {
 
   return (
     <div>
-      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted flex items-center gap-1">
+      <div className="mb-1 flex items-center gap-1 font-mono text-xs uppercase tracking-widest text-ink-muted">
         <Users size={10} /> Riders
       </div>
-      <p className="mt-1.5 font-serif text-2xl leading-tight">{riders.toLocaleString("en-IN")}</p>
+      <p className="text-lg font-bold">{riders.toLocaleString("en-IN")}</p>
     </div>
   );
 }

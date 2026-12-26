@@ -5,12 +5,12 @@ import { ArrowDown, ArrowRight, RotateCcw } from "lucide-react";
 
 const mono = "font-mono text-[11px] uppercase tracking-widest text-ink-muted";
 const choice =
-  "rounded-full border border-rule px-3 py-2 text-sm hover:border-ink-muted aria-pressed:bg-ink aria-pressed:text-paper";
-const accent = "bg-vermilion/15 text-ink border border-vermilion/60";
+  "border border-rule px-3 py-2 text-sm hover:border-ink-muted aria-pressed:bg-ink aria-pressed:text-paper";
+const accent = "bg-highlight/15 text-ink border border-highlight/60";
 
 function Figure({ title, children, caption }: { title: string; children: ReactNode; caption: ReactNode }) {
   return (
-    <figure className="my-9 overflow-hidden rounded-md border border-rule bg-ochre/25">
+    <figure className="my-9 overflow-hidden rounded-md border border-rule bg-shade/25">
       <div className="p-4 sm:p-7">
         <p className={mono}>{title}</p>
         <div className="mt-6">{children}</div>
@@ -62,7 +62,7 @@ export function Schedule() {
         ))}
         <div className="relative flex h-10">
           <span className="grid w-[44.444%] place-items-center rounded bg-ink text-paper">Station</span>
-          {buffer && <span className="grid w-1/6 place-items-center bg-ochre font-mono text-xs">+15</span>}
+          {buffer && <span className="grid w-1/6 place-items-center bg-shade font-mono text-xs">+15</span>}
         </div>
         <div
           className={`relative grid h-10 w-1/3 place-items-center rounded ${overlap ? accent : "bg-ink text-paper"}`}
@@ -79,7 +79,7 @@ export function Schedule() {
       </label>
       <input
         id="pickup"
-        className="mt-2 w-full cursor-pointer accent-vermilion"
+        className="mt-2 w-full cursor-pointer accent-highlight"
         type="range"
         min={0}
         max={60}
@@ -93,7 +93,7 @@ export function Schedule() {
           type="checkbox"
           checked={buffer}
           onChange={(e) => setBuffer(e.target.checked)}
-          className="size-4 accent-vermilion"
+          className="size-4 accent-highlight"
         />
         Allow 15 minutes between trips
       </label>
@@ -191,7 +191,7 @@ export function Retry() {
             >
               <span>{left}</span>
               {lost ? (
-                <span className="text-xl text-vermilion" aria-label="Lost">
+                <span className="text-xl text-highlight" aria-label="Lost">
                   ×
                 </span>
               ) : (
@@ -245,7 +245,7 @@ export function Jobs() {
       <input
         id="delay"
         type="range"
-        className="mt-2 w-full accent-vermilion"
+        className="mt-2 w-full accent-highlight"
         min={1}
         max={20}
         value={seconds}
@@ -362,7 +362,7 @@ export function Viewport() {
           </div>
         ))}
         <div
-          className="absolute inset-y-0 w-[41.6667%] border-2 border-vermilion bg-vermilion/10"
+          className="absolute inset-y-0 w-[41.6667%] border-2 border-highlight bg-highlight/10"
           style={{ left: `${(offset / 960) * 100}%` }}
         />
       </div>
@@ -379,7 +379,7 @@ export function Viewport() {
         min={0}
         max={560}
         step={10}
-        className="mt-2 w-full accent-vermilion"
+        className="mt-2 w-full accent-highlight"
         value={offset}
         onChange={(e) => setOffset(e.target.valueAsNumber)}
       />

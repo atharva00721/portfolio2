@@ -2,13 +2,18 @@ import { SKILLS } from "@/constants";
 
 export default function Skills() {
   return (
-    <ul className="divide-y divide-rule border-y border-rule">
-      {SKILLS.map((group) => (
-        <li key={group.category} className="grid gap-3 py-5 lg:grid-cols-[8rem_minmax(0,1fr)] lg:gap-4">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted sm:pt-1">{group.category}</p>
-          <p className="text-[15px] leading-relaxed text-ink">{group.skills.join(" · ")}</p>
-        </li>
-      ))}
-    </ul>
+    <section className="border-b p-6 md:p-8">
+      <h2 className="mb-6 font-serif text-xl italic">Tools &amp; Tech</h2>
+      <div className="space-y-6">
+        {SKILLS.map(group => (
+          <div key={group.category}>
+            <h3 className="mb-3 font-mono text-xs uppercase tracking-widest text-ink-muted">{group.category}</h3>
+            <ul className="space-y-2 text-sm">
+              {group.skills.map(skill => <li key={skill} className="border-b border-dashed pb-1">{skill}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
