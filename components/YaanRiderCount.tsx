@@ -1,24 +1,26 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import "server-only";
 import { Users } from "lucide-react";
 
-/** Live rider sign-up count. Renders nothing unless the request succeeds. */
-export default function YaanRiderCount({ url }: { url: string }) {
-  const [riders, setRiders] = useState<number | null>(null);
+async function getRiders(): Promise<number | null> {
+  const key = process.env.YAAN_STATS_API_KEY;
+  if (!key) return null;
+  try {
+    const response = await fetch("https://yaancabs.in/api/public/stats", {
+      headers: { Authorization: `Bearer ${key}` },
+      next: { revalidate: 600 },
+      signal: AbortSignal.timeout(3500),
+      redirect: "error",
+    });
+    if (!response.ok) return null;
+    const count = (await response.json())?.riders;
+    return Number.isSafeInteger(count) && count >= 0 ? count : null;
+  } catch {
+    return null;
+  }
+}
 
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(url, { signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        const count: unknown = data?.riders;
-        if (typeof count === "number" && Number.isInteger(count) && count > 0) setRiders(count);
-      })
-      .catch(() => {});
-    return () => controller.abort();
-  }, [url]);
-
+export default async function YaanRiderCount() {
+  const riders = await getRiders();
   if (riders === null) return null;
 
   return (

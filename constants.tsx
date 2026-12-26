@@ -47,7 +47,6 @@ export const PROJECTS: Project[] = [
     demoUrl: "https://yaancabs.in",
     featured: true,
     category: "Mobility Platform",
-    riderCountUrl: "https://yaancabs.in/api/public/stats",
     workflow: [
       "Next.js 16 and React 19 serve the web apps; Expo and React Native power the mobile apps, all in one monorepo.",
       "Postgres with Drizzle holds bookings, pricing versions and budgets, with overlap and spend rules enforced at the database.",

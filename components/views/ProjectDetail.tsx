@@ -5,10 +5,11 @@ import { Clock, Github, GitCommit, Monitor, ChevronLeft, ChevronRight, X, Play }
 import { Project } from '../../types';
 import { CurrentMedia, isVideo } from './CurrentMedia';
 import ProjectGallery from './ProjectGallery';
-import YaanRiderCount from '../YaanRiderCount';
+
 
 interface ProjectDetailProps {
   project: Project;
+  riderMetric: React.ReactNode;
   borderClass: string;
   mutedText: string;
   isDark: boolean;
@@ -17,6 +18,7 @@ interface ProjectDetailProps {
 
 const ProjectDetail: React.FC<ProjectDetailProps> = ({
   project,
+  riderMetric,
   borderClass,
   mutedText,
   isDark,
@@ -317,7 +319,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({
                           <p className="text-lg font-bold">{project.metrics.development.commitCount}</p>
                         </div>
                       )}
-                      {project.riderCountUrl && <YaanRiderCount url={project.riderCountUrl} />}
+                      {project.slug === 'yaan' && riderMetric}
                     </div>
                   )}
                 </div>

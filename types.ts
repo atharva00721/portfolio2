@@ -68,7 +68,6 @@ export interface Project {
     layout: 'phone' | 'wide';
     images: { url: string; alt: string }[];
   }[];
-  riderCountUrl?: string;
   role?: string;
   workflow?: string[];
   featureGroups?: { title: string; note?: string; items: string[] }[];
