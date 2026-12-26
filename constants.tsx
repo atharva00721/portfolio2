@@ -13,16 +13,6 @@ export const SOCIALS: Social[] = [
 
 export const EXPERIENCE: Experience[] = [
   {
-    company: "Yaan",
-    role: "Full-stack engineer · Client project",
-    date: "Nov 2026 – Present",
-    location: "Indore, India",
-    description: [
-      "Built the booking and dispatch platform mostly solo, from the rider app to the tools staff use to assign cars and drivers.",
-      "Enforced vehicle scheduling rules in PostgreSQL and added recovery for interrupted bookings and offline driver updates."
-    ]
-  },
-  {
     company: "Upsurge Labs",
     role: "Junior developer",
     date: "Sep 2025 – Jan 2026",

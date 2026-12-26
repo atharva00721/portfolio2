@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { EXPERIENCE } from "@/constants";
 
 export default function ExperienceList() {
@@ -9,7 +8,7 @@ export default function ExperienceList() {
           <div className="mb-6 flex flex-wrap justify-between gap-4">
             <div>
               <h2 className="mb-1 font-serif text-3xl">
-                {item.company === "Yaan" ? <Link href="/projects/yaan" className="hover:text-purple-500">{item.company}</Link> : item.company}
+                {item.company}
               </h2>
               <p className="font-mono text-sm uppercase tracking-wider text-ink-muted">{item.role}</p>
             </div>
