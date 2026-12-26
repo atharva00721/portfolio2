@@ -291,7 +291,8 @@ export const PROJECTS: Project[] = [
     ],
     codeUrl: "https://github.com/atharva00721/Mimick-Me",
     demoUrl: "https://www.mimick.me/",
-    videoUrl: "/mimick-me/demo.mp4",
+    videoUrl: "/mimick-me/launch.mp4",
+    videoPoster: "/mimick-me/launch-poster.webp",
     challenges: [
       "External research can take longer than submitting a brief. I moved the follow-up work into background jobs so a slow provider does not block the initial interaction.",
       "Generated portfolios vary in length. The credit calculation uses the sections the model actually produces, represented as structured JSON."
