@@ -1,0 +1,434 @@
+"use client";
+
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Pause, Play } from "lucide-react";
+import { Compare, Frame, Slider, Toggle, button, mono, stage } from "./Demo";
+import {
+  COLS, DEFAULT_DRIVE, HOME, ROWS, SPEED, START,
+  autopilot, distance, duration, glide, guess, jump, judge, length, pings, real, snap, steer,
+  type Drive, type Point,
+} from "./drive";
+
+const W = 360;
+const H = 220;
+const EVERY = 1;
+// The demos run ten times faster than a real street, so labels show the real number.
+const REAL = 10;
+
+// Every demo after the first replays the reader's own drive.
+let saved = DEFAULT_DRIVE;
+const listeners = new Set<() => void>();
+const save = (drive: Drive) => {
+  saved = drive;
+  listeners.forEach((listener) => listener());
+};
+const useDrive = () =>
+  useSyncExternalStore(
+    (listener) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+    () => saved,
+    () => DEFAULT_DRIVE,
+  );
+
+/** Which way the drawn car is facing, from where it was a moment ago. */
+function heading(at: (t: number) => Point, t: number) {
+  const now = at(t);
+  for (const back of [0.06, 0.3, 1, 2]) {
+    const was = at(Math.max(0, t - back));
+    if (distance(now, was) > 1) return (Math.atan2(now.y - was.y, now.x - was.x) * 180) / Math.PI;
+  }
+  return 0;
+}
+
+function Car({ at, angle = 0, ghost, faded }: { at: Point; angle?: number; ghost?: boolean; faded?: boolean }) {
+  return (
+    <g transform={`translate(${at.x} ${at.y}) rotate(${angle})`} opacity={faded ? 0.35 : 1}>
+      <rect
+        x="-11" y="-6.5" width="22" height="13" rx="4"
+        className={ghost ? "fill-none stroke-ink" : "fill-amber-400 stroke-neutral-900/60"}
+        strokeDasharray={ghost ? "3 2" : undefined}
+      />
+      {!ghost && (
+        <>
+          <rect x="2" y="-5" width="4" height="10" rx="1.5" className="fill-neutral-900/80" />
+          <rect x="-8" y="-4.5" width="3" height="9" rx="1.5" className="fill-neutral-900/80" />
+        </>
+      )}
+    </g>
+  );
+}
+
+function Town({ label, children }: { label: string; children: ReactNode }) {
+  const clip = useId();
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="block h-auto w-full rounded-lg bg-neutral-200 dark:bg-[#242424]">
+      <clipPath id={clip}>
+        <rect width={W} height={H} rx="8" />
+      </clipPath>
+      {/* Blocks sit between the roads, and run off the edges of the map. */}
+      {[-70, ...COLS].map((x) =>
+        [-50, ...ROWS].map((y) => (
+          <g key={`${x} ${y}`}>
+            <rect x={x + 8} y={y + 8} width="84" height="64" rx="5" className="fill-white dark:fill-[#141414]" />
+            <path d={`M${x + 50} ${y + 8}v64M${x + 8} ${y + 40}h84`} className="stroke-neutral-200 dark:stroke-[#242424]" />
+          </g>
+        )),
+      )}
+      <circle cx={START.x} cy={START.y} r="5" className="fill-neutral-400" />
+      <g>
+        <circle cx={HOME.x} cy={HOME.y} r="13" className="fill-sky-400/25" />
+        <path d={`M${HOME.x - 7} ${HOME.y}l7 -7l7 7v7h-14z`} className="fill-sky-500" />
+      </g>
+      <g clipPath={`url(#${clip})`}>{children}</g>
+    </svg>
+  );
+}
+
+const Dots = ({ at }: { at: Point[] }) => at.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r="3.5" className="fill-sky-500" />);
+const line = (points: Point[]) => points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+
+/** Loops a drive once it scrolls into view. Stays still for reduced motion until asked. */
+function useReplay(end: number) {
+  const [t, setT] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!box.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setPlaying(true);
+      observer.disconnect();
+    }, { threshold: 0.4 });
+    observer.observe(box.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!playing) return;
+    let frame = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      // A short rest at the end before going round again.
+      setT((was) => (was > end + 1.2 ? 0 : was + dt));
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, end]);
+
+  const at = Math.min(t, end);
+  const bar = (
+    <div className="flex items-end gap-3">
+      <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause" : "Play"} className={`${button} !px-2.5`}>
+        {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+      </button>
+      <Slider
+        label="Your drive"
+        shown={`${Math.round(at * REAL)} s`}
+        min={0}
+        max={end}
+        step={0.05}
+        value={at}
+        onChange={(e) => {
+          setPlaying(false);
+          setT(e.target.valueAsNumber);
+        }}
+      />
+    </div>
+  );
+  return { t: at, box, bar };
+}
+
+const arrows: Record<string, Point> = {
+  ArrowUp: { x: 0, y: -100 },
+  ArrowDown: { x: 0, y: 100 },
+  ArrowLeft: { x: -100, y: 0 },
+  ArrowRight: { x: 100, y: 0 },
+};
+
+function Wheel({ onArrive }: { onArrive: (drive: Drive) => void }) {
+  const [car, setCar] = useState({ ...START, angle: -90 });
+  const [mode, setMode] = useState<"parked" | "driving" | "auto">("parked");
+  const map = useRef<HTMLDivElement>(null);
+  const goal = useRef<Point | null>(null);
+  const key = useRef<Point | null>(null);
+  const log = useRef<Drive>([{ t: 0, ...START }]);
+
+  useEffect(() => {
+    if (mode === "parked") return;
+    let frame = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const was = log.current[log.current.length - 1];
+      const target = key.current ? { x: was.x + key.current.x, y: was.y + key.current.y } : goal.current;
+      const next = mode === "auto" ? autopilot(was.t + dt) : target ? steer(was, target, SPEED * dt) : was;
+      const moved = distance(was, next);
+      // Time only passes while the cab moves, so nobody has to rewatch a parked car.
+      if (moved > 0.01) {
+        log.current.push({ x: next.x, y: next.y, t: was.t + dt });
+        setCar((c) => ({ ...next, angle: moved > 0.4 ? (Math.atan2(next.y - was.y, next.x - was.x) * 180) / Math.PI : c.angle }));
+      }
+      if (distance(next, HOME) < 3) onArrive(log.current);
+      else frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [mode, onArrive]);
+
+  const aim = (e: React.PointerEvent) => {
+    const r = map.current!.getBoundingClientRect();
+    goal.current = { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
+  };
+  const let_go = () => {
+    goal.current = null;
+  };
+
+  return (
+    <>
+      <div ref={map} className="relative">
+        <Town label="A small town. The cab is at the station, bottom left. Home is top right.">
+          <Car at={car} angle={car.angle} />
+        </Town>
+        <button
+          type="button"
+          aria-label="The cab. Drag it, or hold an arrow key to drive."
+          style={{ left: `${(car.x / W) * 100}%`, top: `${(car.y / H) * 100}%` }}
+          className="absolute size-14 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none select-none rounded-full active:cursor-grabbing"
+          onPointerDown={(e) => {
+            if (mode === "auto") return;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            aim(e);
+            setMode("driving");
+          }}
+          onPointerMove={(e) => goal.current && aim(e)}
+          onPointerUp={let_go}
+          onPointerCancel={let_go}
+          onContextMenu={(e) => e.preventDefault()}
+          onKeyDown={(e) => {
+            if (!arrows[e.key] || mode === "auto") return;
+            e.preventDefault();
+            key.current = arrows[e.key];
+            setMode("driving");
+          }}
+          onKeyUp={(e) => {
+            if (arrows[e.key] === key.current) key.current = null;
+          }}
+          onBlur={() => {
+            key.current = null;
+          }}
+        >
+          {mode === "parked" && (
+            <span aria-hidden="true" className="absolute inset-1.5 rounded-full border-2 border-amber-400 motion-safe:animate-ping" />
+          )}
+        </button>
+      </div>
+      <div className="flex min-h-9 flex-wrap items-center justify-between gap-2 px-2 py-1 text-[13px]">
+        <span className="text-ink-soft">{mode === "auto" ? "Sit back." : "Drag the cab home."}</span>
+        {mode === "parked" && (
+          <button type="button" onClick={() => setMode("auto")} className={button}>
+            Drive for me
+          </button>
+        )}
+      </div>
+    </>
+  );
+}
+
+function Reveal({ drive, onAgain }: { drive: Drive; onAgain: () => void }) {
+  const { t, box, bar } = useReplay(duration(drive));
+  const metres = length(drive);
+  const all = pings(drive, duration(drive), EVERY).length;
+  const seen = pings(drive, t, EVERY);
+  const truth = (s: number) => real(drive, s);
+  const shown = (s: number) => jump(drive, s, EVERY);
+  const views: [string, ReactNode][] = [
+    [
+      "what you drove",
+      <Town key="a" label="Your drive, exactly as you made it">
+        <polyline points={line(drive.filter((p) => p.t <= t))} className="fill-none stroke-amber-400" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+        <Car at={truth(t)} angle={heading(truth, t)} />
+      </Town>,
+    ],
+    [
+      "what they saw",
+      <Town key="b" label="The same drive as a few separate dots">
+        <Dots at={seen} />
+        <Car at={shown(t)} angle={heading(shown, t)} />
+      </Town>,
+    ],
+  ];
+  return (
+    <div ref={box} className="space-y-1.5">
+      <div role="status" className={`${stage} px-4 py-6 text-center`}>
+        <p className="text-2xl font-semibold tracking-tight">You drove {Math.round(metres)} metres.</p>
+        <p className="mt-1.5 text-sm text-ink-muted">
+          They saw {all} dots.{metres > 1000 ? " And wondered about the route." : ""}
+        </p>
+      </div>
+      <div className="grid gap-1.5 sm:grid-cols-2">
+        {views.map(([name, view]) => (
+          <div key={name} className={`${stage} p-2`}>
+            {view}
+            <p className={`${mono} pt-2 text-center`}>{name}</p>
+          </div>
+        ))}
+      </div>
+      <div className={`${stage} flex items-end gap-3 px-4 py-3`}>
+        <div className="flex-1">{bar}</div>
+        <button type="button" onClick={onAgain} className={`${button} shrink-0`}>
+          Drive again
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function DriveHome() {
+  const [drive, setDrive] = useState<Drive | null>(null);
+  const [arrive] = useState(() => (done: Drive) => {
+    save(done);
+    setDrive(done);
+  });
+  return (
+    <Frame caption={drive ? "Ten times faster than a real street, with a dot every ten seconds." : "Hold the cab and pull. It only goes where there are roads."}>
+      {drive ? (
+        <Reveal drive={drive} onAgain={() => setDrive(null)} />
+      ) : (
+        <div className={`${stage} p-2`}>
+          <Wheel onArrive={arrive} />
+        </div>
+      )}
+    </Frame>
+  );
+}
+
+const buildings = (n: number) => (n === 1 ? "1 building" : `${n} buildings`);
+
+export function GlideDemo() {
+  const drive = useDrive();
+  const { t, box, bar } = useReplay(duration(drive));
+  const [ghost, setGhost] = useState(false);
+  const { houses } = useMemo(() => judge(drive, EVERY, glide), [drive]);
+  const truth = (s: number) => real(drive, s);
+
+  const view = (locate: typeof glide, label: string) => {
+    const at = (s: number) => locate(drive, s, EVERY);
+    return (
+      <Town label={label}>
+        <Dots at={pings(drive, t, EVERY)} />
+        {ghost && <Car at={truth(t)} angle={heading(truth, t)} ghost />}
+        <Car at={at(t)} angle={heading(at, t)} />
+      </Town>
+    );
+  };
+  return (
+    <div ref={box}>
+      <Compare
+        caption="The same dots on both sides. Only the drawing is different."
+        wrong={{ setting: "draw: each dot", body: view(jump, "The cab hopping from dot to dot"), note: "True, and it looks broken." }}
+        right={{
+          setting: "draw: slide between",
+          body: view(glide, "The cab sliding between dots"),
+          note: `Looks alive. ${houses ? `Drives through ${buildings(houses)}.` : "Always a little late."}`,
+        }}
+        controls={
+          <>
+            {bar}
+            <div className="mt-3">
+              <Toggle label="Show the real cab" checked={ghost} onChange={setGhost} />
+            </div>
+          </>
+        }
+      />
+    </div>
+  );
+}
+
+const straight = (drive: Drive, t: number, every: number) => guess(drive, t, every);
+const onRoad = (drive: Drive, t: number, every: number) => snap(guess(drive, t, every));
+
+export function GuessDemo() {
+  const drive = useDrive();
+  const { t, box, bar } = useReplay(duration(drive));
+  const [every, setEvery] = useState(1);
+  const [a, b] = useMemo(() => [judge(drive, every, straight), judge(drive, every, onRoad)], [drive, every]);
+  const truth = (s: number) => real(drive, s);
+
+  const view = (locate: typeof straight, label: string) => {
+    const at = (s: number) => locate(drive, s, every);
+    return (
+      <Town label={label}>
+        <Dots at={pings(drive, t, every)} />
+        <Car at={truth(t)} angle={heading(truth, t)} ghost />
+        <Car at={at(t)} angle={heading(at, t)} />
+      </Town>
+    );
+  };
+  return (
+    <div ref={box}>
+      <Compare
+        caption="The dashed cab is the real one. Watch what happens just after a turn."
+        wrong={{
+          setting: "guess: straight on",
+          body: view(straight, "The cab guessed in a straight line"),
+          note: `${a.off} m out on average, through ${buildings(a.houses)}.`,
+        }}
+        right={{
+          setting: "guess: stay on roads",
+          body: view(onRoad, "The cab guessed along the nearest road"),
+          note: `${b.off} m out on average, and never indoors.`,
+        }}
+        controls={
+          <>
+            <Slider label="A dot every" shown={`${every * REAL} s`} min={0.5} max={3} step={0.5} value={every} onChange={(e) => setEvery(e.target.valueAsNumber)} />
+            <div className="mt-4">{bar}</div>
+          </>
+        }
+      />
+    </div>
+  );
+}
+
+// The moment the default drive goes quiet: halfway along the middle road, heading east.
+const QUIET = 2.6;
+
+export function SilenceDemo() {
+  const [silence, setSilence] = useState(12);
+  const last = real(DEFAULT_DRIVE, QUIET);
+  const far = (SPEED / REAL) * silence;
+  const made_up = { x: Math.min(HOME.x, last.x + far), y: last.y };
+  return (
+    <Compare
+      caption="Both apps last heard from the cab at the blue dot."
+      wrong={{
+        setting: "silence: keep rolling",
+        body: (
+          <Town label="The cab drawn further along the road, as if nothing happened">
+            <Dots at={[last]} />
+            <Car at={made_up} />
+          </Town>
+        ),
+        note: silence ? "“2 min away.” Says who?" : "“2 min away.”",
+      }}
+      right={{
+        setting: "silence: say so",
+        body: (
+          <Town label={`A faded cab inside a circle ${Math.round(far)} metres wide in every direction`}>
+            <circle cx={last.x} cy={last.y} r={Math.max(6, far)} className="fill-sky-400/20 stroke-sky-500" />
+            <Car at={last} faded={silence > 0} />
+            <Dots at={[last]} />
+          </Town>
+        ),
+        note: silence ? `“Last seen ${silence} seconds ago.” Within ${Math.round(far)} m.` : "“2 min away.”",
+      }}
+      controls={<Slider label="Nothing heard for" shown={`${silence} s`} min={0} max={30} value={silence} onChange={(e) => setSilence(e.target.valueAsNumber)} />}
+    />
+  );
+}

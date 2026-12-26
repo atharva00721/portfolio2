@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Check } from "lucide-react";
-import { Compare, Frame, Toggle, bad, button, card, good, mono } from "./Demo";
+import { Compare, Frame, Toggle, bad, button, card, good, mono, stage } from "./Demo";
 
 const WAIT = 5000;
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -24,8 +24,6 @@ const useFirstRun = () =>
     () => 0,
   );
 
-const stage =
-  "rounded-xl border border-neutral-200 bg-[#f7f7f7] dark:border-white/10 dark:bg-[#101010]";
 const bigButton =
   "h-12 w-full max-w-xs touch-manipulation select-none rounded-xl bg-ink text-[15px] font-medium text-paper";
 // Sinks at once, then springs back a little past its size.

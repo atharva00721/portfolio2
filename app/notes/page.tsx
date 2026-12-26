@@ -44,8 +44,8 @@ export default function NotesPage() {
             details
           </h1>
           <p className="mt-7 max-w-[30rem] text-pretty text-[15px] leading-[1.7] text-ink-soft">
-            A slider that keeps your value. A save button that tells the truth. These are decisions
-            from things I&rsquo;ve built, most with something to try.
+            A button that needs five seconds. A cab that isn&rsquo;t where the map says it is. Mostly
+            decisions from things I&rsquo;ve built, nearly all with something to try.
           </p>
         </header>
 

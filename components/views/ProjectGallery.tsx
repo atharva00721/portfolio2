@@ -31,7 +31,7 @@ const EdgeBlur: React.FC<{ side: 'left' | 'right'; visible: boolean }> = ({ side
         />
       );
     })}
-    <div className={`absolute inset-0 from-[var(--edge,var(--color-paper))]/70 to-transparent ${side === 'left' ? 'bg-linear-to-r' : 'bg-linear-to-l'}`} />
+    <div className={`absolute inset-0 from-paper/70 to-transparent ${side === 'left' ? 'bg-linear-to-r' : 'bg-linear-to-l'}`} />
   </div>
 );
 

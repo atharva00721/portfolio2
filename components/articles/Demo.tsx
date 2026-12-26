@@ -12,7 +12,7 @@ export const card = "rounded-lg border border-neutral-200 bg-white dark:border-w
 export const button =
   "rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-[13px] transition-colors hover:border-ink-muted disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 dark:border-white/10 dark:bg-[#1a1a1a]";
 
-const surface = "rounded-xl border border-neutral-200 bg-[#f7f7f7] dark:border-white/10 dark:bg-[#101010]";
+export const stage = "rounded-xl border border-neutral-200 bg-[#f7f7f7] dark:border-white/10 dark:bg-[#101010]";
 const dots =
   "bg-[radial-gradient(circle_at_1px_1px,#d4d4d4_1px,transparent_1.5px)] bg-[length:20px_20px] dark:bg-[radial-gradient(circle_at_1px_1px,#ffffff1a_1px,transparent_1.5px)]";
 
@@ -44,7 +44,7 @@ export function Compare({
     <Frame caption={caption}>
       <div className="grid gap-1.5 sm:grid-cols-2">
         {[wrong, right].map((side, i) => (
-          <div key={side.setting} role="group" aria-label={`${i ? "Better" : "Worse"}: ${side.setting}`} className={`${surface} flex min-w-0 flex-col overflow-hidden`}>
+          <div key={side.setting} role="group" aria-label={`${i ? "Better" : "Worse"}: ${side.setting}`} className={`${stage} flex min-w-0 flex-col overflow-hidden`}>
             <p className={`${mono} border-b bg-paper px-3 py-2.5 text-center`}>{side.setting}</p>
             <div className={`${dots} flex-1 p-3`}>{side.body}</div>
             <p className="flex min-h-16 items-center gap-2.5 border-t bg-paper px-3 py-2.5 text-xs leading-relaxed text-ink-soft">
@@ -59,7 +59,7 @@ export function Compare({
           </div>
         ))}
       </div>
-      <div className={`${surface} px-4 py-3`}>{controls}</div>
+      <div className={`${stage} px-4 py-3`}>{controls}</div>
       {/* One announcement per change, rather than one from each side. */}
       <p role="status" className="sr-only">
         {wrong.note === right.note ? wrong.note : `${wrong.setting}: ${wrong.note} ${right.setting}: ${right.note}`}
@@ -127,7 +127,7 @@ export function Choice<T extends string>({
 /** A rule worth stating as one: words and operators in pills. */
 export function Formula({ parts }: { parts: string[] }) {
   return (
-    <p className={`${surface} ${dots} my-8 flex flex-wrap items-center justify-center gap-2 px-3 py-8 font-mono text-xs`}>
+    <p className={`${stage} ${dots} my-8 flex flex-wrap items-center justify-center gap-2 px-3 py-8 font-mono text-xs`}>
       {parts.map((part, i) => (
         <span key={i} className={`${card} rounded-full px-3 py-1.5`}>
           {part}

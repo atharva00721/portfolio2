@@ -1,37 +1,14 @@
 import Link from "next/link";
 import type { Note } from "@/types";
-import ProjectGallery from "@/components/views/ProjectGallery";
-import { Jobs, Retrieval, Retry, Schedule, Terminal, Viewport } from "./Experiments";
-import StreamRetry from "./StreamRetry";
+import { CafeGame, SlipDemo } from "./Cafe";
+import { Cabinet, Shift } from "./Chatbot";
+import { Schedule } from "./Schedule";
+import { KinderBox, PhoneDemo, StubbornBox } from "./StubbornBox";
+import { DriveHome, GlideDemo, GuessDemo, SilenceDemo } from "./LittleCar";
 import { GuessThree, PressAgain, PressOnce, ThreeWaits, TicketDemo } from "./Press";
 import Code from "./Code";
-import { Formula, Frame } from "./Demo";
+import { Formula } from "./Demo";
 import { ArrowUpRight } from "lucide-react";
-
-function GalleryExample() {
-  return (
-    <Frame caption="Scroll the strip, then open a screenshot and compare across screens.">
-      <div className="overflow-hidden rounded-xl border bg-[#f7f7f7] [--edge:#f7f7f7] dark:bg-[#101010] dark:[--edge:#101010] [&>div]:border-b-0 [&>div]:p-4 sm:[&>div]:p-5 [&_h3]:font-sans [&_h3]:text-sm [&_h3]:not-italic">
-      <ProjectGallery
-        gallery={[
-          {
-            title: "A trip across three screens",
-            note: "Demo data from the rider app, admin website and driver app.",
-            layout: "phone",
-            images: [
-              { url: "/yaan/rider-trips.webp", alt: "Rider trips" },
-              { url: "/yaan/admin-phone-bookings.webp", alt: "Dispatch queue" },
-              { url: "/yaan/driver-trips.webp", alt: "Driver schedule" },
-              { url: "/yaan/driver-ride.webp", alt: "Ride details" },
-              { url: "/yaan/driver-home.webp", alt: "Driver home" },
-            ],
-          },
-        ]}
-      />
-      </div>
-    </Frame>
-  );
-}
 
 const diagrams = {
   press: PressOnce,
@@ -39,14 +16,18 @@ const diagrams = {
   waits: ThreeWaits,
   tickets: TicketDemo,
   again: PressAgain,
-  stream: StreamRetry,
+  drive: DriveHome,
+  glide: GlideDemo,
+  guessroad: GuessDemo,
+  silence: SilenceDemo,
   schedule: Schedule,
-  retrieval: Retrieval,
-  terminal: Terminal,
-  jobs: Jobs,
-  retry: Retry,
-  viewport: Viewport,
-  gallery: GalleryExample,
+  stubborn: StubbornBox,
+  phone: PhoneDemo,
+  kinder: KinderBox,
+  shift: Shift,
+  cabinet: Cabinet,
+  cafe: CafeGame,
+  slips: SlipDemo,
 };
 
 // Article bodies use `code` for chips, *word* for italic serif and [text](/path) for links.
@@ -56,7 +37,7 @@ function inline(text: string) {
     if (part.startsWith("[")) {
       const [text, href] = part.slice(1, -1).split("](");
       return (
-        <Link key={i} href={href} className="text-ink underline decoration-rule underline-offset-4 hover:decoration-ink">
+        <Link key={i} href={href} {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })} className="text-ink underline decoration-rule underline-offset-4 hover:decoration-ink">
           {text}
         </Link>
       );

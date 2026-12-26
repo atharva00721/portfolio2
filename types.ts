@@ -95,7 +95,8 @@ export interface Social {
 }
 
 export interface Note {
-  project: string;
+  /** Left out when an article is not about one of my projects. */
+  project?: string;
   slug: string;
   title: string;
   summary: string;
@@ -107,7 +108,7 @@ export interface Note {
     quote?: string;
     /** A rule shown as a row of pills under the demo. */
     formula?: string[];
-    visual?: "press" | "guess" | "waits" | "tickets" | "again" | "stream" | "schedule" | "retrieval" | "terminal" | "retry" | "jobs" | "gallery" | "viewport";
+    visual?: "press" | "guess" | "waits" | "tickets" | "again" | "drive" | "glide" | "guessroad" | "silence" | "schedule" | "stubborn" | "phone" | "kinder" | "shift" | "cabinet" | "cafe" | "slips";
     code?: { label: string; source: string };
   }[];
   references: { label: string; url: string }[];
