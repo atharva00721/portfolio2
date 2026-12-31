@@ -20,6 +20,18 @@ export const SOCIALS: Social[] = [
 
 export const EXPERIENCE: Experience[] = [
   {
+    company: "Morphic",
+    role: "Product Engineer – AI Agents",
+    date: "Jun 2026 – Present",
+    location: "Bengaluru, India",
+    description: [
+      "I build the AI agents people use in Slack and on the web, from the runtime that coordinates tools and memory to the interfaces that stream results as they arrive.",
+      "Built shared agent pools on GMI Cloud and automated how agents start, renew credentials and deploy.",
+      "Connected agents to workspace tools through MCP while keeping each request within the user’s permissions.",
+      "Improved agent execution speed by 11× and built a 142-scenario evaluation suite with end-to-end tracing."
+    ]
+  },
+  {
     company: "Upsurge Labs",
     role: "Junior developer",
     date: "Sep 2025 – Jan 2026",
