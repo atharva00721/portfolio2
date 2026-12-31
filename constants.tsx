@@ -25,10 +25,11 @@ export const EXPERIENCE: Experience[] = [
     date: "Jun 2026 – Present",
     location: "Bengaluru, India",
     description: [
-      "I build the AI agents people use in Slack and on the web, from the runtime that coordinates tools and memory to the interfaces that stream results as they arrive.",
-      "Built shared agent pools on GMI Cloud and automated how agents start, renew credentials and deploy.",
-      "Connected agents to workspace tools through MCP while keeping each request within the user’s permissions.",
-      "Improved agent execution speed by 11× and built a 142-scenario evaluation suite with end-to-end tracing."
+      "I own the AI agent stack, from runtime architecture, tool orchestration and workspace memory to durable automations.",
+      "Built multi-agent container pools on GMI Cloud, with lifecycle management and automated deployments.",
+      "Built streaming generative UI and agent experiences for the web, Slack and Telegram, with workspace security and human-in-the-loop approvals.",
+      "Developed nine platform integrations, including Salesforce, HubSpot and Google, and migrated application data from PostgreSQL to MongoDB.",
+      "Runtime optimizations reduced benchmarked agent response latency by 40%, tool-definition tokens by 89%, and estimated model costs by 31%."
     ]
   },
   {
